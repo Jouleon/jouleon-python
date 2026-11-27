@@ -1,0 +1,17 @@
+[package]
+name = "jouleon-py"
+description = "Python bindings for Jouleon (PyO3, built with maturin)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "jouleon"
+crate-type = ["cdylib"]
+
+[dependencies]
+jouleon-core = { workspace = true }
+jouleon-library = { workspace = true }
+pyo3 = { version = "0.29", features = ["extension-module", "abi3-py39"] }
