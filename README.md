@@ -9,8 +9,8 @@ Units are those of the tool schemas: SI (V, A, W, Ω, H, F, J, s, Hz, K/W, S/m),
 
 ## Install
 
-Needs Rust (see `docs/development.md`) and Python ≥ 3.9. The wheel is built against the stable
-ABI (`abi3-py39`), so one wheel works for every CPython ≥ 3.9.
+Needs Rust (see `docs/development.md`) and Python ≥ 3.15. The wheel is built against the stable
+ABI (`abi3-py315`), so one wheel works for every CPython ≥ 3.15.
 
 ```bash
 cd crates/jouleon-py
