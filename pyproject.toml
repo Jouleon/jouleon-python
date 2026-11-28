@@ -5,9 +5,19 @@ build-backend = "maturin"
 [project]
 name = "jouleon"
 description = "Python bindings for Jouleon – electro-thermal loss simulation for power electronics"
+readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 dynamic = ["version"]
 
+[project.optional-dependencies]
+test = ["pytest"]
+
 [tool.maturin]
+# Mixed layout: Python code in python/jouleon, native module jouleon._jouleon.
+python-source = "python"
+module-name = "jouleon._jouleon"
 features = ["pyo3/extension-module"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

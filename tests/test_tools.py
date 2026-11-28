@@ -1,0 +1,267 @@
+"""Tests of the Python package against the shared tool definitions and the reference cases.
+
+Expected values come from ``tests/reference/**/case.json`` (independently derived, see
+``tests/reference/README.md``); they are read here, never computed by Jouleon.
+
+Run: ``maturin develop`` (in crates/jouleon-py) and then ``pytest``.
+"""
+
+import inspect
+import json
+import math
+from pathlib import Path
+
+import pytest
+
+import jouleon
+
+REFERENCE_DIR = Path(__file__).resolve().parents[3] / "tests" / "reference"
+
+
+def _load_cases():
+    cases = []
+    for path in sorted(REFERENCE_DIR.glob("**/case.json")):
+        with path.open(encoding="utf-8") as f:
+            case = json.load(f)
+        case["_path"] = path
+        cases.append(case)
+    return cases
+
+
+CASES = _load_cases()
+
+
+def _active(tool, include_errors=False):
+    return [
+        c
+        for c in CASES
+        if c.get("tool") == tool
+        and c.get("status") == "active"
+        and not c.get("slow", False)
+        and bool(c.get("expect_error", False)) == include_errors
+    ]
+
+
+def _pointer(value, pointer):
+    """Resolve a JSON pointer (RFC 6901) in a Python object."""
+    if pointer == "":
+        return value
+    for raw in pointer.lstrip("/").split("/"):
+        token = raw.replace("~1", "/").replace("~0", "~")
+        value = value[int(token)] if isinstance(value, list) else value[token]
+    return value
+
+
+def _check_expected(case, result):
+    """Same rule as the Rust runner: |got - want| <= max(abs_tol, rel_tol * |want|)."""
+    for e in case["expected"]:
+        got = _pointer(result, e["path"])
+        want = e["value"]
+        allowed = max(e.get("abs_tol", 0.0), e.get("rel_tol", 0.0) * abs(want))
+        assert isinstance(got, (int, float)), f"{case['id']} {e['path']}: {got!r}"
+        assert not math.isnan(got) and abs(got - want) <= allowed, (
+            f"{case['id']} {e['path']}: got {got}, expected {want} (allowed {allowed:.3e})"
+        )
+
+
+# --- the tool list mirrors the specs ----------------------------------------------------------
+
+
+def test_tools_have_name_description_and_object_schema():
+    specs = jouleon.tools()
+    assert specs, "no tools"
+    names = [s["name"] for s in specs]
+    assert len(names) == len(set(names)), f"duplicate tool names: {names}"
+    for s in specs:
+        assert set(s) == {"name", "description", "input_schema"}
+        assert isinstance(s["name"], str) and s["name"]
+        assert isinstance(s["description"], str) and s["description"]
+        assert s["input_schema"]["type"] == "object"
+        assert isinstance(s["input_schema"].get("properties", {}), dict)
+
+
+def test_every_spec_has_a_generated_function():
+    names = [s["name"] for s in jouleon.tools()]
+    for s in jouleon.tools():
+        fn = getattr(jouleon, s["name"], None)
+        assert callable(fn), f"no function for tool {s['name']}"
+        assert fn.__name__ == s["name"]
+        assert fn.__doc__.startswith(s["description"])
+        for key in s["input_schema"].get("properties", {}):
+            assert key in fn.__doc__, f"{s['name']}.__doc__ misses {key}"
+        assert s["name"] in jouleon.__all__
+    # The generated functions are exactly the specs: nothing extra, no clash with the package API.
+    api = {"ToolError", "__version__", "call", "tools"}
+    assert set(jouleon.__all__) == api | set(names)
+    assert api.isdisjoint(names)
+
+
+def test_every_spec_name_is_known_to_call():
+    # Names in specs() and in call() agree: no spec name is rejected as unknown.
+    for s in jouleon.tools():
+        try:
+            jouleon.call(s["name"])
+        except jouleon.ToolError as e:
+            assert "unknown tool" not in str(e), f"{s['name']}: {e}"
+
+
+def test_reference_case_tools_are_listed():
+    names = {s["name"] for s in jouleon.tools()}
+    active = {c["tool"] for c in CASES if c.get("status") == "active"}
+    assert active, "no active reference cases found"
+    assert active <= names, f"active reference case tools missing: {sorted(active - names)}"
+
+
+def test_version():
+    assert isinstance(jouleon.__version__, str)
+    assert jouleon.__version__.count(".") == 2
+
+
+# --- results against reference cases ---------------------------------------------------------
+
+
+BUCK_CASES = _active("buck_losses")
+
+
+@pytest.mark.parametrize("case", BUCK_CASES, ids=[c["id"] for c in BUCK_CASES])
+def test_buck_losses_reference_cases(case):
+    _check_expected(case, jouleon.buck_losses(**case["input"]))
+
+
+def test_buck_losses_has_reference_cases():
+    assert any(c["id"] == "topology/buck-48v-12v-20a-si" for c in BUCK_CASES)
+
+
+def test_call_and_generated_function_agree():
+    case = next(c for c in BUCK_CASES if c["id"] == "topology/buck-48v-12v-20a-si")
+    by_dict = jouleon.call("buck_losses", case["input"])
+    by_kwargs = jouleon.call("buck_losses", **case["input"])
+    by_fn = jouleon.buck_losses(case["input"])
+    assert by_dict == by_kwargs == by_fn
+    _check_expected(case, by_dict)
+
+
+FIELD2D_CASE_IDS = ["field2d/bar-rdc"]
+
+
+@pytest.mark.parametrize("case_id", FIELD2D_CASE_IDS)
+def test_field2d_reference_case(case_id):
+    case = next(c for c in CASES if c["id"] == case_id)
+    assert case["status"] == "active" and not case.get("slow", False)
+    fn = getattr(jouleon, case["tool"])
+    _check_expected(case, fn(**case["input"]))
+
+
+def test_list_components_contains_every_part_used_by_reference_cases():
+    components = jouleon.list_components()
+    assert isinstance(components, list) and components
+    ids = [c["id"] for c in components]
+    assert len(ids) == len(set(ids))
+    for c in components:
+        assert {"id", "description", "technology", "r_ds_on_25", "r_th_jc", "v_ds_max"} <= set(c)
+    used = set()
+    for case in CASES:
+        if case.get("status") != "active":
+            continue
+        for key, value in case.get("input", {}).items():
+            if key in ("high_side", "low_side", "high_side_id", "low_side_id") or (
+                key == "device_id" and case["tool"].startswith("buck")
+            ):
+                used.add(value)
+    assert used, "no component ids found in reference cases"
+    assert used <= set(ids), f"missing components: {sorted(used - set(ids))}"
+
+
+# --- errors -----------------------------------------------------------------------------------
+
+
+def test_tool_error_is_value_error():
+    assert issubclass(jouleon.ToolError, ValueError)
+
+
+def test_missing_required_argument_raises_tool_error():
+    case = next(c for c in BUCK_CASES if c["id"] == "topology/buck-48v-12v-20a-si")
+    args = dict(case["input"])
+    del args["v_in"]
+    with pytest.raises(jouleon.ToolError, match="v_in"):
+        jouleon.buck_losses(**args)
+
+
+def test_unknown_component_raises_tool_error():
+    case = next(c for c in BUCK_CASES if c["id"] == "topology/buck-48v-12v-20a-si")
+    with pytest.raises(jouleon.ToolError, match="unknown component"):
+        jouleon.call("buck_losses", case["input"] | {"high_side": "no-such-part"})
+
+
+@pytest.mark.parametrize(
+    "case",
+    [c for c in CASES if c.get("status") == "active" and c.get("expect_error") and not c.get("slow")],
+    ids=lambda c: c["id"],
+)
+def test_expect_error_cases_raise_tool_error(case):
+    with pytest.raises(jouleon.ToolError):
+        jouleon.call(case["tool"], case["input"])
+
+
+def test_unknown_tool_raises():
+    with pytest.raises(jouleon.ToolError, match="unknown tool"):
+        jouleon.call("no_such_tool", {})
+    assert not hasattr(jouleon, "no_such_tool")
+
+
+def test_unexpected_keyword_raises_type_error():
+    with pytest.raises(TypeError, match="v_inn"):
+        jouleon.buck_losses(v_inn=48)
+
+
+def test_argument_in_dict_and_keyword_raises_type_error():
+    with pytest.raises(TypeError, match="v_in"):
+        jouleon.call("buck_losses", {"v_in": 48}, v_in=48)
+
+
+def test_non_json_arguments_are_rejected():
+    with pytest.raises(ValueError, match="finite"):
+        jouleon.call("buck_losses", {"v_in": float("nan")})
+    with pytest.raises(TypeError):
+        jouleon.call("buck_losses", {"v_in": object()})
+    with pytest.raises(TypeError):
+        jouleon.call("buck_losses", {1: 2})
+    with pytest.raises(TypeError):
+        jouleon.call("buck_losses", [1, 2])
+
+
+def test_json_types_round_trip_through_results():
+    result = jouleon.list_components()
+    assert all(isinstance(c["id"], str) for c in result)
+    assert all(isinstance(c["r_ds_on_25"], float) for c in result)
+
+
+def test_generated_functions_accept_keywords_only_after_args_dict():
+    params = inspect.signature(jouleon.buck_losses).parameters
+    assert [p.kind for p in params.values()] == [
+        inspect.Parameter.POSITIONAL_ONLY,
+        inspect.Parameter.VAR_KEYWORD,
+    ]
+
+
+def test_number_like_arguments_are_accepted():
+    # Objects that are not int/float subclasses but convert (like numpy.int64 / numpy.float32).
+    class Index:
+        def __init__(self, v):
+            self.v = v
+
+        def __index__(self):
+            return self.v
+
+    class Float:
+        def __init__(self, v):
+            self.v = v
+
+        def __float__(self):
+            return self.v
+
+    case = next(c for c in BUCK_CASES if c["id"] == "topology/buck-48v-12v-20a-si")
+    args = dict(case["input"])
+    args["v_in"] = Index(int(args["v_in"]))
+    args["r_th_case_ambient"] = Float(float(args["r_th_case_ambient"]))
+    _check_expected(case, jouleon.buck_losses(**args))
