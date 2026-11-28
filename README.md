@@ -57,6 +57,9 @@ except jouleon.ToolError as e:      # subclass of ValueError, carries the tool's
     print(e)                         # missing number: v_in
 ```
 
+More examples: a switching-frequency sweep, a project loss table and a Claude API tool-use
+loop in [examples/python](../../examples/README.md#python-examples).
+
 ## API
 
 | Name | What |
