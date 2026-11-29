@@ -169,9 +169,10 @@ def test_list_components_contains_every_part_used_by_reference_cases():
         if case.get("status") != "active":
             continue
         for key, value in case.get("input", {}).items():
-            if key in ("high_side", "low_side", "high_side_id", "low_side_id") or (
-                key == "device_id" and case["tool"].startswith("buck")
-            ):
+            # Library ids are strings; resistive switches ({"r_on": ...}) are not parts.
+            # device_id covers MOSFETs (buck tools) and IGBTs (b6 tools), both listed.
+            ids_key = key in ("high_side", "low_side", "high_side_id", "low_side_id", "device_id")
+            if ids_key and isinstance(value, str):
                 used.add(value)
     assert used, "no component ids found in reference cases"
     assert used <= set(ids), f"missing components: {sorted(used - set(ids))}"
@@ -270,3 +271,35 @@ def test_number_like_arguments_are_accepted():
     args["v_in"] = Index(int(args["v_in"]))
     args["r_th_case_ambient"] = Float(float(args["r_th_case_ambient"]))
     _check_expected(case, jouleon.buck_losses(**args))
+
+
+# --- circuit tools (modes 2 and 3, P4-AI-01) --------------------------------------------------
+
+
+CIRCUIT_TOOLS = ("transient_simulate", "periodic_steady_state")
+CIRCUIT_CASES = [c for tool in CIRCUIT_TOOLS for c in _active(tool)]
+
+
+def test_circuit_tools_are_exposed():
+    names = {s["name"] for s in jouleon.tools()}
+    for tool in CIRCUIT_TOOLS:
+        assert tool in names
+        assert callable(getattr(jouleon, tool))
+
+
+def test_circuit_tools_have_reference_cases():
+    tools = {c["tool"] for c in CIRCUIT_CASES}
+    assert tools == set(CIRCUIT_TOOLS), tools
+
+
+@pytest.mark.parametrize("case", CIRCUIT_CASES, ids=[c["id"] for c in CIRCUIT_CASES])
+def test_circuit_reference_cases_through_generic_call(case):
+    _check_expected(case, jouleon.call(case["tool"], case["input"]))
+
+
+def test_circuit_tools_invalid_input_raises_tool_error():
+    with pytest.raises(jouleon.ToolError, match="circuit.elements"):
+        jouleon.transient_simulate(t_stop=1e-3, dt_max=1e-5)
+    case = next(c for c in CIRCUIT_CASES if c["tool"] == "periodic_steady_state")
+    with pytest.raises(jouleon.ToolError, match="unknown template"):
+        jouleon.call("periodic_steady_state", case["input"] | {"template": "flyback"})
