@@ -158,7 +158,12 @@ def test_list_components_contains_every_part_used_by_reference_cases():
     ids = [c["id"] for c in components]
     assert len(ids) == len(set(ids))
     for c in components:
-        assert {"id", "description", "technology", "r_ds_on_25", "r_th_jc", "v_ds_max"} <= set(c)
+        assert c["kind"] in ("mosfet", "igbt"), c
+        if c["kind"] == "mosfet":
+            assert {"id", "description", "technology", "r_ds_on_25", "r_th_jc", "v_ds_max"} <= set(c)
+        else:
+            assert {"id", "description", "technology", "v_ces_max", "i_c_nom", "r_th_jc"} <= set(c)
+    assert any(c["kind"] == "igbt" for c in components), "list_components lists no IGBT"
     used = set()
     for case in CASES:
         if case.get("status") != "active":
@@ -233,7 +238,7 @@ def test_non_json_arguments_are_rejected():
 def test_json_types_round_trip_through_results():
     result = jouleon.list_components()
     assert all(isinstance(c["id"], str) for c in result)
-    assert all(isinstance(c["r_ds_on_25"], float) for c in result)
+    assert all(isinstance(c["r_ds_on_25"], float) for c in result if c["kind"] == "mosfet")
 
 
 def test_generated_functions_accept_keywords_only_after_args_dict():
