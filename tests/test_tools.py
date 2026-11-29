@@ -303,3 +303,83 @@ def test_circuit_tools_invalid_input_raises_tool_error():
     case = next(c for c in CIRCUIT_CASES if c["tool"] == "periodic_steady_state")
     with pytest.raises(jouleon.ToolError, match="unknown template"):
         jouleon.call("periodic_steady_state", case["input"] | {"template": "flyback"})
+
+
+# --- magnetics and field2d sweep / map tools (P5-AI-06) ---------------------------------------
+
+
+MAGNETICS_TOOLS = ("magnetics_losses", "field2d_rac_sweep", "field2d_field_map")
+MAGNETICS_CASES = _active("magnetics_losses")
+
+
+def test_magnetics_tools_are_exposed():
+    names = {s["name"] for s in jouleon.tools()}
+    for tool in MAGNETICS_TOOLS:
+        assert tool in names
+        assert callable(getattr(jouleon, tool))
+
+
+def test_magnetics_losses_has_reference_cases():
+    assert len(MAGNETICS_CASES) >= 5
+
+
+@pytest.mark.parametrize("case", MAGNETICS_CASES, ids=[c["id"] for c in MAGNETICS_CASES])
+def test_magnetics_reference_cases_through_generic_call(case):
+    by_call = jouleon.call(case["tool"], case["input"])
+    assert by_call == jouleon.magnetics_losses(**case["input"])
+    _check_expected(case, by_call)
+
+
+def test_rac_sweep_table_feeds_magnetics_losses():
+    sweep = jouleon.call(
+        "field2d_rac_sweep",
+        {
+            "template": "round_wire",
+            "geometry": {"radius": 5e-4, "r_return": 5e-3},
+            "materials": {"sigma": 5.8e7},
+            "fineness": 0.5,
+            "frequencies": [1e5, 2e5],
+            "length": 1.0,
+            "current": {"kind": "sine", "f": 1e5, "i_rms": 1.0},
+        },
+    )
+    table = sweep["f_r_table"]
+    assert table["kind"] == "table" and len(table["f"]) == 2
+    loss = jouleon.magnetics_losses(
+        winding={
+            "r_dc_20": sweep["r_dc_ohm_per_m"],
+            "conductor": {"alpha_20": 0.0},
+            "t_winding": 20.0,
+            "f_r": table,
+            "current": {"kind": "sine", "f": 1e5, "i_rms": 1.0},
+        }
+    )
+    assert loss["winding"]["p_winding_w"] == sweep["winding"]["p_winding_w"]
+
+
+def test_field_map_respects_max_triangles():
+    m = jouleon.field2d_field_map(
+        template="round_wire",
+        geometry={"radius": 5e-4, "r_return": 5e-3},
+        materials={"sigma": 5.8e7},
+        fineness=0.5,
+        refinement=1,
+        frequency=1e5,
+        max_triangles=5000,
+    )
+    assert len(m["triangles"]) <= 5000
+    assert len(m["values"]) == len(m["triangles"]) == len(m["regions"])
+    assert m["unit"] == "A/m^2"
+
+
+def test_magnetics_invalid_input_raises_tool_error():
+    with pytest.raises(jouleon.ToolError, match="core, winding or both"):
+        jouleon.magnetics_losses()
+    with pytest.raises(jouleon.ToolError, match="max_triangles"):
+        jouleon.field2d_field_map(
+            template="round_wire",
+            geometry={"radius": 5e-4, "r_return": 5e-3},
+            materials={"sigma": 5.8e7},
+            frequency=1e5,
+            max_triangles=0,
+        )
