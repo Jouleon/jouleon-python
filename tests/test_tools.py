@@ -383,3 +383,38 @@ def test_magnetics_invalid_input_raises_tool_error():
             frequency=1e5,
             max_triangles=0,
         )
+
+
+# --- field2d thermal / transient tools (V12-AI-01) --------------------------------------------
+
+
+FIELD2D_V12_TOOLS = ("field2d_thermal", "field2d_transient")
+
+
+def test_field2d_v12_tools_are_exposed():
+    names = {s["name"] for s in jouleon.tools()}
+    for tool in FIELD2D_V12_TOOLS:
+        assert tool in names
+        assert callable(getattr(jouleon, tool))
+
+
+def test_field2d_thermal_function_matches_generic_call():
+    args = {
+        "template": "insulated_round_wire",
+        "geometry": {"r_wire": 1e-3, "r_insulation": 2e-3},
+        "materials": {"lambda_wire": 400.0, "lambda_insulation": 0.2},
+        "boundary": {"h": 10.0, "t_amb": 25.0},
+        "q": 1e7,
+        "fineness": 0.25,
+        "points": [[0.0, 0.0]],
+    }
+    r = jouleon.field2d_thermal(**args)
+    assert r == jouleon.call("field2d_thermal", args)
+    assert r["points"][0]["t_c"] <= r["t_max_c"]
+
+
+def test_field2d_transient_invalid_input_raises_tool_error():
+    with pytest.raises(jouleon.ToolError, match="model"):
+        jouleon.field2d_transient(
+            template="custom", h=1e-6, t_stop=1e-6, waveform={"kind": "step", "value": 1.0}
+        )
