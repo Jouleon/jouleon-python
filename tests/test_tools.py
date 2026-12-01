@@ -410,7 +410,10 @@ def test_field2d_thermal_function_matches_generic_call():
     }
     r = jouleon.field2d_thermal(**args)
     assert r == jouleon.call("field2d_thermal", args)
-    assert r["points"][0]["t_c"] <= r["t_max_c"]
+    # The point sits on the hottest mesh node; its barycentric interpolation (weights summing
+    # to 1 in floating point) can exceed the nodal maximum by an ulp, as seen on Windows
+    # (291.89413314000757 vs 291.8941331400075). Allow that rounding, not a physical excess.
+    assert r["points"][0]["t_c"] <= r["t_max_c"] * (1.0 + 1e-12)
 
 
 def test_field2d_transient_invalid_input_raises_tool_error():
