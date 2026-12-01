@@ -418,3 +418,75 @@ def test_field2d_transient_invalid_input_raises_tool_error():
         jouleon.field2d_transient(
             template="custom", h=1e-6, t_stop=1e-6, waveform={"kind": "step", "value": 1.0}
         )
+
+
+# --- 2.0 tools (V20-AI-01): mission, magnetics designer, optimizer, schematic -----------------
+
+
+V20_TOOLS = (
+    "load_profile_simulate",
+    "magnetics_design",
+    "optimize_design",
+    "schematic_to_netlist",
+    "schematic_simulate",
+)
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def _example(name):
+    with (ROOT / "examples" / "projects" / name).open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_v20_tools_are_exposed():
+    names = {s["name"] for s in jouleon.tools()}
+    for tool in V20_TOOLS:
+        assert tool in names
+        assert callable(getattr(jouleon, tool))
+
+
+def test_load_profile_simulate_matches_generic_call():
+    project = _example("buck-drive-cycle.jouleon")
+    r = jouleon.load_profile_simulate(project=project, max_points=20)
+    assert r == jouleon.call("load_profile_simulate", {"project": project, "max_points": 20})
+    for d in r["devices"]:
+        assert d["t_j_min_c"] <= d["t_j_max_c"]
+    assert len(r["series"]["time_s"]) <= 20
+
+
+def test_magnetics_design_propose_is_a_proposal():
+    project = _example("buck-inductor-design.jouleon")
+    r = jouleon.magnetics_design(project=project, action="propose", target={"l_target": 22e-6})
+    assert r["action"] == "propose"
+    assert r["smallest_turns"] is not None
+    assert all(c["turns"] >= r["smallest_turns"] for c in r["candidates"])
+    assert project == _example("buck-inductor-design.jouleon")
+
+
+def test_optimize_design_returns_a_proposal_and_keeps_the_project():
+    project = _example("buck-optimizer.jouleon")
+    r = jouleon.optimize_design(project=project)
+    p = r["proposal"]["parameters"][0]
+    assert p["parameter"] == "switching_frequency" and p["unit"] == "Hz"
+    assert 16000.0 <= p["value"] <= 200000.0
+    assert project == _example("buck-optimizer.jouleon")
+
+
+def test_schematic_to_netlist_and_simulate():
+    with (ROOT / "crates" / "jouleon-io" / "tests" / "data" / "schematic_buck.jsch.json").open(
+        encoding="utf-8"
+    ) as f:
+        schematic = json.load(f)
+    n = jouleon.schematic_to_netlist(schematic=schematic)
+    assert n["spice"].rstrip().endswith(".end")
+    r = jouleon.schematic_simulate(
+        schematic=schematic, t_stop=2e-5, dt_max=1e-7, sample_times=[2e-5]
+    )
+    assert r["nodes"] == n["nodes"]
+
+
+def test_v20_tools_raise_tool_error_without_project():
+    for tool in ("load_profile_simulate", "optimize_design", "magnetics_design"):
+        with pytest.raises(jouleon.ToolError, match="project"):
+            jouleon.call(tool, {})
