@@ -302,7 +302,7 @@ def test_circuit_tools_invalid_input_raises_tool_error():
         jouleon.transient_simulate(t_stop=1e-3, dt_max=1e-5)
     case = next(c for c in CIRCUIT_CASES if c["tool"] == "periodic_steady_state")
     with pytest.raises(jouleon.ToolError, match="unknown template"):
-        jouleon.call("periodic_steady_state", case["input"] | {"template": "flyback"})
+        jouleon.call("periodic_steady_state", case["input"] | {"template": "buckboost"})
 
 
 # --- magnetics and field2d sweep / map tools (P5-AI-06) ---------------------------------------
@@ -493,3 +493,25 @@ def test_v20_tools_raise_tool_error_without_project():
     for tool in ("load_profile_simulate", "optimize_design", "magnetics_design"):
         with pytest.raises(jouleon.ToolError, match="project"):
             jouleon.call(tool, {})
+
+
+# --- v2.3.0 topology tools (V23-AI-01) ---------------------------------------------------------
+
+TOPOLOGY_TOOLS = ("boost_losses", "dab_losses", "full_bridge_losses", "flyback_losses", "push_pull_losses")
+
+
+def test_topology_tools_are_exposed_and_have_active_reference_cases():
+    names = {s["name"] for s in jouleon.tools()}
+    for tool in TOPOLOGY_TOOLS:
+        assert tool in names
+        assert callable(getattr(jouleon, tool))
+        assert _active(tool), tool
+
+
+@pytest.mark.parametrize(
+    "case",
+    [c for tool in TOPOLOGY_TOOLS for c in _active(tool)],
+    ids=lambda c: c["id"],
+)
+def test_topology_reference_cases(case):
+    _check_expected(case, jouleon.call(case["tool"], case["input"]))
