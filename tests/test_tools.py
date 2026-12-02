@@ -497,7 +497,15 @@ def test_v20_tools_raise_tool_error_without_project():
 
 # --- v2.3.0 topology tools (V23-AI-01) ---------------------------------------------------------
 
-TOPOLOGY_TOOLS = ("boost_losses", "dab_losses", "full_bridge_losses", "flyback_losses", "push_pull_losses")
+TOPOLOGY_TOOLS = (
+    "boost_losses",
+    "dab_losses",
+    "full_bridge_losses",
+    "flyback_losses",
+    "push_pull_losses",
+    "cllc_losses",
+    "bidirectional_cll_losses",
+)
 
 
 def test_topology_tools_are_exposed_and_have_active_reference_cases():
