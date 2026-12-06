@@ -7,7 +7,7 @@ name = "jouleon"
 description = "Python bindings for Jouleon – electro-thermal loss simulation for power electronics"
 readme = "README.md"
 requires-python = ">=3.15"
-license = { text = "MIT" }
+license = { text = "AGPL-3.0-or-later" }
 dynamic = ["version"]
 
 [project.optional-dependencies]
