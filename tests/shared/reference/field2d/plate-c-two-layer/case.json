@@ -1,0 +1,28 @@
+{
+  "id": "field2d/plate-c-two-layer",
+  "description": "F4 planar parallel plate, width 10 mm, two dielectric layers (0.4 mm, ε_r = 4.4; 0.6 mm, ε_r = 1), Neumann sides: series capacitance C' = w/(d1/ε1 + d2/ε2); checks the interface condition.",
+  "source": "closed form, derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_capacitance",
+  "input": {
+    "template": "parallel_plate",
+    "geometry": {
+      "width": 0.01,
+      "layers": [
+        {
+          "thickness": 0.0004,
+          "eps_r": 4.4
+        },
+        {
+          "thickness": 0.0006,
+          "eps_r": 1.0
+        }
+      ]
+    },
+    "side_boundary": "neumann"
+  },
+  "expected": [
+    {"path": "/c_matrix_f_per_m/0/0", "value": 1.2815271834315792e-10, "rel_tol": 1e-08}
+  ],
+  "slow": false
+}

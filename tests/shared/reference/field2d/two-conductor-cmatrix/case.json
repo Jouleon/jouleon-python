@@ -1,0 +1,27 @@
+{
+  "id": "field2d/two-conductor-cmatrix",
+  "description": "F4 planar, two conductors and ground: inner rod (r 1 mm), shell (2.0-2.5 mm), grounded outer boundary (4 mm); gap 1 ε_r = 2.1, gap 2 ε_r = 1. Maxwell C matrix [[C_ab, -C_ab], [-C_ab, C_ab + C_cd]]: symmetric, diagonal > 0, off-diagonal < 0, row sums >= 0 (row 1 exactly 0, shielded).",
+  "source": "closed form, derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_capacitance",
+  "input": {
+    "template": "concentric_shells",
+    "geometry": {
+      "r_inner": 0.001,
+      "r_shell_inner": 0.002,
+      "r_shell_outer": 0.0025,
+      "r_ground": 0.004
+    },
+    "materials": {
+      "eps_r_gap1": 2.1,
+      "eps_r_gap2": 1.0
+    }
+  },
+  "expected": [
+    {"path": "/c_matrix_f_per_m/0/0", "value": 1.6854754531014468e-10, "rel_tol": 0.005},
+    {"path": "/c_matrix_f_per_m/0/1", "value": -1.6854754531014468e-10, "rel_tol": 0.005},
+    {"path": "/c_matrix_f_per_m/1/0", "value": -1.6854754531014468e-10, "rel_tol": 0.005},
+    {"path": "/c_matrix_f_per_m/1/1", "value": 2.869136584860639e-10, "rel_tol": 0.005}
+  ],
+  "slow": false
+}

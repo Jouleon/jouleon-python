@@ -1,0 +1,108 @@
+{
+  "id": "topology/boost-dcm-diode",
+  "description": "Asynchronous boost 12 V -> 48 V, 0.25 A with 4 A CCM ripple (I_L = 1 A < ΔI/2: DCM), 200 kHz, example-si-100v switch and the diode of example-igbt-1200v, 2 K/W case-ambient, 40 °C. DCM duty from M = (1 + sqrt(1 + 4D²/K))/2, K = 2L/(RT) (Erickson & Maksimovic ch. 5): Q turns on at 0 A and off at i_pk, the diode turns off at 0 A (no reverse recovery).",
+  "source": "closed form: Erickson & Maksimovic, Fundamentals of Power Electronics, 3rd ed., ch. 2 and 5; derivation in README.md, oracle.py (independent of the Rust implementation)",
+  "status": "active",
+  "tool": "evaluate_project",
+  "input": {
+    "project": {
+      "format_version": 11,
+      "name": "Boost 12 V to 48 V, 0.25 A, diode (DCM)",
+      "units": "si",
+      "parts": [
+        {
+          "id": "high_side",
+          "library_id": "example-igbt-1200v",
+          "kind": "diode"
+        },
+        {
+          "id": "low_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        }
+      ],
+      "thermal": {
+        "type": "per_device",
+        "t_ambient": 40.0,
+        "devices": [
+          {
+            "part": "high_side",
+            "r_case_ambient": 2.0
+          },
+          {
+            "part": "low_side",
+            "r_case_ambient": 2.0
+          }
+        ]
+      },
+      "study": {
+        "type": "boost",
+        "operating_point": {
+          "v_in": 12.0,
+          "v_out": 48.0,
+          "i_out": 0.25,
+          "i_ripple": 4.0,
+          "f_sw": 200000.0
+        },
+        "high_side": "high_side",
+        "low_side": "low_side"
+      },
+      "simulation": {
+        "mode": "analytic"
+      }
+    }
+  },
+  "expected": [
+    {
+      "path": "/devices/0/conduction_w",
+      "value": 0.22782842712474613,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/0/switching_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/devices/0/reverse_recovery_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/devices/0/t_j_c",
+      "value": 40.501222539674444,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/1/conduction_w",
+      "value": 0.00629445506494952,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/1/switching_w",
+      "value": 0.43444640636101484,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/1/reverse_recovery_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/devices/1/t_j_c",
+      "value": 41.10185215356491,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/total_loss_w",
+      "value": 0.6685692885507105,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/efficiency",
+      "value": 0.9472261410643321,
+      "rel_tol": 1e-06
+    }
+  ],
+  "slow": false
+}

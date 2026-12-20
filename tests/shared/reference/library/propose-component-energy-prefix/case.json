@@ -1,0 +1,41 @@
+{
+  "id": "library/propose-component-energy-prefix",
+  "description": "A switching energy whose µ was lost (25 µJ read as 25 J) passes the single-value range 0 … 100 J but gives E/(V_test·I_test) = 25 J/(400 V·15 A) = 4.17 ms, outside 1 ns … 10 µs; propose_component must return an error.",
+  "source": "order-of-magnitude bound E ≈ ½·V·I·(t_r + t_f) (Graovac/Pürschel, Infineon AN v1.1, 2009, section 3); fictional fixture values",
+  "status": "active",
+  "tool": "propose_component",
+  "input": {
+    "device_kind": "mosfet",
+    "part_number": "example-mosfet-650v",
+    "manufacturer": "Example Semiconductors (fictional)",
+    "document_title": "example-mosfet-650v 650 V N-channel power MOSFET (fictional test fixture)",
+    "revision": "Revision 1.2",
+    "fields": [
+      {
+        "key": "e_on",
+        "value": 25,
+        "unit": "J",
+        "page": 3,
+        "quote": "Turn-on energy Eon VDS = 400 V, ID = 15 A, RG = 10 Ω, Tj = 25 °C – 25 – J",
+        "statistic": "typ"
+      },
+      {
+        "key": "e_test_current",
+        "value": 15,
+        "unit": "A",
+        "page": 3,
+        "quote": "Turn-on energy Eon VDS = 400 V, ID = 15 A, RG = 10 Ω, Tj = 25 °C – 25 – J"
+      },
+      {
+        "key": "e_test_voltage",
+        "value": 400,
+        "unit": "V",
+        "page": 3,
+        "quote": "Turn-on energy Eon VDS = 400 V, ID = 15 A, RG = 10 Ω, Tj = 25 °C – 25 – J"
+      }
+    ]
+  },
+  "expected": [],
+  "expect_error": true,
+  "slow": false
+}

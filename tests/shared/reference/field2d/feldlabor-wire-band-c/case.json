@@ -1,0 +1,81 @@
+{
+  "id": "field2d/feldlabor-wire-band-c",
+  "description": "F4 planar through a free geometry model: the coaxial field probe of the NILM Feldlabor app, a live conductor d = 6 mm with PVC insulation (ε_r = 3.5) and a copper band 2 mm above its surface (a = 3 mm, b = 5 mm). C' = 2π·ε0·ε_r/ln(b/a); the 10 mm wide band couples C = C'·10 mm without edge fringing.",
+  "source": "closed form (Gauss's law), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_capacitance",
+  "input": {
+    "template": "custom",
+    "geometry": {},
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "planar",
+        "length_z": 1.0
+      },
+      "materials": [
+        {
+          "name": "copper",
+          "sigma": 58000000.0
+        },
+        {
+          "name": "pvc",
+          "eps_r": 3.5
+        }
+      ],
+      "shapes": [
+        {
+          "name": "conductor",
+          "material": "copper",
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.003
+        },
+        {
+          "name": "insulation",
+          "material": "pvc",
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.005
+        },
+        {
+          "name": "band",
+          "material": "copper",
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.0055
+        }
+      ],
+      "electrodes": [
+        {
+          "name": "conductor",
+          "shapes": [
+            "conductor"
+          ],
+          "voltage": 1.0
+        },
+        {
+          "name": "band",
+          "shapes": [
+            "band"
+          ],
+          "ground": true
+        }
+      ]
+    }
+  },
+  "expected": [
+    {"path": "/c_matrix_f_per_m/0/0", "value": 3.8117461349702324e-10, "rel_tol": 0.005},
+    {"path": "/energy_j_per_m/0", "value": 1.905873067485116e-10, "rel_tol": 0.005}
+  ],
+  "slow": false
+}

@@ -1,0 +1,24 @@
+{
+  "id": "field2d/plate-c",
+  "description": "F4 planar parallel plate, width 10 mm, gap 1 mm, ε_r = 4.4, Neumann (insulating) sides so the field is uniform: C' = ε0·ε_r·w/d.",
+  "source": "closed form, derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_capacitance",
+  "input": {
+    "template": "parallel_plate",
+    "geometry": {
+      "width": 0.01,
+      "layers": [
+        {
+          "thickness": 0.001,
+          "eps_r": 4.4
+        }
+      ]
+    },
+    "side_boundary": "neumann"
+  },
+  "expected": [
+    {"path": "/c_matrix_f_per_m/0/0", "value": 3.895842637632001e-10, "rel_tol": 1e-08}
+  ],
+  "slow": false
+}

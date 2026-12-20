@@ -1,11 +1,12 @@
 """Tests of the example scripts (no network).
 
-Expected values are read from the reference cases in ``tests/reference/**/case.json``
-(independently derived, see ``tests/reference/README.md``); they are never computed here.
+Expected values are read from the reference cases ``tests/reference/**/case.json`` of the
+umbrella repo jouleon/jouleon (copies in ``tests/shared/reference``; independently derived, see
+``tests/reference/README.md`` there); they are never computed here.
 
-Run (after ``maturin develop --release`` in ``crates/jouleon-py``)::
+Run (after ``maturin develop --release`` in the repository root)::
 
-    pytest examples/python
+    pytest examples
 """
 
 import csv
@@ -22,9 +23,11 @@ import pytest
 import jouleon
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-PROJECTS = ROOT / "examples" / "claude-code" / "projects"
-REFERENCE = ROOT / "tests" / "reference"
+# Copies of example projects and reference cases of the umbrella repo jouleon/jouleon
+# (scripts/test-data.sh there checks that they equal their sources).
+SHARED = HERE.parent / "tests" / "shared"
+PROJECTS = SHARED / "examples" / "claude-code" / "projects"
+REFERENCE = SHARED / "reference"
 
 
 def expected(case_id):

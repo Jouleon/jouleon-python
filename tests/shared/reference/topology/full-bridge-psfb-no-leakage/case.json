@@ -1,0 +1,137 @@
+{
+  "id": "topology/full-bridge-psfb-no-leakage",
+  "description": "Phase-shifted full bridge 400 V → 48 V, 20 A, n = 4, ΔI = 4 A, 100 kHz with L_lk → 0: D = n·V_out/V_in = 0.48 (no duty loss); the primary current is ±i_Lo/n at all times (it circulates while freewheeling), so every primary switch has I_rms = √((I_out² + ΔI²/12)/2)/n; leading leg switches at I_pk/n = 5.5 A, lagging leg at I_v/n = 4.5 A; full-bridge diode rectifier, I_avg = I_out/2. Pending until V23-CORE-04 and V23-AI-01 (proposed tool full_bridge_losses).",
+  "source": "ideal piecewise-linear model, derivation in README.md (Mohan/Undeland/Robbins ch. 10; Sabate et al., APEC 1990); oracle tests/oracle/v23_full_bridge.py (interval equations + brute-force circuit simulation)",
+  "status": "active",
+  "tool": "full_bridge_losses",
+  "input": {
+    "v_in": 400.0,
+    "v_out": 48.0,
+    "i_out": 20.0,
+    "n": 4.0,
+    "l_lk": 0.0,
+    "i_ripple": 4.0,
+    "f_sw": 100000.0,
+    "primary_device": {
+      "r_ds_on_25": 0.05,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 1.5e-05,
+      "e_off_ref": 5e-06,
+      "i_ref": 15.0,
+      "v_ref": 400.0
+    },
+    "rectifier_diode": {
+      "v_f0": 0.5,
+      "r_f": 0.01
+    },
+    "t_j": 25.0
+  },
+  "expected": [
+    {
+      "path": "/duty",
+      "value": 0.48000000000000004,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/duty_eff",
+      "value": 0.48000000000000004,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/duty_loss",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/i_in_avg_a",
+      "value": 2.4000000000000004,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_l_valley_a",
+      "value": 18.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_l_peak_a",
+      "value": 22.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/transformer_primary_rms_a",
+      "value": 5.008326400438906,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/lagging_zvs_energy_j",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/primary/a_upper/i_rms_a",
+      "value": 3.5414215601459627,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_avg_a",
+      "value": -0.09999999999999988,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_on_a",
+      "value": -5.5,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_off_a",
+      "value": 5.5,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/conduction_w",
+      "value": 0.6270833333333333,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/b_lower/i_rms_a",
+      "value": 3.5414215601459627,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/b_lower/i_avg_a",
+      "value": 2.5000000000000004,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/b_lower/i_on_a",
+      "value": -4.5,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/b_lower/i_off_a",
+      "value": 4.5,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/b_lower/conduction_w",
+      "value": 0.6270833333333333,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/a_upper/i_avg_a",
+      "value": 10.000000000000002,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/a_upper/i_rms_a",
+      "value": 14.165686240583852,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/a_upper/conduction_w",
+      "value": 7.006666666666668,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

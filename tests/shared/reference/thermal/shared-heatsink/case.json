@@ -1,0 +1,33 @@
+{
+  "id": "thermal/shared-heatsink",
+  "description": "Two devices with fixed losses (30 W, 12 W) on one heat sink (0.4 K/W to 40 °C ambient), each with its own junction-case and case-sink resistance. Node temperatures of the 5-node network solved by hand: T_s = T_a + R_sa·(P_1 + P_2), T_c,i = T_s + P_i·R_cs,i, T_j,i = T_c,i + P_i·R_jc,i.",
+  "source": "closed form (linear network by hand), derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "shared_heatsink_temperatures",
+  "input": {
+    "t_ambient": 40.0,
+    "r_th_sink_ambient": 0.4,
+    "devices": [
+      {
+        "id": "Q1",
+        "p_fixed_w": 30.0,
+        "r_th_jc": 0.5,
+        "r_th_case_sink": 0.2
+      },
+      {
+        "id": "Q2",
+        "p_fixed_w": 12.0,
+        "r_th_jc": 0.8,
+        "r_th_case_sink": 0.3
+      }
+    ]
+  },
+  "expected": [
+    { "path": "/t_sink_c", "value": 56.8, "rel_tol": 1e-12 },
+    { "path": "/devices/0/t_case_c", "value": 62.8, "rel_tol": 1e-12 },
+    { "path": "/devices/0/t_j_c", "value": 77.8, "rel_tol": 1e-12 },
+    { "path": "/devices/1/t_case_c", "value": 60.4, "rel_tol": 1e-12 },
+    { "path": "/devices/1/t_j_c", "value": 70.0, "rel_tol": 1e-12 }
+  ],
+  "slow": false
+}

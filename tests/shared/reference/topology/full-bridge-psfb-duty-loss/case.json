@@ -1,0 +1,137 @@
+{
+  "id": "topology/full-bridge-psfb-duty-loss",
+  "description": "Phase-shifted full bridge, template defaults (400 V → 48 V, 20 A, n = 4, L_lk = 5 µH, ΔI = 4 A, 100 kHz): exact ideal piecewise-linear solution with the rectifier commutation through L_lk; duty loss t_c/(T/2) = 0.022609 (the commutation happens near the ripple valley; the first-order 4·f·L_lk·I_out/(n·V_in) = 0.025 is 10.6 % high), primary duty 0.502719, effective duty 0.480110; lagging-leg turn-on at −i_o(0)/n = −4.5438 A with ½·L_lk·i² = 51.6 µJ available for ZVS. Active since V23-CORE-08 solved the interval equations exactly (the first-order model of V23-CORE-04 missed these values by up to 2.3e-4 (duty) and 1e-2 (leading-leg average)), see README.md.",
+  "source": "ideal piecewise-linear model, derivation in README.md (Mohan/Undeland/Robbins ch. 10; Sabate et al., APEC 1990); oracle tests/oracle/v23_full_bridge.py (interval equations + brute-force circuit simulation)",
+  "status": "active",
+  "tool": "full_bridge_losses",
+  "input": {
+    "v_in": 400.0,
+    "v_out": 48.0,
+    "i_out": 20.0,
+    "n": 4.0,
+    "l_lk": 5e-06,
+    "i_ripple": 4.0,
+    "f_sw": 100000.0,
+    "primary_device": {
+      "r_ds_on_25": 0.05,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 1.5e-05,
+      "e_off_ref": 5e-06,
+      "i_ref": 15.0,
+      "v_ref": 400.0
+    },
+    "rectifier_diode": {
+      "v_f0": 0.5,
+      "r_f": 0.01
+    },
+    "t_j": 25.0
+  },
+  "expected": [
+    {
+      "path": "/duty",
+      "value": 0.5027189985370022,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/duty_eff",
+      "value": 0.4801097725824974,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/duty_loss",
+      "value": 0.022609225954504823,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/i_in_avg_a",
+      "value": 2.4000000000000012,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/i_l_valley_a",
+      "value": 17.999562697606045,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/i_l_peak_a",
+      "value": 21.999562697606045,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/transformer_primary_rms_a",
+      "value": 4.977460415153094,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/lagging_zvs_energy_j",
+      "value": 5.16152894524303e-05,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/a_upper/i_rms_a",
+      "value": 3.5195960126423604,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/a_upper/i_avg_a",
+      "value": -0.04863410286168484,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/a_upper/i_on_a",
+      "value": -5.499890674401511,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/a_upper/i_off_a",
+      "value": 5.499890674401511,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/a_upper/conduction_w",
+      "value": 0.6193778046104003,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/b_lower/i_rms_a",
+      "value": 3.5195960126423604,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/b_lower/i_avg_a",
+      "value": 2.448634102861686,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/b_lower/i_on_a",
+      "value": -4.543799707400417,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/b_lower/i_off_a",
+      "value": 4.543799707400417,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/b_lower/conduction_w",
+      "value": 0.6193778046104003,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/rectifier/a_upper/i_avg_a",
+      "value": 10.000000000000002,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/rectifier/a_upper/i_rms_a",
+      "value": 14.122097898568088,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/rectifier/a_upper/conduction_w",
+      "value": 6.994336490567413,
+      "rel_tol": 1e-06
+    }
+  ],
+  "slow": false
+}

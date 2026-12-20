@@ -1,0 +1,74 @@
+{
+  "id": "losses/dowell-foil",
+  "description": "Dowell AC resistance factor of a copper foil winding with m = 4 layers, foil thickness h = 0.2 mm filling the window (porosity 1), 20 °C, from 0.1 Hz (Δ = 9.6e-4, F_R → 1) to 1 MHz (Δ = 3.03): F_R = φ1(Δ) + (2/3)(m² − 1)·φ2(Δ), Δ = h/δ.",
+  "source": "literature: Dowell, Proc. IEE 113(8), 1966; derivation in README.md, oracle.py (1D diffusion ODE per layer)",
+  "status": "active",
+  "tool": "magnetics_losses",
+  "input": {
+    "winding": {
+      "r_dc_20": 0.02,
+      "conductor": {
+        "rho_20": 1.724137931034483e-08,
+        "alpha_20": 0.00393
+      },
+      "t_winding": 20,
+      "f_r": {
+        "kind": "dowell",
+        "layers": 4,
+        "thickness": 0.0002,
+        "porosity": 1.0
+      },
+      "report_frequencies": [
+        0.1,
+        1000.0,
+        10000.0,
+        100000.0,
+        300000.0,
+        1000000.0
+      ]
+    }
+  },
+  "expected": [
+    {
+      "path": "/winding/r_ac/0/f_r",
+      "value": 1.0000000000014726,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/1/f_r",
+      "value": 1.000147268054983,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/2/f_r",
+      "value": 1.014721871558334,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/3/f_r",
+      "value": 2.424490070841348,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/3/r_ac_ohm",
+      "value": 0.04848980141682696,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/4/f_r",
+      "value": 11.171277435496497,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/5/f_r",
+      "value": 35.9893740688811,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/5/r_ac_ohm",
+      "value": 0.7197874813776219,
+      "rel_tol": 1e-08
+    }
+  ],
+  "slow": false
+}

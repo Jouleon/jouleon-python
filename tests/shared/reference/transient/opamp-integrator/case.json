@@ -1,0 +1,104 @@
+{
+  "id": "transient/opamp-integrator",
+  "description": "Inverting integrator with an ideal operational amplifier (kind op_amp, nullor): 1 V DC over R = 10 kOhm into the virtual ground, C = 100 nF as feedback, v_c(0) = 0: v_out(t) = -V·t/(R·C) = -1 V/ms, v_n = 0, output current V/R.",
+  "source": "closed form, derivation in README.md, oracle.py (finite-gain limit, independent of the Rust implementation)",
+  "status": "active",
+  "tool": "transient_simulate",
+  "input": {
+    "circuit": {
+      "elements": [
+        {
+          "kind": "voltage_source",
+          "name": "V1",
+          "nodes": [
+            "in",
+            "0"
+          ],
+          "v": 1.0
+        },
+        {
+          "kind": "resistor",
+          "name": "R1",
+          "nodes": [
+            "in",
+            "n"
+          ],
+          "r": 10000.0
+        },
+        {
+          "kind": "capacitor",
+          "name": "C1",
+          "nodes": [
+            "n",
+            "out"
+          ],
+          "c": 1e-07,
+          "v0": 0.0
+        },
+        {
+          "kind": "op_amp",
+          "name": "U1",
+          "nodes": [
+            "out",
+            "0"
+          ],
+          "inputs": [
+            "0",
+            "n"
+          ]
+        }
+      ]
+    },
+    "initial_state": "element_ic",
+    "t_stop": 0.002,
+    "dt_max": 2e-05,
+    "probes": [
+      {
+        "name": "v_out",
+        "kind": "voltage",
+        "nodes": [
+          "out",
+          "0"
+        ]
+      },
+      {
+        "name": "v_n",
+        "kind": "voltage",
+        "nodes": [
+          "n",
+          "0"
+        ]
+      },
+      {
+        "name": "i_out",
+        "kind": "current",
+        "element": "U1"
+      },
+      {
+        "name": "i_in",
+        "kind": "current",
+        "element": "V1"
+      }
+    ],
+    "sample_times": [
+      0.00025,
+      0.001,
+      0.002
+    ]
+  },
+  "expected": [
+    {"path": "/samples/v_out/0", "value": -0.25, "rel_tol": 1e-09},
+    {"path": "/samples/v_n/0", "value": 0.0, "abs_tol": 1e-09},
+    {"path": "/samples/i_out/0", "value": 0.0001, "rel_tol": 1e-09},
+    {"path": "/samples/i_in/0", "value": -0.0001, "rel_tol": 1e-09},
+    {"path": "/samples/v_out/1", "value": -1.0, "rel_tol": 1e-09},
+    {"path": "/samples/v_n/1", "value": 0.0, "abs_tol": 1e-09},
+    {"path": "/samples/i_out/1", "value": 0.0001, "rel_tol": 1e-09},
+    {"path": "/samples/i_in/1", "value": -0.0001, "rel_tol": 1e-09},
+    {"path": "/samples/v_out/2", "value": -2.0, "rel_tol": 1e-09},
+    {"path": "/samples/v_n/2", "value": 0.0, "abs_tol": 1e-09},
+    {"path": "/samples/i_out/2", "value": 0.0001, "rel_tol": 1e-09},
+    {"path": "/samples/i_in/2", "value": -0.0001, "rel_tol": 1e-09}
+  ],
+  "slow": false
+}

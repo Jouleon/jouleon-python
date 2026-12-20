@@ -1,0 +1,97 @@
+{
+  "id": "field2d/probe-round-wire-b",
+  "description": "Field probe, F2/F3 planar: B of a copper round wire d = 6 mm (coaxial return at 30 mm) carrying 1 A, at three points in the air (r = 5, 8, 15 mm) and two inside the conductor (r = 1.5, 2 mm), at 0 Hz and 1 kHz (a/δ = 1.43). Outside B = μ0·I/(2πr) (Ampère), inside B = μ0·I·r/(2πa²) at DC and μ0·I/(2πa)·J1(kr)/J1(ka), k = (1 − j)/δ, at 1 kHz.",
+  "source": "closed form (Ampère's law, Bessel solution), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_extract_rl",
+  "input": {
+    "template": "round_wire",
+    "geometry": {
+      "radius": 0.003,
+      "r_return": 0.03
+    },
+    "materials": {
+      "sigma": 58000000.0,
+      "mu_r": 1.0
+    },
+    "frequencies": [
+      0.0,
+      1000.0
+    ],
+    "points": [
+      [
+        0.005,
+        0.0
+      ],
+      [
+        0.0,
+        0.008
+      ],
+      [
+        -0.0106,
+        0.0106
+      ],
+      [
+        0.0015,
+        0.0
+      ],
+      [
+        0.0,
+        -0.002
+      ]
+    ]
+  },
+  "expected": [
+    {"path": "/results/0/points/0/b_x_re_t", "value": 0.0, "abs_tol": 3e-07},
+    {"path": "/results/0/points/0/b_x_im_t", "value": -0.0, "abs_tol": 3e-07},
+    {"path": "/results/0/points/0/b_y_re_t", "value": 4.0000000021775025e-05, "abs_tol": 3e-07},
+    {"path": "/results/0/points/0/b_y_im_t", "value": 0.0, "abs_tol": 3e-07},
+    {"path": "/results/0/points/0/b_abs_t", "value": 4.0000000021775025e-05, "abs_tol": 3e-07},
+    {"path": "/results/0/points/1/b_x_re_t", "value": -2.500000001360939e-05, "abs_tol": 1.88e-07},
+    {"path": "/results/0/points/1/b_x_im_t", "value": 0.0, "abs_tol": 1.88e-07},
+    {"path": "/results/0/points/1/b_y_re_t", "value": 0.0, "abs_tol": 1.88e-07},
+    {"path": "/results/0/points/1/b_y_im_t", "value": 0.0, "abs_tol": 1.88e-07},
+    {"path": "/results/0/points/1/b_abs_t", "value": 2.500000001360939e-05, "abs_tol": 1.88e-07},
+    {"path": "/results/0/points/2/b_x_re_t", "value": -9.433962269286564e-06, "abs_tol": 1e-07},
+    {"path": "/results/0/points/2/b_x_im_t", "value": 0.0, "abs_tol": 1e-07},
+    {"path": "/results/0/points/2/b_y_re_t", "value": -9.433962269286564e-06, "abs_tol": 1e-07},
+    {"path": "/results/0/points/2/b_y_im_t", "value": 0.0, "abs_tol": 1e-07},
+    {"path": "/results/0/points/2/b_abs_t", "value": 1.3341637388141119e-05, "abs_tol": 1e-07},
+    {"path": "/results/0/points/3/b_x_re_t", "value": 0.0, "abs_tol": 6.67e-07},
+    {"path": "/results/0/points/3/b_x_im_t", "value": -0.0, "abs_tol": 6.67e-07},
+    {"path": "/results/0/points/3/b_y_re_t", "value": 3.333333335147919e-05, "abs_tol": 6.67e-07},
+    {"path": "/results/0/points/3/b_y_im_t", "value": 0.0, "abs_tol": 6.67e-07},
+    {"path": "/results/0/points/3/b_abs_t", "value": 3.333333335147919e-05, "abs_tol": 6.67e-07},
+    {"path": "/results/0/points/4/b_x_re_t", "value": 4.4444444468638926e-05, "abs_tol": 6.67e-07},
+    {"path": "/results/0/points/4/b_x_im_t", "value": 0.0, "abs_tol": 6.67e-07},
+    {"path": "/results/0/points/4/b_y_re_t", "value": 0.0, "abs_tol": 6.67e-07},
+    {"path": "/results/0/points/4/b_y_im_t", "value": 0.0, "abs_tol": 6.67e-07},
+    {"path": "/results/0/points/4/b_abs_t", "value": 4.4444444468638926e-05, "abs_tol": 6.67e-07},
+    {"path": "/results/1/points/0/b_x_re_t", "value": 0.0, "abs_tol": 3e-07},
+    {"path": "/results/1/points/0/b_x_im_t", "value": -0.0, "abs_tol": 3e-07},
+    {"path": "/results/1/points/0/b_y_re_t", "value": 4.0000000021775025e-05, "abs_tol": 3e-07},
+    {"path": "/results/1/points/0/b_y_im_t", "value": 0.0, "abs_tol": 3e-07},
+    {"path": "/results/1/points/0/b_abs_t", "value": 4.0000000021775025e-05, "abs_tol": 3e-07},
+    {"path": "/results/1/points/1/b_x_re_t", "value": -2.500000001360939e-05, "abs_tol": 1.88e-07},
+    {"path": "/results/1/points/1/b_x_im_t", "value": 0.0, "abs_tol": 1.88e-07},
+    {"path": "/results/1/points/1/b_y_re_t", "value": 0.0, "abs_tol": 1.88e-07},
+    {"path": "/results/1/points/1/b_y_im_t", "value": 0.0, "abs_tol": 1.88e-07},
+    {"path": "/results/1/points/1/b_abs_t", "value": 2.500000001360939e-05, "abs_tol": 1.88e-07},
+    {"path": "/results/1/points/2/b_x_re_t", "value": -9.433962269286564e-06, "abs_tol": 1e-07},
+    {"path": "/results/1/points/2/b_x_im_t", "value": 0.0, "abs_tol": 1e-07},
+    {"path": "/results/1/points/2/b_y_re_t", "value": -9.433962269286564e-06, "abs_tol": 1e-07},
+    {"path": "/results/1/points/2/b_y_im_t", "value": 0.0, "abs_tol": 1e-07},
+    {"path": "/results/1/points/2/b_abs_t", "value": 1.3341637388141119e-05, "abs_tol": 1e-07},
+    {"path": "/results/1/points/3/b_x_re_t", "value": 0.0, "abs_tol": 1.33e-06},
+    {"path": "/results/1/points/3/b_x_im_t", "value": 0.0, "abs_tol": 1.33e-06},
+    {"path": "/results/1/points/3/b_y_re_t", "value": 2.9750929913308115e-05, "abs_tol": 1.33e-06},
+    {"path": "/results/1/points/3/b_y_im_t", "value": -1.185694699547527e-05, "abs_tol": 1.33e-06},
+    {"path": "/results/1/points/3/b_abs_t", "value": 3.202662990013282e-05, "abs_tol": 1.33e-06},
+    {"path": "/results/1/points/4/b_x_re_t", "value": 4.1287372957811444e-05, "abs_tol": 1.33e-06},
+    {"path": "/results/1/points/4/b_x_im_t", "value": -1.1855090150291492e-05, "abs_tol": 1.33e-06},
+    {"path": "/results/1/points/4/b_y_re_t", "value": 0.0, "abs_tol": 1.33e-06},
+    {"path": "/results/1/points/4/b_y_im_t", "value": 0.0, "abs_tol": 1.33e-06},
+    {"path": "/results/1/points/4/b_abs_t", "value": 4.295567864938183e-05, "abs_tol": 1.33e-06}
+  ],
+  "slow": false
+}

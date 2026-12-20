@@ -1,0 +1,50 @@
+{
+  "id": "field2d/probe-coax-e",
+  "description": "Field probe, F4 planar: potential and E in a coaxial capacitor, inner radius 1 mm at 12 V, outer radius 5 mm at 0 V, ε_r = 2.2, at r = 1.6, 2.5 and 3.68 mm: E_r = V/(r·ln(b/a)), φ = V·ln(b/r)/ln(b/a).",
+  "source": "closed form (Gauss's law), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_capacitance",
+  "input": {
+    "template": "coax",
+    "geometry": {
+      "r_inner": 0.001,
+      "r_outer": 0.005
+    },
+    "materials": {
+      "eps_r": 2.2
+    },
+    "voltages": [
+      12.0
+    ],
+    "points": [
+      [
+        0.0016,
+        0.0
+      ],
+      [
+        0.0,
+        0.0025
+      ],
+      [
+        -0.0026,
+        0.0026
+      ]
+    ]
+  },
+  "expected": [
+    {"path": "/voltages_v/0", "value": 12.0, "abs_tol": 1e-12},
+    {"path": "/points/0/phi_v", "value": 8.495643909357852, "abs_tol": 0.06},
+    {"path": "/points/0/e_x_v_per_m", "value": 4660.012009197088, "abs_tol": 93.2},
+    {"path": "/points/0/e_y_v_per_m", "value": 0.0, "abs_tol": 93.2},
+    {"path": "/points/0/e_abs_v_per_m", "value": 4660.012009197088, "abs_tol": 93.2},
+    {"path": "/points/1/phi_v", "value": 5.168118696880717, "abs_tol": 0.06},
+    {"path": "/points/1/e_x_v_per_m", "value": 0.0, "abs_tol": 59.6},
+    {"path": "/points/1/e_y_v_per_m", "value": 2982.407685886137, "abs_tol": 59.6},
+    {"path": "/points/1/e_abs_v_per_m", "value": 2982.407685886137, "abs_tol": 59.6},
+    {"path": "/points/2/phi_v", "value": 2.2916289575546553, "abs_tol": 0.06},
+    {"path": "/points/2/e_x_v_per_m", "value": -1433.8498489837198, "abs_tol": 40.6},
+    {"path": "/points/2/e_y_v_per_m", "value": 1433.8498489837198, "abs_tol": 40.6},
+    {"path": "/points/2/e_abs_v_per_m", "value": 2027.7699028393906, "abs_tol": 40.6}
+  ],
+  "slow": false
+}

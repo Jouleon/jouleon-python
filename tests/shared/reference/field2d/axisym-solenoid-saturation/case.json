@@ -1,0 +1,136 @@
+{
+  "id": "field2d/axisym-solenoid-saturation",
+  "description": "Non-linear axisymmetric custom F2 (Newton, damped): the long solenoid of axisym-solenoid-core-l on a saturating core (B-H table 0 / 100 / 200 / 400 / 1000 / 1e5 A/m → 0 / 0.5 / 0.9 / 1.3 / 1.6 / 1.6 + μ0·99000 T); bh_currents 0.01, 0.04, 0.1 A put H0 = N·I/H = 100, 400, 1000 A/m on table points (B_core = 0.5, 1.3, 1.6 T): flux linkage and L_app vs. the 1D magnetic circuit of the infinite solenoid, 0.1 % (issue #280 acceptance: saturation vs. 1D magnetic circuit).",
+  "source": "1D magnetic circuit (Ampère, uniform core H, B read at a table point), axisym_solenoid.py, oracle.py",
+  "status": "active",
+  "tool": "field2d_extract_rl",
+  "input": {
+    "template": "custom",
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "axisymmetric"
+      },
+      "materials": [
+        {
+          "name": "air"
+        },
+        {
+          "name": "core",
+          "bh_curve": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              100.0,
+              0.5
+            ],
+            [
+              200.0,
+              0.9
+            ],
+            [
+              400.0,
+              1.3
+            ],
+            [
+              1000.0,
+              1.6
+            ],
+            [
+              100000.0,
+              1.72440706914988
+            ]
+          ]
+        },
+        {
+          "name": "copper"
+        }
+      ],
+      "shapes": [
+        {
+          "name": "box",
+          "material": "air",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.0,
+          "x1": 0.012,
+          "y1": 0.01
+        },
+        {
+          "name": "core",
+          "material": "core",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.0,
+          "x1": 0.005,
+          "y1": 0.01
+        },
+        {
+          "name": "winding",
+          "material": "copper",
+          "type": "rectangle",
+          "x0": 0.005,
+          "y0": 0.0,
+          "x1": 0.007,
+          "y1": 0.01
+        }
+      ],
+      "boundary_conditions": [],
+      "conductors": [
+        {
+          "name": "coil",
+          "coil": "coil",
+          "shapes": [
+            "winding"
+          ],
+          "direction": "positive",
+          "kind": "stranded",
+          "turns": 100
+        }
+      ],
+      "mesh": {
+        "max_element_size": 0.0005
+      }
+    },
+    "bh_currents": [
+      0.01,
+      0.04,
+      0.1
+    ]
+  },
+  "expected": [
+    {
+      "path": "/inductance_curves/0/points/0/flux_linkage_wb",
+      "value": 0.003927280325383165,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/inductance_curves/0/points/0/l_apparent_h",
+      "value": 0.39272803253831645,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/inductance_curves/0/points/1/flux_linkage_wb",
+      "value": 0.010211334157750518,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/inductance_curves/0/points/1/l_apparent_h",
+      "value": 0.25528335394376295,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/inductance_curves/0/points/2/flux_linkage_wb",
+      "value": 0.012569265698318403,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/inductance_curves/0/points/2/l_apparent_h",
+      "value": 0.12569265698318402,
+      "rel_tol": 0.001
+    }
+  ],
+  "slow": false
+}

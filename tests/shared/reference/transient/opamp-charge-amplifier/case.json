@@ -1,0 +1,137 @@
+{
+  "id": "transient/opamp-charge-amplifier",
+  "description": "Charge amplifier with an ideal operational amplifier (kind op_amp, nullor): 325 V, 50 Hz over the coupling capacitance C_s = 0.5 pF into the virtual ground, feedback C_f = 100 pF parallel to R_f = 100 MOhm (capacitor loop V - C_s - virtual short, issue #303): v_out(t) = phasor solution of R_f·C_f·dv/dt + v = -R_f·C_s·dV/dt plus the start transient (tau = 10 ms), amplitude 1.548 V; v_n = 0, input current -C_s·dV/dt.",
+  "source": "closed form, derivation in README.md, oracle.py (independent of the Rust implementation)",
+  "status": "active",
+  "tool": "transient_simulate",
+  "input": {
+    "circuit": {
+      "elements": [
+        {
+          "kind": "voltage_source",
+          "name": "V",
+          "nodes": [
+            "line",
+            "0"
+          ],
+          "waveform": {
+            "kind": "sine",
+            "amplitude": 325.0,
+            "f": 50.0
+          }
+        },
+        {
+          "kind": "capacitor",
+          "name": "Cs",
+          "nodes": [
+            "line",
+            "n"
+          ],
+          "c": 5e-13
+        },
+        {
+          "kind": "capacitor",
+          "name": "Cf",
+          "nodes": [
+            "n",
+            "out"
+          ],
+          "c": 1e-10
+        },
+        {
+          "kind": "resistor",
+          "name": "Rf",
+          "nodes": [
+            "n",
+            "out"
+          ],
+          "r": 100000000.0
+        },
+        {
+          "kind": "op_amp",
+          "name": "U1",
+          "nodes": [
+            "out",
+            "0"
+          ],
+          "inputs": [
+            "0",
+            "n"
+          ]
+        }
+      ]
+    },
+    "initial_state": "element_ic",
+    "t_stop": 0.1,
+    "dt_max": 7.8125e-05,
+    "probes": [
+      {
+        "name": "v_out",
+        "kind": "voltage",
+        "nodes": [
+          "out",
+          "0"
+        ]
+      },
+      {
+        "name": "v_n",
+        "kind": "voltage",
+        "nodes": [
+          "n",
+          "0"
+        ]
+      },
+      {
+        "name": "i_out",
+        "kind": "current",
+        "element": "U1"
+      },
+      {
+        "name": "i_in",
+        "kind": "current",
+        "element": "V"
+      }
+    ],
+    "sample_times": [
+      0.0005,
+      0.002,
+      0.004,
+      0.0125,
+      0.05,
+      0.0975,
+      0.1
+    ],
+    "rel_tol": 1e-08
+  },
+  "expected": [
+    {"path": "/samples/v_out/0", "value": -0.2479426656581098, "rel_tol": 2e-07},
+    {"path": "/samples/v_n/0", "value": 0.0, "abs_tol": 1e-09},
+    {"path": "/samples/i_out/0", "value": 5.042235956631215e-08, "rel_tol": 2e-07},
+    {"path": "/samples/i_in/0", "value": -5.042235956631215e-08, "rel_tol": 2e-07},
+    {"path": "/samples/v_out/1", "value": -0.8627152303688572, "rel_tol": 2e-07},
+    {"path": "/samples/v_n/1", "value": 0.0, "abs_tol": 1e-09},
+    {"path": "/samples/i_out/1", "value": 4.1301030000061486e-08, "rel_tol": 2e-07},
+    {"path": "/samples/i_in/1", "value": -4.1301030000061486e-08, "rel_tol": 2e-07},
+    {"path": "/samples/v_out/2", "value": -1.2335924956532764, "rel_tol": 2e-07},
+    {"path": "/samples/v_n/2", "value": 0.0, "abs_tol": 1e-09},
+    {"path": "/samples/i_out/2", "value": 1.577558968964442e-08, "rel_tol": 2e-07},
+    {"path": "/samples/i_in/2", "value": -1.577558968964442e-08, "rel_tol": 2e-07},
+    {"path": "/samples/v_out/3", "value": 1.5100024181379141, "rel_tol": 2e-07},
+    {"path": "/samples/v_n/3", "value": 0.0, "abs_tol": 1e-09},
+    {"path": "/samples/i_out/3", "value": -3.609842387253672e-08, "rel_tol": 2e-07},
+    {"path": "/samples/i_in/3", "value": 3.609842387253672e-08, "rel_tol": 2e-07},
+    {"path": "/samples/v_out/4", "value": 0.47283099597960837, "rel_tol": 2e-07},
+    {"path": "/samples/v_n/4", "value": 0.0, "abs_tol": 1e-09},
+    {"path": "/samples/i_out/4", "value": -5.105088062083414e-08, "rel_tol": 2e-07},
+    {"path": "/samples/i_in/4", "value": 5.105088062083414e-08, "rel_tol": 2e-07},
+    {"path": "/samples/v_out/5", "value": 0.7112595133431501, "rel_tol": 2e-07},
+    {"path": "/samples/v_n/5", "value": 0.0, "abs_tol": 1e-09},
+    {"path": "/samples/i_out/5", "value": 3.609842387253678e-08, "rel_tol": 2e-07},
+    {"path": "/samples/i_in/5", "value": -3.609842387253678e-08, "rel_tol": 2e-07},
+    {"path": "/samples/v_out/6", "value": -0.4696450857891747, "rel_tol": 2e-07},
+    {"path": "/samples/v_n/6", "value": 0.0, "abs_tol": 1e-09},
+    {"path": "/samples/i_out/6", "value": 5.105088062083414e-08, "rel_tol": 2e-07},
+    {"path": "/samples/i_in/6", "value": -5.105088062083414e-08, "rel_tol": 2e-07}
+  ],
+  "slow": false
+}

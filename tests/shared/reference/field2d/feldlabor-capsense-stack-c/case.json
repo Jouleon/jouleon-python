@@ -1,0 +1,112 @@
+{
+  "id": "field2d/feldlabor-capsense-stack-c",
+  "description": "F4 planar through a free geometry model: the capacitive voltage sensor of the NILM Feldlabor app with its default values. Bottom plate (ground), FR4 ε_r = 4.5 of 0.25 mm, top plate, wire insulation ε_r = 2.1 of 1 mm, live conductor drawn as a flat electrode; all 10 mm wide with Neumann (insulating) sides, so the field is uniform. Maxwell C matrix [[C_p2, -C_p2], [-C_p2, C_p2 + C_ip]] with C_p2' = ε0·2.1·w/1 mm, C_ip' = ε0·4.5·w/0.25 mm: the conductor couples to the bottom plate with C_p1 = row sum 0 (the top plate shields it), not with the series value C_p2·C_ip/(C_p2 + C_ip) of the app.",
+  "source": "closed form (series dielectric layers), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_capacitance",
+  "input": {
+    "template": "custom",
+    "geometry": {},
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "planar",
+        "length_z": 1.0
+      },
+      "materials": [
+        {
+          "name": "copper",
+          "sigma": 58000000.0
+        },
+        {
+          "name": "fr4",
+          "eps_r": 4.5
+        },
+        {
+          "name": "insulation",
+          "eps_r": 2.1
+        }
+      ],
+      "shapes": [
+        {
+          "name": "box",
+          "material": "insulation",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0,
+          "x1": 0.01,
+          "y1": 0.0015500000000000002
+        },
+        {
+          "name": "bottom_plate",
+          "material": "copper",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0,
+          "x1": 0.01,
+          "y1": 0.0001
+        },
+        {
+          "name": "fr4",
+          "material": "fr4",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.0001,
+          "x1": 0.01,
+          "y1": 0.00035
+        },
+        {
+          "name": "top_plate",
+          "material": "copper",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.00035,
+          "x1": 0.01,
+          "y1": 0.00045
+        },
+        {
+          "name": "conductor",
+          "material": "copper",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.00145,
+          "x1": 0.01,
+          "y1": 0.0015500000000000002
+        }
+      ],
+      "electrodes": [
+        {
+          "name": "conductor",
+          "shapes": [
+            "conductor"
+          ],
+          "voltage": 1.0
+        },
+        {
+          "name": "top_plate",
+          "shapes": [
+            "top_plate"
+          ],
+          "voltage": 0.0
+        },
+        {
+          "name": "bottom_plate",
+          "shapes": [
+            "bottom_plate"
+          ],
+          "ground": true
+        }
+      ],
+      "mesh": {
+        "max_element_size": 0.000125
+      }
+    }
+  },
+  "expected": [
+    {"path": "/c_matrix_f_per_m/0/0", "value": 1.859379440688e-10, "rel_tol": 1e-08},
+    {"path": "/c_matrix_f_per_m/0/1", "value": -1.859379440688e-10, "rel_tol": 1e-08},
+    {"path": "/c_matrix_f_per_m/1/0", "value": -1.859379440688e-10, "rel_tol": 1e-08},
+    {"path": "/c_matrix_f_per_m/1/1", "value": 1.7796917503727998e-09, "rel_tol": 1e-08}
+  ],
+  "slow": false
+}

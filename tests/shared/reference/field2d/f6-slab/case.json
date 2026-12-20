@@ -1,0 +1,99 @@
+{
+  "id": "field2d/f6-slab",
+  "description": "F6 planar, Gmsh 2.2 import (template msh): slab L = 10 mm × 2 mm on a structured right-triangle mesh, λ = 50 W/(m·K), uniform q = 1e8 W/m³, T = 20 °C at x = 0 and 50 °C at x = L, adiabatic top and bottom. Parabolic profile T(x) = T_L + (T_R − T_L)·x/L + q·x·(L − x)/(2λ), P1-exact at the nodes; face heat flows λ·|T'|·H.",
+  "source": "closed form (1D conduction with uniform generation, Incropera & DeWitt §3.5), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_thermal",
+  "input": {
+    "template": "msh",
+    "msh": "$MeshFormat\n2.2 0 8\n$EndMeshFormat\n$PhysicalNames\n1\n2 1 \"slab\"\n$EndPhysicalNames\n$Nodes\n33\n1 0 0 0\n2 0.001 0 0\n3 0.002 0 0\n4 0.0030000000000000001 0 0\n5 0.0040000000000000001 0 0\n6 0.0050000000000000001 0 0\n7 0.0060000000000000001 0 0\n8 0.007000000000000001 0 0\n9 0.0080000000000000002 0 0\n10 0.0089999999999999993 0 0\n11 0.01 0 0\n12 0 0.001 0\n13 0.001 0.001 0\n14 0.002 0.001 0\n15 0.0030000000000000001 0.001 0\n16 0.0040000000000000001 0.001 0\n17 0.0050000000000000001 0.001 0\n18 0.0060000000000000001 0.001 0\n19 0.007000000000000001 0.001 0\n20 0.0080000000000000002 0.001 0\n21 0.0089999999999999993 0.001 0\n22 0.01 0.001 0\n23 0 0.002 0\n24 0.001 0.002 0\n25 0.002 0.002 0\n26 0.0030000000000000001 0.002 0\n27 0.0040000000000000001 0.002 0\n28 0.0050000000000000001 0.002 0\n29 0.0060000000000000001 0.002 0\n30 0.007000000000000001 0.002 0\n31 0.0080000000000000002 0.002 0\n32 0.0089999999999999993 0.002 0\n33 0.01 0.002 0\n$EndNodes\n$Elements\n40\n1 2 2 1 1 1 2 13\n2 2 2 1 1 1 13 12\n3 2 2 1 1 2 3 14\n4 2 2 1 1 2 14 13\n5 2 2 1 1 3 4 15\n6 2 2 1 1 3 15 14\n7 2 2 1 1 4 5 16\n8 2 2 1 1 4 16 15\n9 2 2 1 1 5 6 17\n10 2 2 1 1 5 17 16\n11 2 2 1 1 6 7 18\n12 2 2 1 1 6 18 17\n13 2 2 1 1 7 8 19\n14 2 2 1 1 7 19 18\n15 2 2 1 1 8 9 20\n16 2 2 1 1 8 20 19\n17 2 2 1 1 9 10 21\n18 2 2 1 1 9 21 20\n19 2 2 1 1 10 11 22\n20 2 2 1 1 10 22 21\n21 2 2 1 1 12 13 24\n22 2 2 1 1 12 24 23\n23 2 2 1 1 13 14 25\n24 2 2 1 1 13 25 24\n25 2 2 1 1 14 15 26\n26 2 2 1 1 14 26 25\n27 2 2 1 1 15 16 27\n28 2 2 1 1 15 27 26\n29 2 2 1 1 16 17 28\n30 2 2 1 1 16 28 27\n31 2 2 1 1 17 18 29\n32 2 2 1 1 17 29 28\n33 2 2 1 1 18 19 30\n34 2 2 1 1 18 30 29\n35 2 2 1 1 19 20 31\n36 2 2 1 1 19 31 30\n37 2 2 1 1 20 21 32\n38 2 2 1 1 20 32 31\n39 2 2 1 1 21 22 33\n40 2 2 1 1 21 33 32\n$EndElements\n",
+    "msh_materials": {
+      "slab": {
+        "lambda": 50.0,
+        "q": 100000000.0
+      }
+    },
+    "msh_boundaries": [
+      {
+        "name": "left",
+        "from": [
+          0.0,
+          0.0
+        ],
+        "to": [
+          0.0,
+          0.002
+        ],
+        "type": "fixed_temperature",
+        "t": 20.0
+      },
+      {
+        "name": "right",
+        "from": [
+          0.01,
+          0.0
+        ],
+        "to": [
+          0.01,
+          0.002
+        ],
+        "type": "fixed_temperature",
+        "t": 50.0
+      }
+    ],
+    "points": [
+      [
+        0.001,
+        0.001
+      ],
+      [
+        0.002,
+        0.001
+      ],
+      [
+        0.003,
+        0.001
+      ],
+      [
+        0.004,
+        0.001
+      ],
+      [
+        0.005,
+        0.001
+      ],
+      [
+        0.006,
+        0.001
+      ],
+      [
+        0.007000000000000001,
+        0.001
+      ],
+      [
+        0.008,
+        0.001
+      ],
+      [
+        0.009,
+        0.001
+      ]
+    ]
+  },
+  "expected": [
+    {"path": "/points/0/t_c", "value": 32.0, "abs_tol": 1e-09},
+    {"path": "/points/1/t_c", "value": 42.0, "abs_tol": 1e-09},
+    {"path": "/points/2/t_c", "value": 50.0, "abs_tol": 1e-09},
+    {"path": "/points/3/t_c", "value": 56.0, "abs_tol": 1e-09},
+    {"path": "/points/4/t_c", "value": 60.0, "abs_tol": 1e-09},
+    {"path": "/points/5/t_c", "value": 62.0, "abs_tol": 1e-09},
+    {"path": "/points/6/t_c", "value": 62.0, "abs_tol": 1e-09},
+    {"path": "/points/7/t_c", "value": 60.0, "abs_tol": 1e-09},
+    {"path": "/points/8/t_c", "value": 56.00000000000001, "abs_tol": 1e-09},
+    {"path": "/boundaries/0/heat_w_per_m", "value": 1300.0, "rel_tol": 1e-09},
+    {"path": "/boundaries/1/heat_w_per_m", "value": 700.0, "rel_tol": 1e-09},
+    {"path": "/t_max_c", "value": 62.0, "abs_tol": 1e-09},
+    {"path": "/source_w_per_m", "value": 2000.0, "rel_tol": 1e-12}
+  ],
+  "slow": false
+}

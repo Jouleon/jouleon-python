@@ -1,0 +1,455 @@
+{
+  "id": "examples/buck-inductor",
+  "description": "Example project examples/projects/buck-inductor.jouleon (format 11, with the stored template schematic): buck 48 V → 12 V, 20 A, ΔI = 4 A, 200 kHz, two example-si-100v at 2 K/W, 40 °C, inductor with example-ferrite core (N = 10, A_e = 50 mm², V_e = 3 cm³) and a Dowell foil winding (m = 4, h = 0.3 mm, η = 0.8, 3 mΩ) at 15 K/W to ambient. evaluate_project must reproduce the key results.",
+  "source": "reference oracles: topology/buck_oracle.py, transient/buck-mode3-inductor-ccm/oracle.py (iGSE, Dowell, triangle harmonics); README.md",
+  "status": "active",
+  "tool": "evaluate_project",
+  "input": {
+    "project": {
+      "format_version": 11,
+      "name": "Example: buck 48 V → 12 V, 20 A, 200 kHz with ferrite inductor",
+      "units": "si",
+      "parts": [
+        {
+          "id": "high_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        },
+        {
+          "id": "low_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        }
+      ],
+      "thermal": {
+        "type": "per_device",
+        "t_ambient": 40.0,
+        "devices": [
+          {
+            "part": "high_side",
+            "r_case_ambient": 2.0
+          },
+          {
+            "part": "low_side",
+            "r_case_ambient": 2.0
+          }
+        ]
+      },
+      "study": {
+        "type": "buck",
+        "operating_point": {
+          "v_in": 48.0,
+          "v_out": 12.0,
+          "i_out": 20.0,
+          "i_ripple": 4.0,
+          "f_sw": 200000.0
+        },
+        "high_side": "high_side",
+        "low_side": "low_side",
+        "inductor": {
+          "l": 1.125e-05,
+          "v_e": 3e-06,
+          "a_e": 5e-05,
+          "turns": 10,
+          "core": {
+            "type": "library",
+            "material": "example-ferrite"
+          },
+          "winding": {
+            "r_dc_20": 0.003,
+            "alpha_t": 0.00393,
+            "ac_factor": {
+              "type": "dowell",
+              "layers": 4,
+              "thickness": 0.0003,
+              "porosity": 0.8,
+              "rho_20": 1.724137931034483e-08
+            }
+          },
+          "thermal": {
+            "r_th": 15.0,
+            "reference": "ambient"
+          }
+        },
+        "schematic": {
+          "title": "Buck converter",
+          "symbols": [
+            {
+              "name": "V_in",
+              "kind": "voltage_source",
+              "params": {
+                "waveform": {
+                  "Dc": {
+                    "value": 48.0
+                  }
+                }
+              },
+              "position": {
+                "x": 0,
+                "y": 8
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "HS",
+              "kind": "mosfet",
+              "params": {
+                "r_on": 0.004,
+                "r_off": 1000000000.0,
+                "gate": {
+                  "f_sw": 200000.0,
+                  "duty": 0.25,
+                  "phase": 0.0,
+                  "t_dead": 0.0,
+                  "complementary": false
+                }
+              },
+              "position": {
+                "x": 12,
+                "y": 6
+              },
+              "rotation": 0,
+              "mirror": false,
+              "part": "high_side"
+            },
+            {
+              "name": "LS",
+              "kind": "mosfet",
+              "params": {
+                "r_on": 0.004,
+                "r_off": 1000000000.0,
+                "gate": {
+                  "f_sw": 200000.0,
+                  "duty": 0.25,
+                  "phase": 0.0,
+                  "t_dead": 0.0,
+                  "complementary": true
+                }
+              },
+              "position": {
+                "x": 12,
+                "y": 14
+              },
+              "rotation": 0,
+              "mirror": false,
+              "part": "low_side"
+            },
+            {
+              "name": "L",
+              "kind": "inductor",
+              "params": {
+                "l": 1.125e-05,
+                "i0": 18.0
+              },
+              "position": {
+                "x": 16,
+                "y": 10
+              },
+              "rotation": 270,
+              "mirror": false
+            },
+            {
+              "name": "C",
+              "kind": "capacitor",
+              "params": {
+                "c": 0.0001,
+                "v0": 12.0
+              },
+              "position": {
+                "x": 24,
+                "y": 14
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "I_load",
+              "kind": "current_source",
+              "params": {
+                "waveform": {
+                  "Dc": {
+                    "value": 20.0
+                  }
+                }
+              },
+              "position": {
+                "x": 30,
+                "y": 14
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "ground",
+              "position": {
+                "x": 0,
+                "y": 20
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "net_label",
+              "params": {
+                "net": "in"
+              },
+              "position": {
+                "x": 6,
+                "y": 2
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "net_label",
+              "params": {
+                "net": "sw"
+              },
+              "position": {
+                "x": 12,
+                "y": 10
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "net_label",
+              "params": {
+                "net": "out"
+              },
+              "position": {
+                "x": 24,
+                "y": 10
+              },
+              "rotation": 0,
+              "mirror": false
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 0,
+                  "y": 6
+                },
+                {
+                  "x": 0,
+                  "y": 2
+                },
+                {
+                  "x": 12,
+                  "y": 2
+                },
+                {
+                  "x": 12,
+                  "y": 4
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "x": 12,
+                  "y": 12
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 12,
+                  "y": 10
+                },
+                {
+                  "x": 14,
+                  "y": 10
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 18,
+                  "y": 10
+                },
+                {
+                  "x": 30,
+                  "y": 10
+                },
+                {
+                  "x": 30,
+                  "y": 12
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 24,
+                  "y": 10
+                },
+                {
+                  "x": 24,
+                  "y": 12
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 0,
+                  "y": 10
+                },
+                {
+                  "x": 0,
+                  "y": 20
+                },
+                {
+                  "x": 30,
+                  "y": 20
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 12,
+                  "y": 16
+                },
+                {
+                  "x": 12,
+                  "y": 20
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 24,
+                  "y": 16
+                },
+                {
+                  "x": 24,
+                  "y": 20
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 30,
+                  "y": 16
+                },
+                {
+                  "x": 30,
+                  "y": 20
+                }
+              ]
+            }
+          ],
+          "junctions": [
+            {
+              "x": 12,
+              "y": 10
+            },
+            {
+              "x": 24,
+              "y": 10
+            },
+            {
+              "x": 12,
+              "y": 20
+            },
+            {
+              "x": 24,
+              "y": 20
+            }
+          ]
+        }
+      },
+      "simulation": {
+        "mode": "analytic"
+      }
+    }
+  },
+  "expect_warnings": [
+    "core loss ignores DC bias"
+  ],
+  "expected": [
+    {
+      "path": "/devices/0/conduction_w",
+      "value": 0.4998443226259094,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/0/switching_w",
+      "value": 7.526400000000001,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/0/reverse_recovery_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/devices/0/t_j_c",
+      "value": 60.06561080656478,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/1/conduction_w",
+      "value": 1.3590552950670631,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/1/switching_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/devices/1/reverse_recovery_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/devices/1/t_j_c",
+      "value": 43.39763823766766,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/inductor/p_core_w",
+      "value": 0.051588099945665156,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/inductor/p_winding_w",
+      "value": 1.4648225819920921,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/inductor/t_winding_c",
+      "value": 62.74616022906636,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/total_loss_w",
+      "value": 10.901710299630732,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/efficiency",
+      "value": 0.9565498764970085,
+      "rel_tol": 1e-06
+    }
+  ],
+  "slow": false
+}

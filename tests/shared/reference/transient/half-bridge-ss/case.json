@@ -1,0 +1,60 @@
+{
+  "id": "transient/half-bridge-ss",
+  "description": "Periodic steady state of a DC-DC half bridge (ideal switches, no dead time), 400 V split DC link, R-L load (0.5 Ohm, 498.75 uH, tau = 1 ms) from the switch node to the midpoint, D = 0.525, 50 kHz: I = (2D - 1)·V_dc/(2R) = 20 A, Delta I = V_dc·D·(1 - D)/(L·f_sw) = 4 A; switch avg and RMS currents equal the mode-1 triangle closed forms.",
+  "source": "closed form (mode-1 triangle) with written curvature estimate, README.md; oracle.py (exact piecewise-linear steady state)",
+  "status": "active",
+  "tool": "periodic_steady_state",
+  "input": {
+    "template": "half_bridge",
+    "v_dc": 400.0,
+    "duty": 0.525,
+    "f_sw": 50000.0,
+    "t_dead": 0.0,
+    "load": {
+      "to": "midpoint",
+      "r": 0.5,
+      "l": 0.00049875
+    },
+    "high_side": {
+      "r_on": 0.0
+    },
+    "low_side": {
+      "r_on": 0.0
+    },
+    "dt_max": 2e-08,
+    "ss_tol": 1e-09
+  },
+  "expected": [
+    {
+      "path": "/signals/i_l/avg",
+      "value": 20.0,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/signals/i_l/pp",
+      "value": 4.0,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/signals/i_hs/avg",
+      "value": 10.5,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/signals/i_hs/rms",
+      "value": 14.515508947329405,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/signals/i_ls/avg",
+      "value": 9.5,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/signals/i_ls/rms",
+      "value": 13.807003054006083,
+      "rel_tol": 0.001
+    }
+  ],
+  "slow": false
+}

@@ -1,0 +1,81 @@
+{
+  "id": "field2d/custom-coax-c",
+  "description": "F4 planar through a free geometry model (template custom of field2d_capacitance): coax drawn as three nested circles, inner electrode a = 0.5 mm, PE dielectric ε_r = 2.25 to b = 1.75 mm, grounded shield to 2 mm. C' = 2π·ε0·ε_r/ln(b/a).",
+  "source": "closed form (Gauss's law), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_capacitance",
+  "input": {
+    "template": "custom",
+    "geometry": {},
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "planar",
+        "length_z": 1.0
+      },
+      "materials": [
+        {
+          "name": "copper",
+          "sigma": 58000000.0
+        },
+        {
+          "name": "pe",
+          "eps_r": 2.25
+        }
+      ],
+      "shapes": [
+        {
+          "name": "core",
+          "material": "copper",
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.0005
+        },
+        {
+          "name": "dielectric",
+          "material": "pe",
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.00175
+        },
+        {
+          "name": "shield",
+          "material": "copper",
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.002
+        }
+      ],
+      "electrodes": [
+        {
+          "name": "core",
+          "shapes": [
+            "core"
+          ],
+          "voltage": 1.0
+        },
+        {
+          "name": "shield",
+          "shapes": [
+            "shield"
+          ],
+          "ground": true
+        }
+      ]
+    }
+  },
+  "expected": [
+    {"path": "/c_matrix_f_per_m/0/0", "value": 9.991764953606884e-11, "rel_tol": 0.005},
+    {"path": "/energy_j_per_m/0", "value": 4.9958824768034434e-11, "rel_tol": 0.005}
+  ],
+  "slow": false
+}

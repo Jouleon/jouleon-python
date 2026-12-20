@@ -1,0 +1,98 @@
+{
+  "id": "transient/capacitive-divider-sine",
+  "description": "Issue #303: 325 V, 50 Hz sine source on the capacitive divider C1 = C2 = 1 µF with R = 1 kOhm across C2 (loop V - C1 - C2 of a voltage source and capacitors only), empty capacitors: v_b(t) = phasor solution of (C1 + C2)·dv/dt + v/R = C1·dV/dt plus the start transient (tau = 2 ms), steady-state amplitude 86.45 V; source current -C1·d(V - v_b)/dt.",
+  "source": "closed form, derivation in README.md, oracle.py (independent of the Rust implementation)",
+  "status": "active",
+  "tool": "transient_simulate",
+  "input": {
+    "circuit": {
+      "elements": [
+        {
+          "kind": "voltage_source",
+          "name": "V",
+          "nodes": [
+            "a",
+            "0"
+          ],
+          "waveform": {
+            "kind": "sine",
+            "amplitude": 325.0,
+            "f": 50.0
+          }
+        },
+        {
+          "kind": "capacitor",
+          "name": "C1",
+          "nodes": [
+            "a",
+            "b"
+          ],
+          "c": 1e-06
+        },
+        {
+          "kind": "capacitor",
+          "name": "C2",
+          "nodes": [
+            "b",
+            "0"
+          ],
+          "c": 1e-06
+        },
+        {
+          "kind": "resistor",
+          "name": "R",
+          "nodes": [
+            "b",
+            "0"
+          ],
+          "r": 1000.0
+        }
+      ]
+    },
+    "initial_state": "element_ic",
+    "t_stop": 0.1,
+    "dt_max": 7.8125e-05,
+    "probes": [
+      {
+        "name": "v_b",
+        "kind": "voltage",
+        "nodes": [
+          "b",
+          "0"
+        ]
+      },
+      {
+        "name": "i_v",
+        "kind": "current",
+        "element": "V"
+      }
+    ],
+    "sample_times": [
+      0.0005,
+      0.002,
+      0.004,
+      0.0125,
+      0.05,
+      0.0975,
+      0.1
+    ],
+    "rel_tol": 1e-08
+  },
+  "expected": [
+    {"path": "/samples/v_b/0", "value": 22.486230424400723, "rel_tol": 2e-07},
+    {"path": "/samples/i_v/0", "value": -0.061665474778512516, "rel_tol": 2e-07},
+    {"path": "/samples/v_b/1", "value": 59.32729520966457, "rel_tol": 2e-07},
+    {"path": "/samples/i_v/1", "value": -0.07096467760489378, "rel_tol": 2e-07},
+    {"path": "/samples/v_b/2", "value": 56.45733240893493, "rel_tol": 2e-07},
+    {"path": "/samples/i_v/2", "value": -0.04400425589411188, "rel_tol": 2e-07},
+    {"path": "/samples/v_b/3", "value": -84.42637207432188, "rel_tol": 2e-07},
+    {"path": "/samples/i_v/3", "value": 0.07831160990969765, "rel_tol": 2e-07},
+    {"path": "/samples/v_b/4", "value": -73.20255204837984, "rel_tol": 2e-07},
+    {"path": "/samples/i_v/4", "value": 0.08765215664502406, "rel_tol": 2e-07},
+    {"path": "/samples/v_b/5", "value": 19.238984000763846, "rel_tol": 2e-07},
+    {"path": "/samples/i_v/5", "value": -0.04571791587291871, "rel_tol": 2e-07},
+    {"path": "/samples/v_b/6", "value": 73.20255204736327, "rel_tol": 2e-07},
+    {"path": "/samples/i_v/6", "value": -0.08765215664451576, "rel_tol": 2e-07}
+  ],
+  "slow": false
+}

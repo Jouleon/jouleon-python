@@ -1,0 +1,77 @@
+{
+  "id": "transient/rlc-ringdown",
+  "description": "Series RLC ring-down: C = 1 uF precharged to 10 V discharges through R = 2 Ohm and L = 100 uH. Damped frequency omega_d = sqrt(1/(LC) - (R/(2L))^2) = 99498.744 rad/s and decay rate alpha = R/(2L) = 1e4 1/s from the ringdown measure of v_c.",
+  "source": "closed form, derivation in README.md, oracle.py (independent of the Rust implementation)",
+  "status": "active",
+  "tool": "transient_simulate",
+  "input": {
+    "circuit": {
+      "elements": [
+        {
+          "kind": "capacitor",
+          "name": "C1",
+          "nodes": [
+            "n1",
+            "0"
+          ],
+          "c": 1e-06,
+          "v0": 10.0
+        },
+        {
+          "kind": "resistor",
+          "name": "R1",
+          "nodes": [
+            "n1",
+            "n2"
+          ],
+          "r": 2.0
+        },
+        {
+          "kind": "inductor",
+          "name": "L1",
+          "nodes": [
+            "n2",
+            "0"
+          ],
+          "l": 0.0001,
+          "i0": 0.0
+        }
+      ]
+    },
+    "initial_state": "element_ic",
+    "t_stop": 0.0003,
+    "dt_max": 1e-07,
+    "probes": [
+      {
+        "name": "v_c",
+        "kind": "voltage",
+        "nodes": [
+          "n1",
+          "0"
+        ]
+      }
+    ],
+    "sample_times": [],
+    "measures": [
+      {
+        "name": "ring",
+        "kind": "ringdown",
+        "probe": "v_c",
+        "final_value": 0.0
+      }
+    ]
+  },
+  "expected": [
+    {
+      "path": "/measures/ring/omega_d_rad_s",
+      "value": 99498.74371066199,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/measures/ring/alpha_per_s",
+      "value": 10000.0,
+      "rel_tol": 0.001
+    }
+  ],
+  "slow": false
+}

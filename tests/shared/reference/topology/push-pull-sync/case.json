@@ -1,0 +1,105 @@
+{
+  "id": "topology/push-pull-sync",
+  "description": "Push-pull 48 V → 5 V, 20 A, n = 4, ΔI = 6 A, 200 kHz with synchronous rectifiers (R_DS(on) = 3 mΩ, negative drain → source current): D = 0.208333, switch I_rms = 2.290720 A, rectifier I_rms = 11.947 A. Pending until V23-CORE-05 and V23-AI-01 (proposed tool push_pull_losses).",
+  "source": "closed form (Erickson & Maksimović, 3rd ed., ch. 6), derivation in README.md; oracle tests/oracle/v23_push_pull.py (closed form + simulated output inductor current)",
+  "status": "active",
+  "tool": "push_pull_losses",
+  "input": {
+    "v_in": 48.0,
+    "v_out": 5.0,
+    "i_out": 20.0,
+    "n": 4.0,
+    "i_ripple": 6.0,
+    "f_sw": 200000.0,
+    "switches_device": {
+      "r_ds_on_25": 0.015,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 6e-05,
+      "e_off_ref": 4e-05,
+      "i_ref": 50.0,
+      "v_ref": 50.0
+    },
+    "rectifier_device": {
+      "r_ds_on_25": 0.003,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 6e-05,
+      "e_off_ref": 4e-05,
+      "i_ref": 50.0,
+      "v_ref": 50.0
+    },
+    "t_j": 25.0
+  },
+  "expected": [
+    {
+      "path": "/duty",
+      "value": 0.20833333333333334,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_in_avg_a",
+      "value": 2.0833333333333335,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/switches/a/i_avg_a",
+      "value": 1.0416666666666667,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/switches/a/i_rms_a",
+      "value": 2.29071950123391,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/switches/a/i_on_a",
+      "value": 4.25,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/switches/a/i_off_a",
+      "value": 5.75,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/switches/a/v_block_v",
+      "value": 96.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/switches/a/conduction_w",
+      "value": 0.07871093750000001,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/a/i_avg_a",
+      "value": -10.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/a/i_rms_a",
+      "value": 11.946931265670974,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/a/i_on_a",
+      "value": -11.5,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/a/i_off_a",
+      "value": -8.5,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/a/v_block_v",
+      "value": 24.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/a/conduction_w",
+      "value": 0.42818750000000005,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

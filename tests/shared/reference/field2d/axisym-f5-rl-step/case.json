@@ -1,0 +1,96 @@
+{
+  "id": "field2d/axisym-f5-rl-step",
+  "description": "Axisymmetric F5 (custom model, ψ = r·A_φ device in the MNA circuit, v2.9.0): the solenoid of axisym-solenoid-core-l (linear μ_r 1000, stranded, no conducting region) behind R = 10 Ω, 10 V step at t = 0: i(t) = V/R·(1 − e^(−tR/L)), τ = L/R = 9.872 ms, at t = 5 ms and 10 ms; h = 50 µs = τ/197, backward Euler lags by ≈ h/(2τ)·(t/τ)·e^(−t/τ)/(1 − e^(−t/τ)) ≈ 0.2 %; 0.5 % (issue #280: axisymmetric F5 with circuit coupling).",
+  "source": "closed form RL step with L from axisym_solenoid.py, oracle.py",
+  "status": "active",
+  "tool": "field2d_transient",
+  "input": {
+    "template": "custom",
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "axisymmetric"
+      },
+      "materials": [
+        {
+          "name": "air"
+        },
+        {
+          "name": "core",
+          "mu_r": 1000.0
+        },
+        {
+          "name": "copper"
+        }
+      ],
+      "shapes": [
+        {
+          "name": "box",
+          "material": "air",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.0,
+          "x1": 0.012,
+          "y1": 0.01
+        },
+        {
+          "name": "core",
+          "material": "core",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.0,
+          "x1": 0.005,
+          "y1": 0.01
+        },
+        {
+          "name": "winding",
+          "material": "copper",
+          "type": "rectangle",
+          "x0": 0.005,
+          "y0": 0.0,
+          "x1": 0.007,
+          "y1": 0.01
+        }
+      ],
+      "boundary_conditions": [],
+      "conductors": [
+        {
+          "name": "coil",
+          "coil": "coil",
+          "shapes": [
+            "winding"
+          ],
+          "direction": "positive",
+          "kind": "stranded",
+          "turns": 100
+        }
+      ],
+      "mesh": {
+        "max_element_size": 0.0005
+      }
+    },
+    "mode": "voltage_step",
+    "v_step": 10.0,
+    "r_series": 10.0,
+    "r_dc": 0.0,
+    "h": 5e-05,
+    "t_stop": 0.01,
+    "sample_times": [
+      0.005,
+      0.01
+    ]
+  },
+  "expected": [
+    {
+      "path": "/samples/0/i_a",
+      "value": 0.3973733071364971,
+      "rel_tol": 0.005
+    },
+    {
+      "path": "/samples/1/i_a",
+      "value": 0.6368410690483973,
+      "rel_tol": 0.005
+    }
+  ],
+  "slow": false
+}

@@ -1,0 +1,175 @@
+{
+  "id": "topology/dab-sps-zvs-boundary",
+  "description": "DAB 800 V / 300 V (n = 2, d = n·V_2/V_1 = 0.75, L_s = 60 µH, 100 kHz) exactly at the secondary ZVS boundary φ = (π/2)(1 − d) = π/8 (Kheraluwala et al. 1992): the inductor current is zero when the secondary bridge steps up, so the secondary legs commutate 0 A (turn-on and turn-off current 0, no switching loss whatever the energy model), while the primary keeps ZVS (i(0) = −14.5833 A). P = 4375 W. Complements dab-sps-light-load-zvs-loss (φ = π/12, hard secondary turn-on at +5.56 A).",
+  "source": "closed form (Kheraluwala et al., IEEE TIA 28(6), 1992: P and the ZVS boundary; switching currents as Krismer, ETH diss. 2010, ch. 2), derivation in README.md; oracle tests/oracle/v23_dab.py (closed form + integrated square-wave inductor voltage)",
+  "status": "active",
+  "tool": "dab_losses",
+  "input": {
+    "v_in": 800.0,
+    "v_out": 300.0,
+    "n": 2.0,
+    "l_s": 6e-05,
+    "phase_shift": 0.39269908169872414,
+    "f_sw": 100000.0,
+    "primary_device": {
+      "r_ds_on_25": 0.025,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 0.0005,
+      "e_off_ref": 0.00015,
+      "i_ref": 40.0,
+      "v_ref": 800.0
+    },
+    "secondary_device": {
+      "r_ds_on_25": 0.05,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 1.5e-05,
+      "e_off_ref": 5e-06,
+      "i_ref": 15.0,
+      "v_ref": 400.0
+    },
+    "t_j": 25.0
+  },
+  "expected": [
+    {
+      "path": "/power_w",
+      "value": 4375.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_in_avg_a",
+      "value": 5.46875,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_out_avg_a",
+      "value": 14.583333333333334,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_l_rms_a",
+      "value": 8.419691425682043,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_l_peak_a",
+      "value": 14.583333333333336,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/transformer_secondary_rms_a",
+      "value": 16.839382851364086,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_on_a",
+      "value": -14.583333333333336,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_off_a",
+      "value": 14.583333333333336,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_avg_a",
+      "value": 2.734375,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_rms_a",
+      "value": 5.9536209025980025,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/conduction_w",
+      "value": 0.8861400462962964,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/b_lower/i_on_a",
+      "value": -14.583333333333336,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/b_lower/i_off_a",
+      "value": 14.583333333333336,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/i_on_a",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/i_off_a",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/switching_w",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_lower/i_on_a",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_lower/i_off_a",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_lower/switching_w",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/b_upper/i_on_a",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/b_upper/i_off_a",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/b_upper/switching_w",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/b_lower/i_on_a",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/b_lower/i_off_a",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/b_lower/switching_w",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/i_avg_a",
+      "value": -7.291666666666667,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/i_rms_a",
+      "value": 11.907241805196005,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/conduction_w",
+      "value": 7.089120370370371,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

@@ -1,0 +1,57 @@
+{
+  "id": "transient/buck-ideal-ss",
+  "description": "Periodic steady state of an ideal synchronous buck (ideal switches, no dead time, lossless L and C), 48 V, D = 0.25, 100 kHz, L = 22 uH, C = 470 uF, 1.2 Ohm load: V_out = D·V_in, I_L,avg = V_out/R, Delta I_L = (V_in - V_out)·D/(L·f_sw), Delta V = Delta I/(8·f_sw·C).",
+  "source": "closed form with written error estimate, README.md; oracle.py (exact piecewise-linear steady state)",
+  "status": "active",
+  "tool": "periodic_steady_state",
+  "input": {
+    "template": "buck",
+    "v_in": 48.0,
+    "duty": 0.25,
+    "f_sw": 100000.0,
+    "t_dead": 0.0,
+    "l": 2.2e-05,
+    "r_l": 0.0,
+    "c_out": 0.00047,
+    "esr": 0.0,
+    "load": {
+      "r": 1.2
+    },
+    "high_side": {
+      "r_on": 0.0
+    },
+    "low_side": {
+      "r_on": 0.0
+    },
+    "dt_max": 1e-08,
+    "ss_tol": 1e-09
+  },
+  "expected": [
+    {
+      "path": "/signals/v_out/avg",
+      "value": 12.0,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/signals/i_l/avg",
+      "value": 10.0,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/signals/i_hs/avg",
+      "value": 2.5,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/signals/i_l/pp",
+      "value": 4.090909090909092,
+      "rel_tol": 0.0005
+    },
+    {
+      "path": "/signals/v_out/pp",
+      "value": 0.010880077369439073,
+      "rel_tol": 0.003
+    }
+  ],
+  "slow": false
+}

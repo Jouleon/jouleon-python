@@ -1,0 +1,114 @@
+{
+  "id": "magnetics/design-toroid-ungapped",
+  "description": "Ungapped example-toroid (27 × 14 × 11 mm) with example-powder (μ_r = 60), N = 40, buck 48 → 12 V, 2 A, ΔI = 0.5 A, 100 kHz: L = μ0·μ_r·N²·A_e/l_e with A_e, l_e from the IEC 60205 constants of the dimensions (checks the library's toroid constants too), A_L, B̂, F = 1 (issue #192 acceptance 1).",
+  "source": "closed form: IEC 60205:2016 core constants, magnetic circuit L = μ0·μ_r·N²·A_e/l_e",
+  "status": "active",
+  "tool": "magnetics_design",
+  "input": {
+    "action": "evaluate",
+    "project": {
+      "format_version": 8,
+      "name": "Reference: ungapped example-toroid, example-powder, N = 40",
+      "units": "si",
+      "parts": [
+        {
+          "id": "high_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        },
+        {
+          "id": "low_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        }
+      ],
+      "thermal": {
+        "type": "per_device",
+        "t_ambient": 40.0,
+        "devices": [
+          {
+            "part": "high_side",
+            "r_case_ambient": 2.0
+          },
+          {
+            "part": "low_side",
+            "r_case_ambient": 2.0
+          }
+        ]
+      },
+      "study": {
+        "type": "buck",
+        "operating_point": {
+          "v_in": 48.0,
+          "v_out": 12.0,
+          "i_out": 2.0,
+          "i_ripple": 0.5,
+          "f_sw": 100000.0
+        },
+        "high_side": "high_side",
+        "low_side": "low_side",
+        "inductor": {
+          "v_e": 4.1387414408890105e-06,
+          "a_e": 6.898431601792467e-05,
+          "turns": 40,
+          "core": {
+            "type": "library",
+            "material": "example-powder"
+          },
+          "winding": {
+            "r_dc_20": 0.0123,
+            "alpha_t": 0.00393,
+            "ac_factor": {
+              "type": "none"
+            }
+          },
+          "thermal": {
+            "r_th": 15.0,
+            "reference": "ambient"
+          },
+          "design": {
+            "core": "example-toroid",
+            "gap": 0.0,
+            "fringing": true,
+            "conductor": {
+              "type": "round",
+              "d": 0.0005,
+              "d_outer": 0.00056
+            }
+          }
+        }
+      },
+      "simulation": {
+        "mode": "analytic"
+      }
+    }
+  },
+  "expected": [
+    {
+      "path": "/result/reluctance/l",
+      "value": 0.00013871183816088306,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/reluctance/a_l",
+      "value": 8.669489885055192e-08,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/reluctance/fringing_factor",
+      "value": 1.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/b_peak",
+      "value": 0.11310601230752632,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/p_core",
+      "value": 0.006675648439831498,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

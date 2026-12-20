@@ -1,0 +1,156 @@
+{
+  "id": "field2d/probe-custom-two-wire-b",
+  "description": "Field probe through a free geometry model (template custom of field2d_extract_rl): go and return wire of a cable, copper, radius 0.9 mm, centres 7 mm apart, 1 A, inside a circular flux wall A = 0 of radius 20 mm; B at four sensor positions at 0 Hz and 50 Hz. Two line currents and their images in the wall: B = Σ μ0·I/(2π·d²)·(−Δy, Δx).",
+  "source": "closed form (Biot-Savart for line currents, method of images in a circle), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_extract_rl",
+  "input": {
+    "template": "custom",
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "planar",
+        "length_z": 1.0
+      },
+      "materials": [
+        {
+          "name": "copper",
+          "sigma": 58000000.0
+        },
+        {
+          "name": "air"
+        }
+      ],
+      "shapes": [
+        {
+          "name": "go",
+          "material": "copper",
+          "type": "circle",
+          "center": [
+            -0.0035,
+            0.0
+          ],
+          "radius": 0.0009
+        },
+        {
+          "name": "return",
+          "material": "copper",
+          "type": "circle",
+          "center": [
+            0.0035,
+            0.0
+          ],
+          "radius": 0.0009
+        },
+        {
+          "name": "air",
+          "material": "air",
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.02
+        }
+      ],
+      "boundary_conditions": [
+        {
+          "name": "wall",
+          "on": {
+            "shape": "air"
+          },
+          "condition": {
+            "type": "dirichlet",
+            "value": 0.0
+          }
+        }
+      ],
+      "conductors": [
+        {
+          "name": "go",
+          "coil": "cable",
+          "shapes": [
+            "go"
+          ],
+          "direction": "positive",
+          "kind": "solid"
+        },
+        {
+          "name": "return",
+          "coil": "cable",
+          "shapes": [
+            "return"
+          ],
+          "direction": "negative",
+          "kind": "solid"
+        }
+      ],
+      "mesh": {
+        "max_element_size": 0.0005
+      }
+    },
+    "frequencies": [
+      0.0,
+      50.0
+    ],
+    "points": [
+      [
+        0.0,
+        0.005
+      ],
+      [
+        0.01,
+        0.0
+      ],
+      [
+        0.006,
+        0.008
+      ],
+      [
+        0.0,
+        -0.012
+      ]
+    ]
+  },
+  "expected": [
+    {"path": "/results/0/points/0/b_x_t", "value": 8.337980574534519e-22, "abs_tol": 2.56e-07},
+    {"path": "/results/0/points/0/b_y_t", "value": 3.4090579056530956e-05, "abs_tol": 2.56e-07},
+    {"path": "/results/0/points/0/b_abs_t", "value": 3.4090579056530956e-05, "abs_tol": 2.56e-07},
+    {"path": "/results/0/coils/0/points/0/b_abs_t", "value": 3.4090579056530956e-05, "abs_tol": 2.56e-07},
+    {"path": "/results/1/points/0/b_x_re_t", "value": 8.337980574534519e-22, "abs_tol": 2.56e-07},
+    {"path": "/results/1/points/0/b_y_re_t", "value": 3.4090579056530956e-05, "abs_tol": 2.56e-07},
+    {"path": "/results/1/points/0/b_abs_t", "value": 3.4090579056530956e-05, "abs_tol": 2.56e-07},
+    {"path": "/results/1/points/0/b_x_im_t", "value": 0.0, "abs_tol": 2.56e-07},
+    {"path": "/results/1/points/0/b_y_im_t", "value": 0.0, "abs_tol": 2.56e-07},
+    {"path": "/results/0/points/1/b_x_t", "value": 0.0, "abs_tol": 1.46e-07},
+    {"path": "/results/0/points/1/b_y_t", "value": -1.9481419586498096e-05, "abs_tol": 1.46e-07},
+    {"path": "/results/0/points/1/b_abs_t", "value": 1.9481419586498096e-05, "abs_tol": 1.46e-07},
+    {"path": "/results/0/coils/0/points/1/b_abs_t", "value": 1.9481419586498096e-05, "abs_tol": 1.46e-07},
+    {"path": "/results/1/points/1/b_x_re_t", "value": 0.0, "abs_tol": 1.46e-07},
+    {"path": "/results/1/points/1/b_y_re_t", "value": -1.9481419586498096e-05, "abs_tol": 1.46e-07},
+    {"path": "/results/1/points/1/b_abs_t", "value": 1.9481419586498096e-05, "abs_tol": 1.46e-07},
+    {"path": "/results/1/points/1/b_x_im_t", "value": 0.0, "abs_tol": 1.46e-07},
+    {"path": "/results/1/points/1/b_y_im_t", "value": 0.0, "abs_tol": 1.46e-07},
+    {"path": "/results/0/points/2/b_x_t", "value": 1.237741556368284e-05, "abs_tol": 9.37e-08},
+    {"path": "/results/0/points/2/b_y_t", "value": 1.7079033373390249e-06, "abs_tol": 9.37e-08},
+    {"path": "/results/0/points/2/b_abs_t", "value": 1.2494692867205339e-05, "abs_tol": 9.37e-08},
+    {"path": "/results/0/coils/0/points/2/b_abs_t", "value": 1.2494692867205339e-05, "abs_tol": 9.37e-08},
+    {"path": "/results/1/points/2/b_x_re_t", "value": 1.237741556368284e-05, "abs_tol": 9.37e-08},
+    {"path": "/results/1/points/2/b_y_re_t", "value": 1.7079033373390249e-06, "abs_tol": 9.37e-08},
+    {"path": "/results/1/points/2/b_abs_t", "value": 1.2494692867205339e-05, "abs_tol": 9.37e-08},
+    {"path": "/results/1/points/2/b_x_im_t", "value": 0.0, "abs_tol": 9.37e-08},
+    {"path": "/results/1/points/2/b_y_im_t", "value": 0.0, "abs_tol": 9.37e-08},
+    {"path": "/results/0/points/3/b_x_t", "value": -6.88214269644119e-22, "abs_tol": 4.12e-08},
+    {"path": "/results/0/points/3/b_y_t", "value": 5.498166714993267e-06, "abs_tol": 4.12e-08},
+    {"path": "/results/0/points/3/b_abs_t", "value": 5.498166714993267e-06, "abs_tol": 4.12e-08},
+    {"path": "/results/0/coils/0/points/3/b_abs_t", "value": 5.498166714993267e-06, "abs_tol": 4.12e-08},
+    {"path": "/results/1/points/3/b_x_re_t", "value": -6.88214269644119e-22, "abs_tol": 4.12e-08},
+    {"path": "/results/1/points/3/b_y_re_t", "value": 5.498166714993267e-06, "abs_tol": 4.12e-08},
+    {"path": "/results/1/points/3/b_abs_t", "value": 5.498166714993267e-06, "abs_tol": 4.12e-08},
+    {"path": "/results/1/points/3/b_x_im_t", "value": 0.0, "abs_tol": 4.12e-08},
+    {"path": "/results/1/points/3/b_y_im_t", "value": 0.0, "abs_tol": 4.12e-08},
+    {"path": "/results/0/points/1/a_z_wb_per_m", "value": -1.1108776626779346e-07, "abs_tol": 3.33e-10},
+    {"path": "/results/0/points/2/a_z_wb_per_m", "value": -5.773507066850778e-08, "abs_tol": 3.33e-10}
+  ],
+  "slow": false
+}

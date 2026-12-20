@@ -1,0 +1,39 @@
+{
+  "id": "thermal/shared-heatsink-coupled",
+  "description": "Two devices with temperature-dependent losses P_i = P_fixed,i + P_c25,i·(1 + alpha_i·(T_j,i - 25 °C)) on one heat sink. The multi-device electro-thermal fixed point is solved exactly as a linear 2x2 system (I - M·D)·theta = M·q.",
+  "source": "closed form (linear algebra), derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "shared_heatsink_temperatures",
+  "input": {
+    "t_ambient": 40.0,
+    "r_th_sink_ambient": 0.4,
+    "devices": [
+      {
+        "id": "Q1",
+        "p_fixed_w": 20.0,
+        "p_cond_25_w": 8.0,
+        "alpha_per_k": 0.007,
+        "r_th_jc": 0.5,
+        "r_th_case_sink": 0.2
+      },
+      {
+        "id": "Q2",
+        "p_fixed_w": 5.0,
+        "p_cond_25_w": 6.0,
+        "alpha_per_k": 0.005,
+        "r_th_jc": 0.8,
+        "r_th_case_sink": 0.3
+      }
+    ]
+  },
+  "expected": [
+    { "path": "/t_sink_c", "value": 57.36323299213575, "rel_tol": 1e-6 },
+    { "path": "/devices/0/t_j_c", "value": 79.083298284904, "rel_tol": 1e-6 },
+    { "path": "/devices/0/t_case_c", "value": 63.56896593292667, "rel_tol": 1e-6 },
+    { "path": "/devices/0/power_w", "value": 31.028664703954625, "rel_tol": 1e-6 },
+    { "path": "/devices/1/t_j_c", "value": 70.980592546159, "rel_tol": 1e-6 },
+    { "path": "/devices/1/t_case_c", "value": 61.07705832505117, "rel_tol": 1e-6 },
+    { "path": "/devices/1/power_w", "value": 12.37941777638477, "rel_tol": 1e-6 }
+  ],
+  "slow": false
+}

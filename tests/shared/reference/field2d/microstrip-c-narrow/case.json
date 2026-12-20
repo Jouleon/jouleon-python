@@ -1,0 +1,25 @@
+{
+  "id": "field2d/microstrip-c-narrow",
+  "description": "F4 planar microstrip, zero-thickness strip w = 0.2 mm on h = 1 mm, ε_r = 4.4 (w/h = 0.2): C', C' in air, ε_eff = C'/C'_air and Z0 = 1/(c0·√(C'·C'_air)) within 2 % of Hammerstad–Jensen.",
+  "source": "literature: Hammerstad & Jensen, IEEE MTT-S Digest 1980, pp. 407-409; cross-checked in oracle.py by a spectral-domain Galerkin method",
+  "status": "active",
+  "tool": "field2d_capacitance",
+  "input": {
+    "template": "microstrip",
+    "geometry": {
+      "width": 0.0002,
+      "height": 0.001,
+      "strip_thickness": 0.0
+    },
+    "materials": {
+      "eps_r": 4.4
+    }
+  },
+  "expected": [
+    {"path": "/c_matrix_f_per_m/0/0", "value": 4.458489896677209e-11, "rel_tol": 0.02},
+    {"path": "/c_air_f_per_m", "value": 1.5076045990424334e-11, "rel_tol": 0.02},
+    {"path": "/eps_eff", "value": 2.9573337064035576, "rel_tol": 0.02},
+    {"path": "/z0_ohm", "value": 128.65944594785253, "rel_tol": 0.02}
+  ],
+  "slow": false
+}

@@ -1,0 +1,92 @@
+{
+  "id": "topology/bidirectional-cll-time-domain-po",
+  "description": "Bidirectional CLL (tank of Hillers/Christen/Biela 2012) at the nominal 450 V → 48 V (M = 1.333) and 127 kHz below resonance, exact periodic steady state of the ideal circuit (mode 3): PO mode (rectifier blocks for the last 11.96 % of each half period), P = 1683.03 W ≈ the paper's 1.65 kW, ZVS at −5.8108 A. FHA has no solution here (its no-load gain at f_n = 0.906 is 1.278 < 1.333). (f/P)·dP/df = −226: tolerance 5e-3 (README). Active since V23-AI-03 (tool periodic_steady_state, template bidirectional_cll).",
+  "source": "exact ideal circuit: piecewise-linear modes by matrix exponential, Newton shooting on the half-wave symmetry, checked by RK4 and power balance; derivation in README.md; Hillers, Christen, Biela, EPE-PEMC 2012, DOI 10.1109/EPEPEMC.2012.6397282 (tank values); oracle tests/oracle/v23_resonant.py",
+  "status": "active",
+  "tool": "periodic_steady_state",
+  "input": {
+    "v_in": 450.0,
+    "v_out": 48.0,
+    "n": 12.5,
+    "c_s": 7.5e-09,
+    "l_s": 0.000172,
+    "l_p": 0.000172,
+    "f_sw": 127000.0,
+    "t_dead": 0.0,
+    "primary_device": {
+      "r_ds_on_25": 1e-06,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 1.5e-05,
+      "e_off_ref": 5e-06,
+      "i_ref": 15.0,
+      "v_ref": 400.0
+    },
+    "secondary_device": {
+      "r_ds_on_25": 1e-06,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 1.5e-05,
+      "e_off_ref": 5e-06,
+      "i_ref": 15.0,
+      "v_ref": 400.0
+    },
+    "t_j": 25.0,
+    "template": "bidirectional_cll",
+    "dt_max": 7e-09,
+    "ss_tol": 1e-09,
+    "k_snubber": 1e-08,
+    "secondary_leakage_rel": 1e-06
+  },
+  "expected": [
+    {
+      "path": "/f_r_hz",
+      "value": 140128.11389146233,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/p_out_w",
+      "value": 1683.0285663049685,
+      "rel_tol": 0.005
+    },
+    {
+      "path": "/i_out_a",
+      "value": 35.06309513135351,
+      "rel_tol": 0.005
+    },
+    {
+      "path": "/i_in_avg_a",
+      "value": 3.7400634806839017,
+      "rel_tol": 0.005
+    },
+    {
+      "path": "/tank_rms_a",
+      "value": 5.696945505084962,
+      "rel_tol": 0.005
+    },
+    {
+      "path": "/magnetizing_rms_a",
+      "value": 3.9001633480576476,
+      "rel_tol": 0.005
+    },
+    {
+      "path": "/transformer_secondary_rms_a",
+      "value": 42.63667225900025,
+      "rel_tol": 0.005
+    },
+    {
+      "path": "/primary/a_upper/i_rms_a",
+      "value": 4.028348798695797,
+      "rel_tol": 0.005
+    },
+    {
+      "path": "/primary/a_upper/i_on_a",
+      "value": -5.810754810377579,
+      "rel_tol": 0.005
+    },
+    {
+      "path": "/secondary/a_upper/i_rms_a",
+      "value": 30.148680081567427,
+      "rel_tol": 0.005
+    }
+  ],
+  "slow": false
+}

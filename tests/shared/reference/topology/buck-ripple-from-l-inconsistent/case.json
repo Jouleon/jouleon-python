@@ -1,0 +1,22 @@
+{
+  "id": "topology/buck-ripple-from-l-inconsistent",
+  "description": "As topology/buck-ripple-from-l, but with both L = 15 µH (ΔI = 3 A) and i_ripple = 4 A given: inconsistent input must be a tool error (BETA-CORE-01 scope 2).",
+  "source": "closed form: ΔI(L) = 3 A ≠ 4 A; README.md",
+  "status": "active",
+  "tool": "buck_losses",
+  "input": {
+    "v_in": 48.0,
+    "v_out": 12.0,
+    "i_out": 20.0,
+    "l": 1.5e-05,
+    "f_sw": 200000.0,
+    "high_side": "example-si-100v",
+    "low_side": "example-si-100v",
+    "t_ambient": 40.0,
+    "r_th_case_ambient": 2.0,
+    "i_ripple": 4.0
+  },
+  "expect_error": true,
+  "expected": [],
+  "slow": false
+}

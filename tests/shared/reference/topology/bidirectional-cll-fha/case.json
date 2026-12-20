@@ -1,0 +1,96 @@
+{
+  "id": "topology/bidirectional-cll-fha",
+  "description": "Bidirectional CLL (LLC tank C_s–L_s, L_p = magnetizing) with the tank of Hillers/Christen/Biela 2012 (n = 12.5, L_s = L_p = 172 µH, C_s = 7.5 nF, f_r = 140.13 kHz), forward 450 V → 30 V at 150 kHz, simulation mode 1 = first-harmonic approximation (labelled approximation): M = n·V_out/V_in = 0.8333 fixes Q = 3.0188 (R_ac = 50.16 Ω = 8n²R_L/π², R_L = 0.3961 Ω), P_FHA = 2272.25 W. The exact ideal circuit gives 1421.48 W at this point (case bidirectional-cll-time-domain); the case checks the FHA formulas, not the physics. Active since V23-AI-03 (tool bidirectional_cll_losses).",
+  "source": "FHA closed form (Steigerwald 1988; LLC gain M = 1/|1 + (1/k)(1 − 1/f_n²) + jQ(f_n − 1/f_n)|), derivation in README.md; Hillers, Christen, Biela, EPE-PEMC 2012, DOI 10.1109/EPEPEMC.2012.6397282 (tank values); oracle tests/oracle/v23_resonant.py",
+  "status": "active",
+  "tool": "bidirectional_cll_losses",
+  "input": {
+    "v_in": 450.0,
+    "v_out": 30.0,
+    "n": 12.5,
+    "c_s": 7.5e-09,
+    "l_s": 0.000172,
+    "l_p": 0.000172,
+    "f_sw": 150000.0,
+    "primary_device": {
+      "r_ds_on_25": 0.05,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 1.5e-05,
+      "e_off_ref": 5e-06,
+      "i_ref": 15.0,
+      "v_ref": 400.0
+    },
+    "secondary_device": {
+      "r_ds_on_25": 0.004,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 6e-05,
+      "e_off_ref": 4e-05,
+      "i_ref": 50.0,
+      "v_ref": 50.0
+    },
+    "t_j": 25.0
+  },
+  "expected": [
+    {
+      "path": "/f_r_hz",
+      "value": 140128.11389146233,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/p_out_w",
+      "value": 2272.2543608102546,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_out_a",
+      "value": 75.74181202700849,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_in_avg_a",
+      "value": 5.0494541351338995,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/tank_rms_a",
+      "value": 7.045124048768997,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/magnetizing_rms_a",
+      "value": 2.0827004660274575,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/transformer_secondary_rms_a",
+      "value": 84.12800108999853,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_rms_a",
+      "value": 4.981654989184983,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_on_a",
+      "value": -6.029614564186736,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/conduction_w",
+      "value": 1.2408443215635818,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/i_rms_a",
+      "value": 59.48748005840722,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/conduction_w",
+      "value": 14.15504113479759,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

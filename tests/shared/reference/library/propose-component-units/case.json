@@ -1,0 +1,163 @@
+{
+  "id": "library/propose-component-units",
+  "description": "propose_component converts datasheet units with SI prefixes to SI (mΩ, nC, µJ/uJ, kV, °C/W) and keeps the page of every value; fields come back in key order, all unconfirmed.",
+  "source": "closed form: SI prefix definitions (BIPM SI Brochure, 9th ed., Table 7); fictional fixture values",
+  "status": "active",
+  "tool": "propose_component",
+  "input": {
+    "device_kind": "mosfet",
+    "part_number": "example-mosfet-650v",
+    "manufacturer": "Example Semiconductors (fictional)",
+    "document_title": "example-mosfet-650v 650 V N-channel power MOSFET (fictional test fixture)",
+    "revision": "Revision 1.2",
+    "fields": [
+      {
+        "key": "v_ds_max",
+        "value": 650,
+        "unit": "V",
+        "page": 1,
+        "quote": "Drain-source voltage VDS 650 V",
+        "statistic": "rating"
+      },
+      {
+        "key": "r_ds_on_25",
+        "value": 45,
+        "unit": "mΩ",
+        "page": 2,
+        "quote": "Drain-source on-state resistance RDS(on) VGS = 10 V, ID = 15 A, Tj = 25 °C – 45 60 mΩ",
+        "statistic": "typ"
+      },
+      {
+        "key": "q_g",
+        "value": 68,
+        "unit": "nC",
+        "page": 2,
+        "quote": "Total gate charge Qg VDS = 400 V, ID = 15 A, VGS = 0 to 10 V – 68 – nC",
+        "statistic": "typ"
+      },
+      {
+        "key": "e_on",
+        "value": 120,
+        "unit": "µJ",
+        "page": 3,
+        "quote": "Turn-on energy Eon VDS = 400 V, ID = 15 A, RG = 10 Ω, Tj = 25 °C – 120 – µJ",
+        "statistic": "typ"
+      },
+      {
+        "key": "e_off",
+        "value": 35,
+        "unit": "uJ",
+        "page": 3,
+        "quote": "Turn-off energy Eoff VDS = 400 V, ID = 15 A, RG = 10 Ω, Tj = 25 °C – 35 – µJ",
+        "statistic": "typ"
+      },
+      {
+        "key": "e_test_current",
+        "value": 15,
+        "unit": "A",
+        "page": 3,
+        "quote": "Turn-on energy Eon VDS = 400 V, ID = 15 A, RG = 10 Ω, Tj = 25 °C – 120 – µJ",
+        "statistic": "unknown"
+      },
+      {
+        "key": "e_test_voltage",
+        "value": 0.4,
+        "unit": "kV",
+        "page": 3,
+        "quote": "Switching test conditions VDS = 0.4 kV, ID = 15 A (fictional fixture)",
+        "statistic": "unknown"
+      },
+      {
+        "key": "r_th_jc",
+        "value": 0.45,
+        "unit": "°C/W",
+        "page": 1,
+        "quote": "Thermal resistance, junction - case Rth(j-c) – 0.45 0.55 °C/W",
+        "statistic": "typ"
+      }
+    ]
+  },
+  "expected": [
+    {
+      "path": "/candidate/fields/0/value_si",
+      "value": 650.0,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/candidate/fields/0/page",
+      "value": 1,
+      "abs_tol": 0
+    },
+    {
+      "path": "/candidate/fields/1/value_si",
+      "value": 0.045,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/candidate/fields/1/page",
+      "value": 2,
+      "abs_tol": 0
+    },
+    {
+      "path": "/candidate/fields/2/value_si",
+      "value": 6.8e-08,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/candidate/fields/2/page",
+      "value": 2,
+      "abs_tol": 0
+    },
+    {
+      "path": "/candidate/fields/3/value_si",
+      "value": 0.00012,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/candidate/fields/3/page",
+      "value": 3,
+      "abs_tol": 0
+    },
+    {
+      "path": "/candidate/fields/4/value_si",
+      "value": 3.5e-05,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/candidate/fields/4/page",
+      "value": 3,
+      "abs_tol": 0
+    },
+    {
+      "path": "/candidate/fields/5/value_si",
+      "value": 15.0,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/candidate/fields/5/page",
+      "value": 3,
+      "abs_tol": 0
+    },
+    {
+      "path": "/candidate/fields/6/value_si",
+      "value": 400.0,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/candidate/fields/6/page",
+      "value": 3,
+      "abs_tol": 0
+    },
+    {
+      "path": "/candidate/fields/7/value_si",
+      "value": 0.45,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/candidate/fields/7/page",
+      "value": 1,
+      "abs_tol": 0
+    }
+  ],
+  "slow": false
+}

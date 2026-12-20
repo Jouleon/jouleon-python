@@ -1,0 +1,95 @@
+{
+  "id": "topology/boost-dcm-diode-verifier",
+  "description": "Asynchronous boost (boost diode) 12 V → 48 V, 0.25 A, L = 11.25 µH, 200 kHz: DCM (K = 2L/(R·T) = 0.0234 < K_crit = D(1 − D)² = 0.0469), D = √(K·M(M − 1)) = 0.53033 instead of 0.75, I_pk = 2√2 A, diode conduction D₂ = 0.17678; switch turns on at zero current, diode turns off at zero current; conduction losses with R_DS(on) = 4 mΩ and V_F0 = 0.45 V, r_F = 20 mΩ. Pending until V23-CORE-02 and V23-AI-01 (proposed tool boost_losses with the inductance l instead of i_ripple).",
+  "source": "closed form (Erickson & Maksimović, 3rd ed., ch. 2 and 5), derivation in README.md; oracle tests/oracle/v23_boost.py (closed form + simulated inductor current)",
+  "status": "active",
+  "tool": "boost_losses",
+  "input": {
+    "v_in": 12.0,
+    "v_out": 48.0,
+    "i_out": 0.25,
+    "l": 1.125e-05,
+    "f_sw": 200000.0,
+    "high_side_diode": {
+      "v_f0": 0.45,
+      "r_f": 0.02
+    },
+    "low_side_device": {
+      "r_ds_on_25": 0.004,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 6e-05,
+      "e_off_ref": 4e-05,
+      "i_ref": 50.0,
+      "v_ref": 50.0
+    },
+    "t_j": 25.0
+  },
+  "expected": [
+    {
+      "path": "/duty",
+      "value": 0.5303300858899106,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_l_peak_a",
+      "value": 2.8284271247461903,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_in_avg_a",
+      "value": 1.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/low_side/i_avg_a",
+      "value": 0.75,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/low_side/i_rms_a",
+      "value": 1.189207115002721,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/low_side/i_on_a",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/low_side/i_off_a",
+      "value": 2.8284271247461903,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/low_side/conduction_w",
+      "value": 0.005656854249492381,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/high_side/i_avg_a",
+      "value": 0.25000000000000006,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/high_side/i_rms_a",
+      "value": 0.6865890479690393,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/high_side/i_on_a",
+      "value": 2.8284271247461903,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/high_side/i_off_a",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/high_side/conduction_w",
+      "value": 0.12192809041582066,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

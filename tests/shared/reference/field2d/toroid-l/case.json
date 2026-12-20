@@ -1,0 +1,27 @@
+{
+  "id": "field2d/toroid-l",
+  "description": "F2 planar (top view, length_z = core height) toroid: rectangular core r 10-16 mm, height 8 mm, linear μ_r = 2000, 20 turns as uniform current layers 0.5 mm thick inside and outside the core. L = μ0·μ_r·N²·h/(2π)·ln(r2/r1) plus the small winding-layer terms.",
+  "source": "closed form, derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_extract_rl",
+  "input": {
+    "template": "toroid_top_view",
+    "geometry": {
+      "r_core_inner": 0.01,
+      "r_core_outer": 0.016,
+      "height": 0.008,
+      "winding_thickness": 0.0005,
+      "turns": 20
+    },
+    "materials": {
+      "mu_r_core": 2000.0
+    },
+    "frequencies": [
+      0.0
+    ]
+  },
+  "expected": [
+    {"path": "/results/0/l_h", "value": 0.0006016219756897355, "rel_tol": 0.005}
+  ],
+  "slow": false
+}

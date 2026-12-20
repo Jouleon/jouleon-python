@@ -1,0 +1,78 @@
+{
+  "id": "losses/dowell-foil-hot",
+  "description": "Dowell AC resistance factor of the losses/dowell-foil winding (copper foil, m = 4, h = 0.2 mm, porosity 1) at 100 °C: ρ(T) = ρ20·(1 + α20·(T − 20 °C)) enters the skin depth, so Δ = h/δ(T) falls by √1.3144 and F_R at 100 kHz is 1.836 instead of 2.424 (ρ20 in δ).",
+  "source": "literature: Dowell, Proc. IEE 113(8), 1966, with ρ(T) of IEC 60028 copper; derivation in README.md, oracle.py (1D diffusion ODE per layer)",
+  "status": "active",
+  "tool": "magnetics_losses",
+  "input": {
+    "winding": {
+      "r_dc_20": 0.02,
+      "conductor": {
+        "rho_20": 1.724137931034483e-08,
+        "alpha_20": 0.00393
+      },
+      "t_winding": 100,
+      "f_r": {
+        "kind": "dowell",
+        "layers": 4,
+        "thickness": 0.0002,
+        "porosity": 1.0
+      },
+      "report_frequencies": [
+        1000.0,
+        10000.0,
+        100000.0,
+        300000.0,
+        1000000.0
+      ]
+    }
+  },
+  "expected": [
+    {
+      "path": "/winding/rho_ohm_m",
+      "value": 2.2662068965517243e-08,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/winding/r_dc_ohm",
+      "value": 0.026288000000000002,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/winding/r_ac/0/f_r",
+      "value": 1.0000852420860737,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/1/f_r",
+      "value": 1.0085225553237427,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/2/f_r",
+      "value": 1.8360457647490553,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/2/r_ac_ohm",
+      "value": 0.04826597106372317,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/3/f_r",
+      "value": 7.52462594195815,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/4/f_r",
+      "value": 30.41732032227204,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/4/r_ac_ohm",
+      "value": 0.7996105166318874,
+      "rel_tol": 1e-08
+    }
+  ],
+  "slow": false
+}

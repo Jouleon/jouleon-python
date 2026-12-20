@@ -9,19 +9,21 @@ Units are those of the tool schemas: SI (V, A, W, Ω, H, F, J, s, Hz, K/W, S/m),
 
 ## Install
 
-Needs Rust (see `docs/development.md`) and Python ≥ 3.15. The wheel is built against the stable
+Needs Rust (see [docs/development.md](https://github.com/jouleon/jouleon/blob/main/docs/development.md)) and Python ≥ 3.15. The wheel is built against the stable
 ABI (`abi3-py315`), so one wheel works for every CPython ≥ 3.15.
 
+In a checkout of this repository:
+
 ```bash
-cd crates/jouleon-py
 python -m venv .venv && source .venv/bin/activate
 pip install maturin pytest
 
 maturin develop --release     # build and install into the active venv (editable)
 pytest                        # run the tests in tests/
+pytest examples               # run the tests of the example scripts
 
-maturin build --release       # or build a wheel into ../../target/wheels/
-pip install ../../target/wheels/jouleon-*.whl
+maturin build --release       # or build a wheel into target/wheels/
+pip install target/wheels/jouleon-*.whl
 ```
 
 `maturin develop` without `--release` builds faster but runs the FEM tools (`field2d_*`) much
@@ -58,7 +60,7 @@ except jouleon.ToolError as e:      # subclass of ValueError, carries the tool's
 ```
 
 More examples: a switching-frequency sweep, a project loss table and a Claude API tool-use
-loop in [examples/python](../../examples/README.md#python-examples).
+loop in [examples](examples/).
 
 ## API
 
@@ -73,3 +75,21 @@ loop in [examples/python](../../examples/README.md#python-examples).
 Arguments must be JSON-like: `dict` (str keys), `list`/`tuple`, `str`, `int`, `float` (finite),
 `bool`, `None`, or number-like objects with `__index__` / `__float__` (e.g. NumPy scalars).
 New tools in `jouleon-ai` appear here automatically.
+
+## Versions and wheels
+
+The crate `jouleon-py` follows SemVer in this repository ([CHANGELOG.md](CHANGELOG.md); release-plz
+sets the tags). The wheels of a Jouleon release are built in the umbrella repo
+[jouleon/jouleon](https://github.com/jouleon/jouleon) at the tag of this repo that it pins.
+
+## Development
+
+`scripts/check.sh` runs the same checks as CI (fmt, clippy, wheel build, pytest on `tests/` and
+`examples/`). The reference cases and example projects the tests use are copies from the umbrella
+repo in `tests/shared/`. Rules for contributors and coding agents: [AGENTS.md](AGENTS.md) and the
+repository-wide [AGENTS.md](https://github.com/jouleon/jouleon/blob/main/AGENTS.md) of the
+umbrella repo. To work across several Jouleon repos at once, use `scripts/workspace.sh` there.
+
+## Licence
+
+AGPL-3.0-or-later, with a commercial licence available; see [LICENSING.md](LICENSING.md).

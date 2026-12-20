@@ -1,0 +1,38 @@
+{
+  "id": "field2d/feldlabor-round-wire-skin",
+  "description": "F3 planar, copper round wire d = 6 mm (default of the NILM Feldlabor app, 'Magnetfeld Rundleiter') with a coaxial return at 30 mm, at its frequency presets 50, 150, 250, 350 and 1000 Hz (a/δ = 0.32 ... 1.43): Z'(ω) = k·J0(ka)/(2π·a·σ·J1(ka)), k = (1 - j)/δ, plus μ0/(2π)·ln(b/a).",
+  "source": "closed form (Bessel solution), README.md, oracle.py (radial ODE)",
+  "status": "active",
+  "tool": "field2d_extract_rl",
+  "input": {
+    "template": "round_wire",
+    "geometry": {
+      "radius": 0.003,
+      "r_return": 0.03
+    },
+    "materials": {
+      "sigma": 58000000.0,
+      "mu_r": 1.0
+    },
+    "frequencies": [
+      50.0,
+      150.0,
+      250.0,
+      350.0,
+      1000.0
+    ]
+  },
+  "expected": [
+    {"path": "/results/0/r_ohm_per_m", "value": 0.0006099239074338403, "rel_tol": 0.01},
+    {"path": "/results/0/l_h_per_m", "value": 5.105114902659417e-07, "rel_tol": 0.01},
+    {"path": "/results/1/r_ohm_per_m", "value": 0.000611001019937196, "rel_tol": 0.01},
+    {"path": "/results/1/l_h_per_m", "value": 5.104673375507705e-07, "rel_tol": 0.01},
+    {"path": "/results/2/r_ohm_per_m", "value": 0.0006131461425958286, "rel_tol": 0.01},
+    {"path": "/results/2/l_h_per_m", "value": 5.103794363794871e-07, "rel_tol": 0.01},
+    {"path": "/results/3/r_ohm_per_m", "value": 0.0006163412822186703, "rel_tol": 0.01},
+    {"path": "/results/3/l_h_per_m", "value": 5.102485858253005e-07, "rel_tol": 0.01},
+    {"path": "/results/4/r_ohm_per_m", "value": 0.0006601981777162914, "rel_tol": 0.01},
+    {"path": "/results/4/l_h_per_m", "value": 5.084623905583269e-07, "rel_tol": 0.01}
+  ],
+  "slow": false
+}

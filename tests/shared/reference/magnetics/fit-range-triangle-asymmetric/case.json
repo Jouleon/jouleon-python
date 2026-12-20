@@ -1,0 +1,61 @@
+{
+  "id": "magnetics/fit-range-triangle-asymmetric",
+  "description": "Steinmetz fit range for a triangular flux (P6-CORE-01): f = 250 kHz, ΔB = 0.1 T, D = 0.2. The ramps have the iGSE equivalent frequencies f/(2D) = 625 kHz (rise, above f_max = 500 kHz) and f/(2(1−D)) = 156.25 kHz (fall, inside); the fundamental 250 kHz alone would pass. Loss returned plus one frequency warning at 625 kHz.",
+  "source": "closed form: iGSE equivalent frequency of a linear flux segment by loss equivalence with a symmetric triangle (Venkatachalam et al., IEEE COMPEL 2002, eq. (11)/(13); Sullivan et al., APEC 2010; Mühlethaler et al., IEEE TPEL 27(2), 2012); README.md, oracle.py",
+  "status": "active",
+  "tool": "magnetics_losses",
+  "input": {
+    "core": {
+      "steinmetz": {
+        "k": 1.5,
+        "alpha": 1.4,
+        "beta": 2.5
+      },
+      "fit_range": {
+        "f_min": 20000.0,
+        "f_max": 500000.0,
+        "b_peak_min": 0.02,
+        "b_peak_max": 0.3
+      },
+      "v_e": 3e-06,
+      "flux": {
+        "kind": "triangle",
+        "f": 250000.0,
+        "delta_b": 0.1,
+        "duty": 0.2
+      }
+    }
+  },
+  "expect_warnings": [
+    "fit range",
+    "frequency 625000 Hz"
+  ],
+  "expected": [
+    {
+      "path": "/core/f_eq_hz/0",
+      "value": 625000.0,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/core/f_eq_hz/1",
+      "value": 156250.0,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/core/p_v_w_per_m3",
+      "value": 32015.124999623204,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/core/p_core_w",
+      "value": 0.09604537499886961,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/total_w",
+      "value": 0.09604537499886961,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

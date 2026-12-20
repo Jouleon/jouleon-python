@@ -1,0 +1,48 @@
+{
+  "id": "topology/buck-shared-heatsink",
+  "description": "Synchronous buck 48 V -> 12 V, 20 A, 4 A ripple, 200 kHz (as topology/buck-48v-12v-20a-si) with a temperature-independent example MOSFET (example-si-100v values, alpha = 0) and both switches on one heat sink at 40 °C ambient. T_s = T_a + R_sa·(P_hs + P_ls), T_j = T_s + (R_jc + R_cs)·P; P_out = V_out·I_out and efficiency of the switches.",
+  "source": "closed form: buck RMS split and linear E_sw scaling (as topology/buck-48v-12v-20a-si) and series/parallel thermal network, derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "buck_thermal",
+  "input": {
+    "v_in": 48,
+    "v_out": 12,
+    "i_out": 20,
+    "i_ripple": 4,
+    "f_sw": 200000.0,
+    "device": {
+      "id": "example-si-100v-tc0",
+      "r_ds_on_25": 0.004,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 6e-05,
+      "e_off_ref": 4e-05,
+      "i_ref": 50.0,
+      "v_ref": 50.0
+    },
+    "t_ambient": 40,
+    "r_th_sink_ambient": 0.5,
+    "high_side_thermal": {
+      "r_th_jc": 0.4,
+      "r_th_case_sink": 0.2
+    },
+    "low_side_thermal": {
+      "r_th_jc": 0.5,
+      "r_th_case_sink": 0.2
+    }
+  },
+  "expected": [
+    { "path": "/high_side/conduction_w", "value": 0.4013333333333333, "rel_tol": 1e-9 },
+    { "path": "/high_side/switching_w", "value": 7.5264, "rel_tol": 1e-9 },
+    { "path": "/high_side/t_j_c", "value": 49.32250666666667, "rel_tol": 1e-9 },
+    { "path": "/high_side/t_case_c", "value": 46.15141333333333, "rel_tol": 1e-9 },
+    { "path": "/low_side/conduction_w", "value": 1.204, "rel_tol": 1e-9 },
+    { "path": "/low_side/switching_w", "value": 0.0, "abs_tol": 1e-12 },
+    { "path": "/low_side/t_j_c", "value": 45.40866666666667, "rel_tol": 1e-9 },
+    { "path": "/low_side/t_case_c", "value": 44.80666666666667, "rel_tol": 1e-9 },
+    { "path": "/total_w", "value": 9.131733333333333, "rel_tol": 1e-9 },
+    { "path": "/t_sink_c", "value": 44.56586666666667, "rel_tol": 1e-9 },
+    { "path": "/p_out_w", "value": 240.0, "rel_tol": 1e-12 },
+    { "path": "/efficiency", "value": 0.9633457640616370, "rel_tol": 1e-9 }
+  ],
+  "slow": false
+}

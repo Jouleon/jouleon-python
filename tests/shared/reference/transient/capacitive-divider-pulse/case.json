@@ -1,0 +1,101 @@
+{
+  "id": "transient/capacitive-divider-pulse",
+  "description": "Charge redistribution in a capacitor loop (issue #303): pulse source 0 ... 10 V (2 ms high, period 5 ms, first edge at t = 0) on the divider C1 = 1 µF, C2 = 3 µF with R = 1 kOhm across C2, empty capacitors. Every edge shifts the same charge through C1 and C2: v_b jumps by ±10 V·C1/(C1 + C2) = ±2.5 V (also at t = 0) and decays between the edges with tau = R·(C1 + C2) = 4 ms; source current -C1·v_b/tau between the edges. A sample on an edge is the value after it.",
+  "source": "closed form, derivation in README.md, oracle.py (independent of the Rust implementation)",
+  "status": "active",
+  "tool": "transient_simulate",
+  "input": {
+    "circuit": {
+      "elements": [
+        {
+          "kind": "voltage_source",
+          "name": "V",
+          "nodes": [
+            "a",
+            "0"
+          ],
+          "waveform": {
+            "kind": "pulse",
+            "v_low": 0.0,
+            "v_high": 10.0,
+            "delay": 0.0,
+            "width": 0.002,
+            "period": 0.005
+          }
+        },
+        {
+          "kind": "capacitor",
+          "name": "C1",
+          "nodes": [
+            "a",
+            "b"
+          ],
+          "c": 1e-06
+        },
+        {
+          "kind": "capacitor",
+          "name": "C2",
+          "nodes": [
+            "b",
+            "0"
+          ],
+          "c": 3e-06
+        },
+        {
+          "kind": "resistor",
+          "name": "R",
+          "nodes": [
+            "b",
+            "0"
+          ],
+          "r": 1000.0
+        }
+      ]
+    },
+    "initial_state": "element_ic",
+    "t_stop": 0.012,
+    "dt_max": 4e-06,
+    "rel_tol": 1e-08,
+    "probes": [
+      {
+        "name": "v_b",
+        "kind": "voltage",
+        "nodes": [
+          "b",
+          "0"
+        ]
+      },
+      {
+        "name": "i_v",
+        "kind": "current",
+        "element": "V"
+      }
+    ],
+    "sample_times": [
+      0.0,
+      0.001,
+      0.002,
+      0.0035,
+      0.005,
+      0.006,
+      0.011
+    ]
+  },
+  "expected": [
+    {"path": "/samples/v_b/0", "value": 2.5, "rel_tol": 1e-06},
+    {"path": "/samples/i_v/0", "value": -0.0006249999999999999, "rel_tol": 1e-06},
+    {"path": "/samples/v_b/1", "value": 1.9470019576785123, "rel_tol": 1e-06},
+    {"path": "/samples/i_v/1", "value": -0.0004867504894196281, "rel_tol": 1e-06},
+    {"path": "/samples/v_b/2", "value": -0.9836733507184166, "rel_tol": 1e-06},
+    {"path": "/samples/i_v/2", "value": 0.00024591833767960414, "rel_tol": 1e-06},
+    {"path": "/samples/v_b/3", "value": -0.6760681477811596, "rel_tol": 1e-06},
+    {"path": "/samples/i_v/3", "value": 0.0001690170369452899, "rel_tol": 1e-06},
+    {"path": "/samples/v_b/4", "value": 2.0353456102979384, "rel_tol": 1e-06},
+    {"path": "/samples/i_v/4", "value": -0.0005088364025744845, "rel_tol": 1e-06},
+    {"path": "/samples/v_b/5", "value": 1.585128755120981, "rel_tol": 1e-06},
+    {"path": "/samples/i_v/5", "value": -0.00039628218878024526, "rel_tol": 1e-06},
+    {"path": "/samples/v_b/6", "value": 1.4814503467330893, "rel_tol": 1e-06},
+    {"path": "/samples/i_v/6", "value": -0.0003703625866832723, "rel_tol": 1e-06}
+  ],
+  "slow": false
+}

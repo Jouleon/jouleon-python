@@ -1,0 +1,66 @@
+{
+  "id": "topology/buck-ripple-from-l",
+  "description": "Buck 48 V -> 12 V, 20 A, 200 kHz, two example-si-100v, 2 K/W, 40 °C, with the inductance L = 15 µH as input instead of i_ripple: ΔI = (V_in − V_out)·D/(L·f_sw) = 3 A, then the mode-1 losses at ΔI = 3 A.",
+  "source": "closed form (CCM volt-second balance) + topology/buck_oracle.py; derivation in README.md",
+  "status": "active",
+  "tool": "buck_losses",
+  "input": {
+    "v_in": 48.0,
+    "v_out": 12.0,
+    "i_out": 20.0,
+    "l": 1.5e-05,
+    "f_sw": 200000.0,
+    "high_side": "example-si-100v",
+    "low_side": "example-si-100v",
+    "t_ambient": 40.0,
+    "r_th_case_ambient": 2.0
+  },
+  "expected": [
+    {
+      "path": "/i_ripple_a",
+      "value": 3.0,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/duty",
+      "value": 0.25,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/high_side/conduction_w",
+      "value": 0.4993838795704123,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/high_side/switching_w",
+      "value": 7.564800000000002,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/high_side/t_j_c",
+      "value": 60.16045969892603,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/low_side/conduction_w",
+      "value": 1.3570374702251178,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/low_side/t_j_c",
+      "value": 43.39259367556279,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/total_w",
+      "value": 9.421221349795532,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/low_side/switching_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    }
+  ],
+  "slow": false
+}

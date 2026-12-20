@@ -1,0 +1,136 @@
+{
+  "id": "losses/winding-harmonic-triangle",
+  "description": "Harmonic copper loss of a buck inductor current (I_dc = 10 A, ΔI = 6 A peak to peak, D = 0.25, 100 kHz) with R_dc = 10 mΩ and F_R(f) = 1 below f_c = 150 kHz, √(f/f_c) above (given as a table at the 32 harmonic frequencies): P = I_dc²·R_dc + Σ I_n,rms²·R_dc·F_R(n·f), infinite series in closed form (Hurwitz zeta), tolerance from the remainder bound of 32 harmonics.",
+  "source": "closed form: Fourier series of the triangle ripple and Hurwitz-zeta sum; derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "magnetics_losses",
+  "input": {
+    "winding": {
+      "r_dc_20": 0.01,
+      "conductor": "copper",
+      "t_winding": 20,
+      "f_r": {
+        "kind": "table",
+        "f": [
+          100000.0,
+          200000.0,
+          300000.0,
+          400000.0,
+          500000.0,
+          600000.0,
+          700000.0,
+          800000.0,
+          900000.0,
+          1000000.0,
+          1100000.0,
+          1200000.0,
+          1300000.0,
+          1400000.0,
+          1500000.0,
+          1600000.0,
+          1700000.0,
+          1800000.0,
+          1900000.0,
+          2000000.0,
+          2100000.0,
+          2200000.0,
+          2300000.0,
+          2400000.0,
+          2500000.0,
+          2600000.0,
+          2700000.0,
+          2800000.0,
+          2900000.0,
+          3000000.0,
+          3100000.0,
+          3200000.0
+        ],
+        "factor": [
+          1.0,
+          1.1547005383792515,
+          1.4142135623730951,
+          1.632993161855452,
+          1.8257418583505538,
+          2.0,
+          2.160246899469287,
+          2.309401076758503,
+          2.449489742783178,
+          2.581988897471611,
+          2.70801280154532,
+          2.8284271247461903,
+          2.943920288775949,
+          3.0550504633038935,
+          3.1622776601683795,
+          3.265986323710904,
+          3.366501646120693,
+          3.4641016151377544,
+          3.559026084010437,
+          3.6514837167011076,
+          3.7416573867739413,
+          3.8297084310253524,
+          3.9157800414902435,
+          4.0,
+          4.08248290463863,
+          4.163331998932265,
+          4.242640687119285,
+          4.320493798938574,
+          4.396968652757639,
+          4.47213595499958,
+          4.546060565661952,
+          4.618802153517006
+        ]
+      },
+      "current": {
+        "kind": "triangle",
+        "i_dc": 10.0,
+        "delta_i": 6.0,
+        "duty": 0.25,
+        "f": 100000.0,
+        "harmonics": 32
+      }
+    }
+  },
+  "expected": [
+    {
+      "path": "/winding/p_dc_w",
+      "value": 1.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/winding/p_ac_w",
+      "value": 0.030759660276436878,
+      "abs_tol": 3e-06
+    },
+    {
+      "path": "/winding/p_winding_w",
+      "value": 1.0307596602764368,
+      "abs_tol": 3e-06
+    },
+    {
+      "path": "/winding/i_rms_a",
+      "value": 10.14889156509222,
+      "abs_tol": 3e-06
+    },
+    {
+      "path": "/winding/harmonics/0/i_rms_a",
+      "value": 1.6211389382774044,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/winding/harmonics/0/f_r",
+      "value": 1.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/winding/harmonics/1/f_r",
+      "value": 1.1547005383792515,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/winding/harmonics/2/f_r",
+      "value": 1.4142135623730951,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

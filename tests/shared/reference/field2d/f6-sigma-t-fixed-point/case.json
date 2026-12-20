@@ -1,0 +1,45 @@
+{
+  "id": "field2d/f6-sigma-t-fixed-point",
+  "description": "F6 + DC electro-thermal fixed point, template insulated_round_wire: copper wire r1 = 1 mm (σ20 = 5.8e7 S/m, α = 3.93e-3 1/K, λ1 = 390 W/(m·K)) in insulation to r2 = 2 mm (λ2 = 0.2 W/(m·K)), h = 10 W/(m²·K), T_amb = 25 °C, I = 30 A DC. σ(T) = σ20/(1 + α·(T − 20 °C)) with the mean wire temperature: T = T_amb + P'(T)·R'_th,mean, R'_th,mean = 1/(2π·r2·h) + ln(r2/r1)/(2πλ2) + 1/(8πλ1), linear in T (closed form).",
+  "source": "closed form (series thermal resistances, Incropera & DeWitt §3.3/§3.5; linear R(T)), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_thermal",
+  "input": {
+    "template": "insulated_round_wire",
+    "geometry": {
+      "r_wire": 0.001,
+      "r_insulation": 0.002
+    },
+    "materials": {
+      "lambda_wire": 390.0,
+      "lambda_insulation": 0.2
+    },
+    "boundary": {
+      "h": 10.0,
+      "t_amb": 25.0
+    },
+    "current_rms": 30.0,
+    "sigma_20": 58000000.0,
+    "alpha": 0.00393,
+    "iteration": {
+      "tol": 1e-06,
+      "max_iter": 100
+    },
+    "points": [
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "expected": [
+    {"path": "/electro_thermal/conductors/0/t_mean_c", "value": 76.33622522500927, "abs_tol": 0.25},
+    {"path": "/electro_thermal/conductors/0/sigma_s_per_m", "value": 47486437.83742882, "rel_tol": 0.005},
+    {"path": "/electro_thermal/r_ohm_per_m", "value": 0.006703174646907263, "rel_tol": 0.005},
+    {"path": "/electro_thermal/loss_w_per_m", "value": 6.032857182216537, "rel_tol": 0.005},
+    {"path": "/source_w_per_m", "value": 6.032857182216537, "rel_tol": 0.005},
+    {"path": "/points/0/t_c", "value": 76.33684071157435, "abs_tol": 0.25},
+    {"path": "/region_mean_t_c/0/t_c", "value": 76.33622522500927, "abs_tol": 0.25}
+  ],
+  "slow": false
+}
