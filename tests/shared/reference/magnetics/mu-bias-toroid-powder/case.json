@@ -1,0 +1,55 @@
+{
+  "id": "magnetics/mu-bias-toroid-powder",
+  "description": "Permeability roll-off (issue #282): ungapped example-toroid with example-powder (μ_i = 60), N = 40, μ(H) = μ_i/(1 + (H/8000 A/m)²), triangle 10 A ± 1 A at 100 kHz: H_dc, incremental and secant inductance, μ ratio at the peak current.",
+  "source": "closed form: Ampère's law on an ungapped toroid, B(H) = μ0·μ_i·H_h·atan(H/H_h) (Magnetics Inc. powder-core roll-off fit form)",
+  "status": "active",
+  "tool": "magnetics_design",
+  "input": {
+    "action": "evaluate",
+    "core": "example-toroid",
+    "material": "example-powder",
+    "turns": 40,
+    "gap": 0.0,
+    "conductor": {
+      "type": "round",
+      "d": 0.0008,
+      "d_outer": 0.00088
+    },
+    "mu_bias": {
+      "type": "rolloff",
+      "h_half": 8000.0,
+      "exponent": 2.0
+    },
+    "excitation": {
+      "type": "triangle",
+      "f": 100000.0,
+      "i_dc": 10.0,
+      "delta_i": 2.0,
+      "duty": 0.25
+    },
+    "t_ambient": 25.0
+  },
+  "expected": [
+    {
+      "path": "/result/h_dc",
+      "value": 6667.178126798537,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/result/l_dc",
+      "value": 8.185757639501163e-05,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/result/l_secant",
+      "value": 8.192875701073604e-05,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/result/mu_ratio_peak",
+      "value": 0.5433581570715895,
+      "rel_tol": 1e-06
+    }
+  ],
+  "slow": false
+}

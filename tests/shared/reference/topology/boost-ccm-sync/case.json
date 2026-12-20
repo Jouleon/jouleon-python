@@ -1,0 +1,114 @@
+{
+  "id": "topology/boost-ccm-sync",
+  "description": "Synchronous boost 12 V → 48 V, 5 A, ΔI = 4 A, 200 kHz (template defaults), CCM: D = 1 − V_in/V_out = 0.75, I_L = I_out/(1 − D) = 20 A, switch RMS from the triangle, signed switching currents (low side hard on/off at 18 A / 22 A, synchronous high side ZVS), conduction loss at R_DS(on) = 4 mΩ (no temperature coefficient). Pending until V23-CORE-02 and V23-AI-01: proposed tool boost_losses, see tests/reference/topology/README.md.",
+  "source": "closed form (Erickson & Maksimović, 3rd ed., ch. 2 and 5), derivation in README.md; oracle tests/oracle/v23_boost.py (closed form + simulated inductor current)",
+  "status": "active",
+  "tool": "boost_losses",
+  "input": {
+    "v_in": 12.0,
+    "v_out": 48.0,
+    "i_out": 5.0,
+    "i_ripple": 4.0,
+    "f_sw": 200000.0,
+    "high_side_device": {
+      "r_ds_on_25": 0.004,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 6e-05,
+      "e_off_ref": 4e-05,
+      "i_ref": 50.0,
+      "v_ref": 50.0
+    },
+    "low_side_device": {
+      "r_ds_on_25": 0.004,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 6e-05,
+      "e_off_ref": 4e-05,
+      "i_ref": 50.0,
+      "v_ref": 50.0
+    },
+    "t_j": 25.0
+  },
+  "expected": [
+    {
+      "path": "/duty",
+      "value": 0.75,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_l_avg_a",
+      "value": 20.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_l_valley_a",
+      "value": 18.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_l_peak_a",
+      "value": 22.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/low_side/i_avg_a",
+      "value": 15.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/low_side/i_rms_a",
+      "value": 17.349351572897472,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/low_side/i_on_a",
+      "value": 18.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/low_side/i_off_a",
+      "value": 22.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/low_side/v_block_v",
+      "value": 48.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/low_side/conduction_w",
+      "value": 1.204,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/high_side/i_avg_a",
+      "value": -5.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/high_side/i_rms_a",
+      "value": 10.016652800877813,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/high_side/i_on_a",
+      "value": -22.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/high_side/i_off_a",
+      "value": -18.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/high_side/v_block_v",
+      "value": 48.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/high_side/conduction_w",
+      "value": 0.4013333333333333,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

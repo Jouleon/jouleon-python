@@ -1,0 +1,45 @@
+{
+  "id": "losses/dowell-delta1-m3",
+  "description": "Dowell F_R of a 3-layer copper foil winding (h = 0.2 mm, porosity 1, 20 °C) at the frequency with Δ = h/δ = 1 (109182 Hz, μ0 CODATA 2018), against Dowell 1966 eq. (16) evaluated independently (oracle), and at Δ = 0.05 against the low-Δ limit 1 + (5m² − 1)/45·Δ⁴ (issue #192 acceptance 2).",
+  "source": "literature: P. L. Dowell, Proc. IEE 113(8), 1966, eq. (16) (NumPy complex form, real form and 1D diffusion solve agree to 1e-9); low-Δ Taylor series",
+  "status": "active",
+  "tool": "magnetics_losses",
+  "input": {
+    "winding": {
+      "r_dc_20": 0.02,
+      "conductor": {
+        "rho_20": 1.724137931034483e-08,
+        "alpha_20": 0.00393
+      },
+      "t_winding": 20,
+      "f_r": {
+        "kind": "dowell",
+        "layers": 3,
+        "thickness": 0.0002,
+        "porosity": 1.0
+      },
+      "report_frequencies": [
+        109182.30989997953,
+        272.95577474994883
+      ]
+    }
+  },
+  "expected": [
+    {
+      "path": "/winding/r_ac/0/f_r",
+      "value": 1.9399646964915163,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/0/r_ac_ohm",
+      "value": 0.03879929392983033,
+      "rel_tol": 1e-08
+    },
+    {
+      "path": "/winding/r_ac/1/f_r",
+      "value": 1.0000061111111112,
+      "abs_tol": 1e-10
+    }
+  ],
+  "slow": false
+}

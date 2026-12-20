@@ -1,0 +1,33 @@
+{
+  "id": "transformer/designer-example-flux",
+  "description": "Transformer designer example (issue #283): magnetising inductance, peak flux density of the volt-seconds and winding RMS currents of the 8 : 4 example on example-ee-core / example-ferrite, ±48 V, D = 0.8, 100 kHz, ±5 A.",
+  "source": "closed form: Erickson & Maksimović, Fundamentals of Power Electronics, 3rd ed., ch. 10 and 12",
+  "status": "active",
+  "tool": "transformer_design",
+  "input": {
+    "example": true
+  },
+  "expected": [
+    {
+      "path": "/l_m",
+      "value": 0.0001804123263238227,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/b_peak",
+      "value": 0.1445783132530121,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/windings/0/i_rms",
+      "value": 4.47213595499958,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/windings/1/i_rms",
+      "value": 8.94427190999916,
+      "rel_tol": 1e-06
+    }
+  ],
+  "slow": false
+}

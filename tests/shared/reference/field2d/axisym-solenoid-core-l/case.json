@@ -1,0 +1,84 @@
+{
+  "id": "field2d/axisym-solenoid-core-l",
+  "description": "Axisymmetric custom F2 (static, v2.9.0 ψ = r·A_φ formulation): long solenoid on a μ_r = 1000 core, core r ≤ 5 mm, stranded winding 5–7 mm with N = 100 turns, air to 12 mm, height 10 mm, no Dirichlet boundary (natural ∂ψ/∂n = 0 = infinite solenoid): L = N·Φ_core + winding term = 0.098725 H, 0.1 % (issue #280; the earlier A_φ P1 kernel lost tens of per cent at this μ_r, Fable review v2.9.0).",
+  "source": "closed form (Ampère for the infinite solenoid, flux linkage by integration over the winding), axisym_solenoid.py, oracle.py",
+  "status": "active",
+  "tool": "field2d_extract_rl",
+  "input": {
+    "template": "custom",
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "axisymmetric"
+      },
+      "materials": [
+        {
+          "name": "air"
+        },
+        {
+          "name": "core",
+          "mu_r": 1000.0
+        },
+        {
+          "name": "copper"
+        }
+      ],
+      "shapes": [
+        {
+          "name": "box",
+          "material": "air",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.0,
+          "x1": 0.012,
+          "y1": 0.01
+        },
+        {
+          "name": "core",
+          "material": "core",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.0,
+          "x1": 0.005,
+          "y1": 0.01
+        },
+        {
+          "name": "winding",
+          "material": "copper",
+          "type": "rectangle",
+          "x0": 0.005,
+          "y0": 0.0,
+          "x1": 0.007,
+          "y1": 0.01
+        }
+      ],
+      "boundary_conditions": [],
+      "conductors": [
+        {
+          "name": "coil",
+          "coil": "coil",
+          "shapes": [
+            "winding"
+          ],
+          "direction": "positive",
+          "kind": "stranded",
+          "turns": 100
+        }
+      ],
+      "mesh": {
+        "max_element_size": 0.0005
+      }
+    },
+    "frequencies": [
+      0.0
+    ]
+  },
+  "expected": [
+    {
+      "path": "/results/0/l_matrix_h/0/0",
+      "value": 0.0987249949042136,
+      "rel_tol": 0.001
+    }
+  ],
+  "slow": false
+}

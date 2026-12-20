@@ -1,0 +1,77 @@
+{
+  "id": "transient/energy-balance",
+  "description": "Buck with switch on-resistances (10 mOhm / 8 mOhm), inductor resistance 5 mOhm and capacitor ESR 20 mOhm, 48 V, D = 0.25, 100 kHz, 1.2 Ohm load, no switching energies: per period P_in - P_out - sum of conduction losses = 0 within 1e-6·P_in, and each term equals the exact piecewise-linear steady state.",
+  "source": "conservation of energy; exact piecewise-linear steady state (matrix exponential), README.md, oracle.py",
+  "status": "active",
+  "tool": "periodic_steady_state",
+  "input": {
+    "template": "buck",
+    "v_in": 48.0,
+    "duty": 0.25,
+    "f_sw": 100000.0,
+    "t_dead": 0.0,
+    "l": 2.2e-05,
+    "r_l": 0.005,
+    "c_out": 0.00047,
+    "esr": 0.02,
+    "load": {
+      "r": 1.2
+    },
+    "high_side": {
+      "r_on": 0.01
+    },
+    "low_side": {
+      "r_on": 0.008
+    },
+    "dt_max": 1e-08,
+    "ss_tol": 1e-09
+  },
+  "expected": [
+    {
+      "path": "/power/energy_residual_w",
+      "value": 0.0,
+      "abs_tol": 0.0001187113
+    },
+    {
+      "path": "/power/p_in_w",
+      "value": 118.71127418661257,
+      "rel_tol": 1e-05
+    },
+    {
+      "path": "/power/p_out_w",
+      "value": 117.34531207243494,
+      "rel_tol": 1e-05
+    },
+    {
+      "path": "/losses/high_side/conduction_w",
+      "value": 0.2481439007836184,
+      "rel_tol": 1e-05
+    },
+    {
+      "path": "/losses/low_side/conduction_w",
+      "value": 0.594936439818574,
+      "rel_tol": 1e-05
+    },
+    {
+      "path": "/losses/inductor_w",
+      "value": 0.495907225278418,
+      "rel_tol": 1e-05
+    },
+    {
+      "path": "/losses/esr_w",
+      "value": 0.026974548296522884,
+      "rel_tol": 0.0001
+    },
+    {
+      "path": "/losses/high_side/switching_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/losses/total_w",
+      "value": 1.3659621141771334,
+      "rel_tol": 1e-05
+    }
+  ],
+  "slow": false
+}

@@ -1,0 +1,68 @@
+{
+  "id": "mission/lifetime-lesit",
+  "description": "LESIT power-cycling lifetime (issue #284) of three cycles (60 K at 80 °C full, 30 K at 70 °C full, 40 K at 90 °C half) over a 600 s mission: N_f per cycle, Miner damage, repetitions and life; the published coefficients are the defaults.",
+  "source": "literature: Held et al., PEDS 1997 (LESIT); Miner, J. Appl. Mech. 12 (1945)",
+  "status": "active",
+  "tool": "lifetime_estimate",
+  "input": {
+    "model": {
+      "model": "lesit"
+    },
+    "cycles": [
+      {
+        "range": 60.0,
+        "mean": 80.0,
+        "count": 1.0
+      },
+      {
+        "range": 30.0,
+        "mean": 70.0,
+        "count": 1.0
+      },
+      {
+        "range": 40.0,
+        "mean": 90.0,
+        "count": 0.5
+      }
+    ],
+    "duration_s": 600.0
+  },
+  "expected": [
+    {
+      "path": "/damage",
+      "value": 5.287836063492664e-06,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/repetitions",
+      "value": 189113.27582638615,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/life_s",
+      "value": 113467965.49583168,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/cycles",
+      "value": 2.5,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/n_f/0",
+      "value": 213724.5858275117,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/n_f/1",
+      "value": 12689991.272674188,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/n_f/2",
+      "value": 943191.7110254002,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

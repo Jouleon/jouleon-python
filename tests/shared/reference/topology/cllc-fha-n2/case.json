@@ -1,0 +1,98 @@
+{
+  "id": "topology/cllc-fha-n2",
+  "description": "CLLC with n = N_p/N_s = 2 and the secondary tank given on the secondary side (L_r2 = 7.5 µH, C_r2 = 150 nF, referred n²·L_r2 = 30 µH, C_r2/n² = 37.5 nF = the primary tank), 400 V → 190 V (M = n·V_out/V_in = 0.95) at 162 kHz, FHA: every primary-referred quantity equals topology/cllc-fha, so P = 2986.38 W again, while the secondary currents double (I_out = 15.718 A). Checks the referral of the secondary tank and of the secondary currents. Active since V23-AI-03 (tool cllc_losses).",
+  "source": "FHA closed form (T network C_r1–L_r1, L_m, n²L_r2–C_r2/n²–R_ac), derivation in README.md; oracle tests/oracle/v23_resonant.py (also checks P = P(cllc-fha))",
+  "status": "active",
+  "tool": "cllc_losses",
+  "input": {
+    "v_in": 400.0,
+    "v_out": 190.0,
+    "n": 2.0,
+    "l_r1": 3e-05,
+    "c_r1": 3.75e-08,
+    "l_r2": 7.5e-06,
+    "c_r2": 1.5e-07,
+    "l_m": 0.00015,
+    "f_sw": 162000.0,
+    "primary_device": {
+      "r_ds_on_25": 0.05,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 1.5e-05,
+      "e_off_ref": 5e-06,
+      "i_ref": 15.0,
+      "v_ref": 400.0
+    },
+    "secondary_device": {
+      "r_ds_on_25": 0.05,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 1.5e-05,
+      "e_off_ref": 5e-06,
+      "i_ref": 15.0,
+      "v_ref": 400.0
+    },
+    "t_j": 25.0
+  },
+  "expected": [
+    {
+      "path": "/f_r_hz",
+      "value": 150052.71935951768,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/p_out_w",
+      "value": 2986.3785076217,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/i_out_a",
+      "value": 15.71778161906158,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/i_in_avg_a",
+      "value": 7.46594626905425,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary_tank_rms_a",
+      "value": 9.252468850637142,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/secondary_tank_rms_a",
+      "value": 17.458065945256966,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/magnetizing_rms_a",
+      "value": 2.2544286691920807,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/a_upper/i_rms_a",
+      "value": 6.542483467002824,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/a_upper/i_on_a",
+      "value": -5.803666912720917,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/secondary/a_upper/i_rms_a",
+      "value": 12.344716816293133,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/a_upper/conduction_w",
+      "value": 2.140204495800265,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/secondary/a_upper/conduction_w",
+      "value": 7.619601663723525,
+      "rel_tol": 1e-06
+    }
+  ],
+  "slow": false
+}

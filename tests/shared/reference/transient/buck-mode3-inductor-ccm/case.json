@@ -1,0 +1,70 @@
+{
+  "id": "transient/buck-mode3-inductor-ccm",
+  "description": "Mode 3 buck of transient/buck-mode1-vs-mode3 (48 V, D = 0.25, 200 kHz, L = 11.25 µH, ΔI = 4 A) with a 5 A current sink (CCM, ΔI/2 = 2 A < 5 A) and an inductor (N = 10, A_e = 50 mm², V_e = 3 cm³, Steinmetz k = 1.5, α = 1.4, β = 2.5; R_dc,20 = 3 mΩ, Dowell m = 4, h = 0.3 mm, η = 0.8; R_th = 15 K/W to 40 °C): core loss from the simulated flux and winding loss from the spectrum of the simulated current = the analytic triangle model within 1 %.",
+  "source": "closed form: iGSE triangle (Venkatachalam 2002), triangle Fourier series, Dowell 1966 with ρ(T), winding temperature fixed point; README.md, oracle.py",
+  "status": "active",
+  "tool": "periodic_steady_state",
+  "input": {
+    "template": "buck",
+    "v_in": 48.0,
+    "duty": 0.25,
+    "f_sw": 200000.0,
+    "t_dead": 0.0,
+    "l": 1.125e-05,
+    "r_l": 0.0,
+    "c_out": 0.0001,
+    "esr": 0.0,
+    "load": {
+      "i": 5.0
+    },
+    "high_side": "example-si-100v",
+    "low_side": "example-si-100v",
+    "t_ambient": 40.0,
+    "r_th_case_ambient": 2.0,
+    "dt_max": 5e-09,
+    "ss_tol": 1e-09,
+    "inductor": {
+      "v_e": 3e-06,
+      "a_e": 5e-05,
+      "turns": 10,
+      "core": {
+        "type": "steinmetz",
+        "k": 1.5,
+        "alpha": 1.4,
+        "beta": 2.5
+      },
+      "winding": {
+        "r_dc_20": 0.003,
+        "alpha_t": 0.00393,
+        "ac_factor": {
+          "type": "dowell",
+          "layers": 4,
+          "thickness": 0.0003,
+          "porosity": 0.8,
+          "rho_20": 1.724137931034483e-08
+        }
+      },
+      "thermal": {
+        "r_th": 15.0
+      }
+    }
+  },
+  "expected": [
+    {
+      "path": "/inductor/p_core_w",
+      "value": 0.051588099945665156,
+      "rel_tol": 0.01
+    },
+    {
+      "path": "/inductor/p_winding_w",
+      "value": 0.14599981003500484,
+      "rel_tol": 0.01
+    },
+    {
+      "path": "/inductor/t_winding_c",
+      "value": 42.96381864971005,
+      "abs_tol": 0.03
+    }
+  ],
+  "slow": false
+}

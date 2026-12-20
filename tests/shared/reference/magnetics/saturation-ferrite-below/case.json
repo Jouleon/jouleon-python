@@ -1,0 +1,29 @@
+{
+  "id": "magnetics/saturation-ferrite-below",
+  "description": "As saturation-ferrite-above with b_dc = 0.18 T: b_max = 0.38 T < B_sat(100 °C) = 0.39 T, no warning at all (warnings and warning_details empty).",
+  "source": "closed form: largest |B| of a sine b_max = |b_dc| + B̂; B_sat(T) linear in the library table of example-ferrite (0.49 T at 25 °C, 0.39 T at 100 °C; generic example values, crates/jouleon-library/src/magnetics.rs); strict b_max > B_sat; sine iGSE = Steinmetz P_v = k·f^α·B̂^β (Venkatachalam et al., IEEE COMPEL 2002); README.md, ../saturation_oracle.py",
+  "status": "active",
+  "tool": "magnetics_losses",
+  "input": {
+    "core": {
+      "material": "example-ferrite",
+      "v_e": 5e-06,
+      "t_core": 100.0,
+      "flux": {
+        "kind": "sine",
+        "f": 100000.0,
+        "b_peak": 0.2,
+        "b_dc": 0.18
+      }
+    }
+  },
+  "expect_warnings": [],
+  "expected": [
+    {
+      "path": "/core/p_core_w",
+      "value": 1.3416407864998738,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

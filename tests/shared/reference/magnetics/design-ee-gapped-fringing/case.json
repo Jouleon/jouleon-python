@@ -1,0 +1,189 @@
+{
+  "id": "magnetics/design-ee-gapped-fringing",
+  "description": "Magnetics designer on examples/projects/buck-inductor-design.jouleon: example-ee-core (A_e 83 mm², l_e 74 mm, h_w 20 mm), example-ferrite (μ_r 2000), N = 10, l_g = 1.33 mm with McLyman fringing, round wire 1.0/1.1 mm, buck 48 → 12 V, 20 A, ΔI = 4 A, 200 kHz, 40 °C: F, L, B̂, B_dc, ΔB/2, iGSE core loss, Dowell layout and winding loss with ρ(T), McLyman temperature fixed point, B_sat(T) margin (issue #192 acceptance 1, 3).",
+  "source": "closed form: reluctance model (Erickson & Maksimović 3rd ed. ch. 10), McLyman 3rd ed. ch. 8 fringing and ch. 6 temperature rise, Venkatachalam 2002 iGSE, Dowell 1966; README",
+  "status": "active",
+  "tool": "magnetics_design",
+  "input": {
+    "action": "evaluate",
+    "project": {
+      "format_version": 8,
+      "name": "Example: buck 48 V → 12 V, 20 A, 200 kHz, gapped EE-core inductor design",
+      "units": "si",
+      "parts": [
+        {
+          "id": "high_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        },
+        {
+          "id": "low_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        }
+      ],
+      "thermal": {
+        "type": "per_device",
+        "t_ambient": 40.0,
+        "devices": [
+          {
+            "part": "high_side",
+            "r_case_ambient": 2.0
+          },
+          {
+            "part": "low_side",
+            "r_case_ambient": 2.0
+          }
+        ]
+      },
+      "study": {
+        "type": "buck",
+        "operating_point": {
+          "v_in": 48.0,
+          "v_out": 12.0,
+          "i_out": 20.0,
+          "i_ripple": 4.0,
+          "f_sw": 200000.0
+        },
+        "high_side": "high_side",
+        "low_side": "low_side",
+        "inductor": {
+          "v_e": 6.142e-06,
+          "a_e": 8.3e-05,
+          "turns": 10,
+          "core": {
+            "type": "library",
+            "material": "example-ferrite"
+          },
+          "winding": {
+            "r_dc_20": 0.0123,
+            "alpha_t": 0.00393,
+            "ac_factor": {
+              "type": "none"
+            }
+          },
+          "thermal": {
+            "r_th": 15.0,
+            "reference": "ambient"
+          },
+          "design": {
+            "core": "example-ee-core",
+            "gap": 0.00133,
+            "fringing": true,
+            "conductor": {
+              "type": "round",
+              "d": 0.001,
+              "d_outer": 0.0011
+            }
+          }
+        }
+      },
+      "simulation": {
+        "mode": "analytic"
+      }
+    }
+  },
+  "expected": [
+    {
+      "path": "/result/reluctance/fringing_factor",
+      "value": 1.496894208324381,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/reluctance/l",
+      "value": 1.1277704750359232e-05,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/reluctance/r_core",
+      "value": 348367.15988529817,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/reluctance/r_gap",
+      "value": 8518685.331164768,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/b_peak",
+      "value": 0.2989271138649435,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/b_dc",
+      "value": 0.2717519216954032,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/b_ac",
+      "value": 0.027175192169540317,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/p_v_core",
+      "value": 4873.360659559906,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/p_core",
+      "value": 0.02993218117101694,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/layout/porosity",
+      "value": 0.443113462726379,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/layout/r_dc_20",
+      "value": 0.012293347328477434,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/layout/fill_outer",
+      "value": 0.05590186927711249,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/result/layout/layers",
+      "value": 1.0,
+      "abs_tol": 0.0
+    },
+    {
+      "path": "/result/layout/turns_per_layer",
+      "value": 10.0,
+      "abs_tol": 0.0
+    },
+    {
+      "path": "/result/p_winding",
+      "value": 7.134291187572569,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/result/f_r_fundamental",
+      "value": 3.34491822589316,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/result/r_dc",
+      "value": 0.017627735727596402,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/result/b_sat",
+      "value": 0.39,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/result/saturation_margin",
+      "value": 0.23352022085911928,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/result/t",
+      "value": 130.41343756268998,
+      "abs_tol": 0.0001
+    }
+  ],
+  "slow": false
+}

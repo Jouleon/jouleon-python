@@ -1,0 +1,30 @@
+{
+  "id": "field2d/dc-limit",
+  "description": "Consistency at ω → 0: copper tube 2-3 mm with a coaxial return at 10 mm, solved at f = 0 (static F2, uniform DC current) and with F3 at 1 Hz (t/δ = 0.015). Both give R' = 1/(σπ(r_o² - r_i²)) and the DC tube inductance.",
+  "source": "closed form, derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_extract_rl",
+  "input": {
+    "template": "tube",
+    "geometry": {
+      "r_inner": 0.002,
+      "r_outer": 0.003,
+      "r_return": 0.01
+    },
+    "materials": {
+      "sigma": 58000000.0,
+      "mu_r": 1.0
+    },
+    "frequencies": [
+      0.0,
+      1.0
+    ]
+  },
+  "expected": [
+    {"path": "/results/0/r_ohm_per_m", "value": 0.001097620297185485, "rel_tol": 0.005},
+    {"path": "/results/0/l_h_per_m", "value": 2.626940948460365e-07, "rel_tol": 0.005},
+    {"path": "/results/1/r_ohm_per_m", "value": 0.001097620297185485, "rel_tol": 0.005},
+    {"path": "/results/1/l_h_per_m", "value": 2.626940948460365e-07, "rel_tol": 0.005}
+  ],
+  "slow": false
+}

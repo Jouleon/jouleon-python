@@ -1,0 +1,40 @@
+{
+  "id": "losses/steinmetz-ige-sine",
+  "description": "iGSE core loss of a sinusoidal flux density, B̂ = 0.1 T at 100 kHz, generic example Steinmetz parameters k = 3.0 W/m³, α = 1.45, β = 2.6, V_e = 5 cm³: equals the original Steinmetz equation P_v = k·f^α·B̂^β; k_i from the closed-form |cos θ|^α integral.",
+  "source": "literature: Venkatachalam et al., IEEE COMPEL 2002, eqs. (7)-(8) (iGSE reduces to Steinmetz for sine B); derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "magnetics_losses",
+  "input": {
+    "core": {
+      "steinmetz": {
+        "k": 3.0,
+        "alpha": 1.45,
+        "beta": 2.6
+      },
+      "v_e": 5e-06,
+      "flux": {
+        "kind": "sine",
+        "f": 100000.0,
+        "b_peak": 0.1
+      }
+    }
+  },
+  "expected": [
+    {
+      "path": "/core/p_v_w_per_m3",
+      "value": 134005.07764528887,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/core/p_core_w",
+      "value": 0.6700253882264444,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/core/k_i",
+      "value": 0.1670931868088391,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

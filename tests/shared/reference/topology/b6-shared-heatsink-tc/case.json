@@ -1,0 +1,98 @@
+{
+  "id": "topology/b6-shared-heatsink-tc",
+  "description": "B6 inverter (600 V, 100 A peak, m = 0.8, cos phi = 0.85, 16 kHz) with the temperature-dependent library device example-igbt-1200v-100a, all 6 IGBTs and 6 diodes on one shared heat sink at 45 °C ambient, different IGBT and diode thermal paths. Every loss is evaluated at its own junction temperature (T_j,IGBT about 125 °C); electro-thermal steady state.",
+  "source": "oracle.py: own loss quadrature from the library record values and own root solve of the coupled thermal network; derivation in README.md",
+  "status": "active",
+  "tool": "b6_thermal",
+  "input": {
+    "v_dc": 600,
+    "i_peak": 100,
+    "m": 0.8,
+    "cos_phi": 0.85,
+    "f_sw": 16000.0,
+    "device_id": "example-igbt-1200v-100a",
+    "t_ambient": 45,
+    "r_th_sink_ambient": 0.1,
+    "igbt_thermal": {
+      "r_th_jc": 0.3,
+      "r_th_case_sink": 0.1
+    },
+    "diode_thermal": {
+      "r_th_jc": 0.5,
+      "r_th_case_sink": 0.15
+    }
+  },
+  "expected": [
+    {
+      "path": "/total_w",
+      "value": 519.0687719206469,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/t_sink_c",
+      "value": 96.90687719206468,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/0/conduction_w",
+      "value": 44.69013008263335,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/0/switching_w",
+      "value": 25.46233585198067,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/0/reverse_recovery_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/devices/0/t_j_c",
+      "value": 124.96786356591029,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/0/t_case_c",
+      "value": 103.9221237855261,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/5/t_j_c",
+      "value": 124.96786356591029,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/6/conduction_w",
+      "value": 11.117278866162344,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/6/reverse_recovery_w",
+      "value": 5.241717185998126,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/6/t_j_c",
+      "value": 107.54022462596899,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/11/t_case_c",
+      "value": 99.36072659988875,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/t_j_max_igbt_c",
+      "value": 124.96786356591029,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/t_j_max_diode_c",
+      "value": 107.54022462596899,
+      "rel_tol": 1e-06
+    }
+  ],
+  "slow": false
+}

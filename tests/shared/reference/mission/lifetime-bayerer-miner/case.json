@@ -1,0 +1,69 @@
+{
+  "id": "mission/lifetime-bayerer-miner",
+  "description": "Bayerer / CIPS 2008 lifetime (issue #284) of a T_j history 40, 120, 60, 100, 50, 110, 40 °C (t_on = 2 s, 10 A per bond, 1200 V class, 300 µm wire), rainflow-counted by the tool as one pass of the repeated history: N_f per cycle with T_j,min, Miner damage, repetitions and life over 60 s.",
+  "source": "literature: Bayerer, Herrmann, Licht, Lutz, Feller, CIPS 2008; ASTM E1049-85 §5.4.4; Miner 1945",
+  "status": "active",
+  "tool": "lifetime_estimate",
+  "input": {
+    "model": {
+      "model": "bayerer",
+      "t_on": 2.0,
+      "i_bond": 10.0,
+      "v_block": 1200.0,
+      "d_bond": 0.0003
+    },
+    "series": [
+      40.0,
+      120.0,
+      60.0,
+      100.0,
+      50.0,
+      110.0,
+      40.0
+    ],
+    "duration_s": 60.0
+  },
+  "expected": [
+    {
+      "path": "/damage",
+      "value": 5.096393472023519e-06,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/repetitions",
+      "value": 196217.1887805497,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/life_s",
+      "value": 11773031.326832984,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/cycles",
+      "value": 3.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/n_f/0",
+      "value": 4513076.467830686,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/n_f/1",
+      "value": 848669.425047034,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/n_f/2",
+      "value": 270526.1713272348,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/n_f/3",
+      "value": 270526.1713272348,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

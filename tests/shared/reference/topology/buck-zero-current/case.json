@@ -1,0 +1,29 @@
+{
+  "id": "topology/buck-zero-current",
+  "description": "Synchronous buck 48 V -> 12 V at no load (i_out = 0, i_ripple = 0), two example-si-100v, 55 °C ambient. Every loss is exactly zero and both junctions sit at ambient.",
+  "source": "closed form (limit), derivation in README.md",
+  "status": "active",
+  "tool": "buck_losses",
+  "input": {
+    "v_in": 48,
+    "v_out": 12,
+    "i_out": 0,
+    "i_ripple": 0,
+    "f_sw": 200000.0,
+    "high_side": "example-si-100v",
+    "low_side": "example-si-100v",
+    "t_ambient": 55,
+    "r_th_case_ambient": 2.0
+  },
+  "expected": [
+    { "path": "/duty", "value": 0.25, "rel_tol": 1e-12 },
+    { "path": "/high_side/switching_w", "value": 0.0, "abs_tol": 1e-12 },
+    { "path": "/high_side/conduction_w", "value": 0.0, "abs_tol": 1e-12 },
+    { "path": "/high_side/t_j_c", "value": 55.0, "abs_tol": 1e-9 },
+    { "path": "/low_side/switching_w", "value": 0.0, "abs_tol": 1e-12 },
+    { "path": "/low_side/conduction_w", "value": 0.0, "abs_tol": 1e-12 },
+    { "path": "/low_side/t_j_c", "value": 55.0, "abs_tol": 1e-9 },
+    { "path": "/total_w", "value": 0.0, "abs_tol": 1e-12 }
+  ],
+  "slow": false
+}

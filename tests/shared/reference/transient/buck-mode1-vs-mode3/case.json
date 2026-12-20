@@ -1,0 +1,65 @@
+{
+  "id": "transient/buck-mode1-vs-mode3",
+  "description": "Mode 3 vs. mode 1: periodic steady state of the buck 48 V -> 12 V (D = 0.25), 20 A current-sink load, L = 11.25 uH (Delta I = 4 A), 200 kHz, two example-si-100v with R_DS(on)(T_j), 2 K/W case-ambient, 40 °C. Losses and T_j from the waveforms agree with buck_losses of topology/buck-48v-12v-20a-si.",
+  "source": "mode-1 closed form (topology/buck-48v-12v-20a-si, topology/buck_oracle.py); mode-3 route: exact piecewise-linear steady state with T_j fixed point, README.md, oracle.py",
+  "status": "active",
+  "tool": "periodic_steady_state",
+  "input": {
+    "template": "buck",
+    "v_in": 48.0,
+    "duty": 0.25,
+    "f_sw": 200000.0,
+    "t_dead": 0.0,
+    "l": 1.125e-05,
+    "r_l": 0.0,
+    "c_out": 0.0001,
+    "esr": 0.0,
+    "load": {
+      "i": 20.0
+    },
+    "high_side": "example-si-100v",
+    "low_side": "example-si-100v",
+    "t_ambient": 40.0,
+    "r_th_case_ambient": 2.0,
+    "dt_max": 5e-09,
+    "ss_tol": 1e-09
+  },
+  "expected": [
+    {
+      "path": "/losses/high_side/conduction_w",
+      "value": 0.49984432262590933,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/losses/high_side/switching_w",
+      "value": 7.5264,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/losses/high_side/t_j_c",
+      "value": 60.06561080656477,
+      "abs_tol": 0.001
+    },
+    {
+      "path": "/losses/low_side/conduction_w",
+      "value": 1.3590552950670631,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/losses/low_side/switching_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/losses/low_side/t_j_c",
+      "value": 43.39763823766766,
+      "abs_tol": 0.001
+    },
+    {
+      "path": "/losses/total_w",
+      "value": 9.385299617692974,
+      "rel_tol": 0.001
+    }
+  ],
+  "slow": false
+}

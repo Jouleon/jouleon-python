@@ -1,0 +1,98 @@
+{
+  "id": "topology/cllc-fha",
+  "description": "Symmetric CLLC (template tank: n = 1, L_r1 = L_r2 = 30 µH, C_r1 = C_r2 = 37.5 nF, L_m = 150 µH, f_r = 150.05 kHz), 400 V → 380 V at 162 kHz, simulation mode 1 = FHA (labelled approximation): R_ac from |H(R_ac)| = 0.95, P_FHA = 2986.38 W. The exact ideal circuit gives 1721.53 W (case cllc-time-domain). Active since V23-AI-03 (tool cllc_losses).",
+  "source": "FHA closed form (T network C_r1–L_r1, L_m, L_r2'–C_r2'–R_ac), derivation in README.md; oracle tests/oracle/v23_resonant.py",
+  "status": "active",
+  "tool": "cllc_losses",
+  "input": {
+    "v_in": 400.0,
+    "v_out": 380.0,
+    "n": 1.0,
+    "l_r1": 3e-05,
+    "c_r1": 3.75e-08,
+    "l_r2": 3e-05,
+    "c_r2": 3.75e-08,
+    "l_m": 0.00015,
+    "f_sw": 162000.0,
+    "primary_device": {
+      "r_ds_on_25": 0.05,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 1.5e-05,
+      "e_off_ref": 5e-06,
+      "i_ref": 15.0,
+      "v_ref": 400.0
+    },
+    "secondary_device": {
+      "r_ds_on_25": 0.05,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 1.5e-05,
+      "e_off_ref": 5e-06,
+      "i_ref": 15.0,
+      "v_ref": 400.0
+    },
+    "t_j": 25.0
+  },
+  "expected": [
+    {
+      "path": "/f_r_hz",
+      "value": 150052.71935951768,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/p_out_w",
+      "value": 2986.3785076217,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/i_out_a",
+      "value": 7.85889080953079,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/i_in_avg_a",
+      "value": 7.46594626905425,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary_tank_rms_a",
+      "value": 9.252468850637142,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/secondary_tank_rms_a",
+      "value": 8.729032972628483,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/magnetizing_rms_a",
+      "value": 2.2544286691920807,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/a_upper/i_rms_a",
+      "value": 6.542483467002824,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/a_upper/i_on_a",
+      "value": -5.803666912720917,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/secondary/a_upper/i_rms_a",
+      "value": 6.172358408146566,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/primary/a_upper/conduction_w",
+      "value": 2.140204495800265,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/secondary/a_upper/conduction_w",
+      "value": 1.9049004159308813,
+      "rel_tol": 1e-06
+    }
+  ],
+  "slow": false
+}

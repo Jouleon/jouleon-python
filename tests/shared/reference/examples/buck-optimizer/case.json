@@ -1,0 +1,425 @@
+{
+  "id": "examples/buck-optimizer",
+  "description": "Example project examples/projects/buck-optimizer.jouleon (format 11, with the stored template schematic) through evaluate_project: mode 1 at the stored point f_sw = 50 kHz, L = 10 µH (ΔI = (V_in − V_out)·D/(L·f) = 18 A), 30 A, per-device 2 K/W, 40 °C. The optimizer settings are not evaluated here.",
+  "source": "reference oracle: topology/buck_oracle.py; README",
+  "status": "active",
+  "tool": "evaluate_project",
+  "input": {
+    "project": {
+      "format_version": 11,
+      "name": "Example: buck 48 V → 12 V, 30 A, L = 10 µH, switching frequency optimum",
+      "units": "si",
+      "parts": [
+        {
+          "id": "high_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        },
+        {
+          "id": "low_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        }
+      ],
+      "thermal": {
+        "type": "per_device",
+        "t_ambient": 40.0,
+        "devices": [
+          {
+            "part": "high_side",
+            "r_case_ambient": 2.0
+          },
+          {
+            "part": "low_side",
+            "r_case_ambient": 2.0
+          }
+        ]
+      },
+      "study": {
+        "type": "buck",
+        "operating_point": {
+          "v_in": 48.0,
+          "v_out": 12.0,
+          "i_out": 30.0,
+          "l": 1e-05,
+          "f_sw": 50000.0
+        },
+        "high_side": "high_side",
+        "low_side": "low_side",
+        "schematic": {
+          "title": "Buck converter",
+          "symbols": [
+            {
+              "name": "V_in",
+              "kind": "voltage_source",
+              "params": {
+                "waveform": {
+                  "Dc": {
+                    "value": 48.0
+                  }
+                }
+              },
+              "position": {
+                "x": 0,
+                "y": 8
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "HS",
+              "kind": "mosfet",
+              "params": {
+                "r_on": 0.004,
+                "r_off": 1000000000.0,
+                "gate": {
+                  "f_sw": 50000.0,
+                  "duty": 0.25,
+                  "phase": 0.0,
+                  "t_dead": 0.0,
+                  "complementary": false
+                }
+              },
+              "position": {
+                "x": 12,
+                "y": 6
+              },
+              "rotation": 0,
+              "mirror": false,
+              "part": "high_side"
+            },
+            {
+              "name": "LS",
+              "kind": "mosfet",
+              "params": {
+                "r_on": 0.004,
+                "r_off": 1000000000.0,
+                "gate": {
+                  "f_sw": 50000.0,
+                  "duty": 0.25,
+                  "phase": 0.0,
+                  "t_dead": 0.0,
+                  "complementary": true
+                }
+              },
+              "position": {
+                "x": 12,
+                "y": 14
+              },
+              "rotation": 0,
+              "mirror": false,
+              "part": "low_side"
+            },
+            {
+              "name": "L",
+              "kind": "inductor",
+              "params": {
+                "l": 1e-05,
+                "i0": 21.0
+              },
+              "position": {
+                "x": 16,
+                "y": 10
+              },
+              "rotation": 270,
+              "mirror": false
+            },
+            {
+              "name": "C",
+              "kind": "capacitor",
+              "params": {
+                "c": 0.0001,
+                "v0": 12.0
+              },
+              "position": {
+                "x": 24,
+                "y": 14
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "I_load",
+              "kind": "current_source",
+              "params": {
+                "waveform": {
+                  "Dc": {
+                    "value": 30.0
+                  }
+                }
+              },
+              "position": {
+                "x": 30,
+                "y": 14
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "ground",
+              "position": {
+                "x": 0,
+                "y": 20
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "net_label",
+              "params": {
+                "net": "in"
+              },
+              "position": {
+                "x": 6,
+                "y": 2
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "net_label",
+              "params": {
+                "net": "sw"
+              },
+              "position": {
+                "x": 12,
+                "y": 10
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "net_label",
+              "params": {
+                "net": "out"
+              },
+              "position": {
+                "x": 24,
+                "y": 10
+              },
+              "rotation": 0,
+              "mirror": false
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 0,
+                  "y": 6
+                },
+                {
+                  "x": 0,
+                  "y": 2
+                },
+                {
+                  "x": 12,
+                  "y": 2
+                },
+                {
+                  "x": 12,
+                  "y": 4
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "x": 12,
+                  "y": 12
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 12,
+                  "y": 10
+                },
+                {
+                  "x": 14,
+                  "y": 10
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 18,
+                  "y": 10
+                },
+                {
+                  "x": 30,
+                  "y": 10
+                },
+                {
+                  "x": 30,
+                  "y": 12
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 24,
+                  "y": 10
+                },
+                {
+                  "x": 24,
+                  "y": 12
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 0,
+                  "y": 10
+                },
+                {
+                  "x": 0,
+                  "y": 20
+                },
+                {
+                  "x": 30,
+                  "y": 20
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 12,
+                  "y": 16
+                },
+                {
+                  "x": 12,
+                  "y": 20
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 24,
+                  "y": 16
+                },
+                {
+                  "x": 24,
+                  "y": 20
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 30,
+                  "y": 16
+                },
+                {
+                  "x": 30,
+                  "y": 20
+                }
+              ]
+            }
+          ],
+          "junctions": [
+            {
+              "x": 12,
+              "y": 10
+            },
+            {
+              "x": 24,
+              "y": 10
+            },
+            {
+              "x": 12,
+              "y": 20
+            },
+            {
+              "x": 24,
+              "y": 20
+            }
+          ]
+        }
+      },
+      "simulation": {
+        "mode": "analytic"
+      },
+      "optimizer": {
+        "parameters": [
+          {
+            "parameter": "switching_frequency",
+            "lower": 16000.0,
+            "upper": 200000.0
+          }
+        ],
+        "objective": "total_loss",
+        "constraints": {
+          "t_j_max": 125.0
+        }
+      }
+    }
+  },
+  "expected": [
+    {
+      "path": "/devices/0/conduction_w",
+      "value": 1.0858680463824393,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/0/switching_w",
+      "value": 2.7072000000000003,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/0/reverse_recovery_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/devices/0/t_j_c",
+      "value": 49.4826701159561,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/1/conduction_w",
+      "value": 3.2302113088746576,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/devices/1/switching_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/devices/1/reverse_recovery_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/devices/1/t_j_c",
+      "value": 48.075528272186645,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/total_loss_w",
+      "value": 7.023279355257097,
+      "rel_tol": 1e-06
+    },
+    {
+      "path": "/efficiency",
+      "value": 0.9808642128434066,
+      "rel_tol": 1e-06
+    }
+  ],
+  "slow": false
+}

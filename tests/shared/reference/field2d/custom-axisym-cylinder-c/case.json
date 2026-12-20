@@ -1,0 +1,119 @@
+{
+  "id": "field2d/custom-axisym-cylinder-c",
+  "description": "F4 axisymmetric through a free geometry model (template custom of field2d_capacitance): cylindrical capacitor of length L = 10 mm, rod a = 1 mm at 1 V, FR4 ε_r = 4 to b = 3 mm, grounded tube to 4 mm, insulating (natural) end faces, so the field is radial without fringing: whole-body C = 2π·ε0·ε_r·L/ln(b/a) and E = V/(r·ln(b/a)) at two points.",
+  "source": "closed form (Gauss's law), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_capacitance",
+  "input": {
+    "template": "custom",
+    "geometry": {},
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "axisymmetric"
+      },
+      "materials": [
+        {
+          "name": "copper",
+          "sigma": 58000000.0
+        },
+        {
+          "name": "fr4",
+          "eps_r": 4.0
+        }
+      ],
+      "shapes": [
+        {
+          "name": "rod",
+          "material": "copper",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.0,
+          "x1": 0.001,
+          "y1": 0.01
+        },
+        {
+          "name": "dielectric",
+          "material": "fr4",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.0,
+          "x1": 0.003,
+          "y1": 0.01
+        },
+        {
+          "name": "tube",
+          "material": "copper",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.0,
+          "x1": 0.004,
+          "y1": 0.01
+        }
+      ],
+      "electrodes": [
+        {
+          "name": "rod",
+          "shapes": [
+            "rod"
+          ],
+          "voltage": 1.0
+        },
+        {
+          "name": "gnd",
+          "shapes": [
+            "tube"
+          ],
+          "ground": true
+        }
+      ]
+    },
+    "points": [
+      [0.002, 0.005],
+      [0.0015, 0.001]
+    ]
+  },
+  "expected": [
+    {
+      "path": "/c_matrix_f/0/0",
+      "value": 2.0255554519543547e-12,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/energy_j/0",
+      "value": 1.0127777259771773e-12,
+      "rel_tol": 0.001
+    },
+    {
+      "path": "/points/0/phi_v",
+      "value": 0.3690702464285425,
+      "abs_tol": 0.005
+    },
+    {
+      "path": "/points/0/e_r_v_per_m",
+      "value": 455.1196133134187,
+      "abs_tol": 9.1
+    },
+    {
+      "path": "/points/0/e_z_v_per_m",
+      "value": 0.0,
+      "abs_tol": 9.1
+    },
+    {
+      "path": "/points/1/phi_v",
+      "value": 0.6309297535714574,
+      "abs_tol": 0.005
+    },
+    {
+      "path": "/points/1/e_r_v_per_m",
+      "value": 606.8261510845582,
+      "abs_tol": 12.14
+    },
+    {
+      "path": "/points/1/e_z_v_per_m",
+      "value": 0.0,
+      "abs_tol": 12.14
+    }
+  ],
+  "slow": false
+}

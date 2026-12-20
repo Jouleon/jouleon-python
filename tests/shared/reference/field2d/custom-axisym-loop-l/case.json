@@ -1,0 +1,84 @@
+{
+  "id": "field2d/custom-axisym-loop-l",
+  "description": "Axisymmetric custom model (F2, static): one-turn loop of round wire, loop radius R = 20 mm, wire radius a = 2 mm, uniform current density, flux wall A = 0 on a box r ≤ 120 mm, |z| ≤ 120 mm (6R): self inductance vs. the Rosa/Grover ring formula μ0·R·[(1 + a²/8R²)·ln(8R/a) − 7/4 + a²/24R²] = 66.298 nH, 1 % (issue #195 acceptance 1: single-turn loop inductance vs. Maxwell/Grover).",
+  "source": "literature: E. B. Rosa, F. W. Grover, Formulas and Tables for the Calculation of Mutual and Self-Inductance, Bull. Bur. Stand. 8 (1912); F. W. Grover, Inductance Calculations (1946), circular ring of circular section; cross-checked by a filament quadrature (oracle.py)",
+  "status": "active",
+  "tool": "field2d_extract_rl",
+  "input": {
+    "template": "custom",
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "axisymmetric"
+      },
+      "materials": [
+        {
+          "name": "air"
+        },
+        {
+          "name": "copper",
+          "sigma": 58000000.0
+        }
+      ],
+      "shapes": [
+        {
+          "name": "box",
+          "material": "air",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": -0.12,
+          "x1": 0.12,
+          "y1": 0.12
+        },
+        {
+          "name": "wire",
+          "material": "copper",
+          "type": "circle",
+          "center": [
+            0.02,
+            0.0
+          ],
+          "radius": 0.002
+        }
+      ],
+      "boundary_conditions": [
+        {
+          "name": "wall",
+          "on": {
+            "shape": "box"
+          },
+          "condition": {
+            "type": "dirichlet",
+            "value": 0.0
+          }
+        }
+      ],
+      "conductors": [
+        {
+          "name": "loop",
+          "coil": "loop",
+          "shapes": [
+            "wire"
+          ],
+          "direction": "positive",
+          "kind": "stranded",
+          "turns": 1
+        }
+      ],
+      "mesh": {
+        "max_element_size": 0.0011
+      }
+    },
+    "frequencies": [
+      0.0
+    ]
+  },
+  "expected": [
+    {
+      "path": "/results/0/l_matrix_h/0/0",
+      "value": 6.629818175478939e-08,
+      "rel_tol": 0.01
+    }
+  ],
+  "slow": true
+}

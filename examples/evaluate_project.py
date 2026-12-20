@@ -9,8 +9,8 @@ Units: losses in W, junction and heat-sink temperatures in °C, efficiency dimen
 
 Examples::
 
-    python evaluate_project.py ../claude-code/projects/buck-48v-12v-20a.jouleon
-    python evaluate_project.py ../claude-code/projects/b6-shared-heatsink.jouleon --json
+    python evaluate_project.py ../tests/shared/examples/claude-code/projects/buck-48v-12v-20a.jouleon
+    python evaluate_project.py ../tests/shared/examples/claude-code/projects/b6-shared-heatsink.jouleon --json
 """
 
 import argparse

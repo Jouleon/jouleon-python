@@ -1,0 +1,27 @@
+{
+  "id": "field2d/mesh-convergence-coax-c",
+  "description": "Uniform refinement study (3 levels, h halved each time) of /c_matrix_f_per_m/0/0 for the coax-c model: observed order of an energy-type P1 quantity is 2, the Richardson-extrapolated value matches the closed form.",
+  "source": "P1 a-priori error theory and closed form, README.md, oracle.py (own P1 FEM)",
+  "status": "active",
+  "tool": "field2d_convergence",
+  "input": {
+    "tool": "field2d_capacitance",
+    "input": {
+      "template": "coax",
+      "geometry": {
+        "r_inner": 0.001,
+        "r_outer": 0.0033
+      },
+      "materials": {
+        "eps_r": 2.1
+      }
+    },
+    "quantity": "/c_matrix_f_per_m/0/0",
+    "levels": 3
+  },
+  "expected": [
+    {"path": "/observed_order", "value": 2.0, "abs_tol": 0.2},
+    {"path": "/extrapolated", "value": 9.785246438280239e-11, "rel_tol": 0.001}
+  ],
+  "slow": true
+}

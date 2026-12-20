@@ -1,0 +1,21 @@
+{
+  "id": "topology/buck-runaway",
+  "description": "Thermal runaway: low side of a 48 V -> 12 V, 40 A buck with example-si-100v on 35 K/W case-ambient. Loop gain R_th·P_c0·alpha = 1.1928 >= 1, so no stable junction temperature exists; the tool must return an error, not a number.",
+  "source": "closed form (stability limit of the linear fixed point), derivation in README.md",
+  "status": "active",
+  "tool": "buck_losses",
+  "expect_error": true,
+  "input": {
+    "v_in": 48,
+    "v_out": 12,
+    "i_out": 40,
+    "i_ripple": 0,
+    "f_sw": 20000.0,
+    "high_side": "example-si-100v",
+    "low_side": "example-si-100v",
+    "t_ambient": 25,
+    "r_th_case_ambient": 35.0
+  },
+  "expected": [],
+  "slow": false
+}

@@ -1,0 +1,95 @@
+{
+  "id": "field2d/round-wire-copper-loss",
+  "description": "F3 planar R_ac(f) sweep of a copper round wire a = 0.5 mm (coaxial return at 5 mm) at the 12 harmonics of 100 kHz (a/δ = 2.4 ... 8.3), coupled into the harmonic copper loss of a buck triangle current I_dc = 2 A, ΔI = 4 A, D = 0.25 over 1 m: P = I_dc²·R'_dc·l + Σ_{n≤12} I_n,rms²·R'(n·f)·l with R'(f) from the Bessel solution.",
+  "source": "closed form (Bessel solution, as field2d/round-wire-skin) + triangle Fourier series; derivation in README.md, oracle.py (radial ODE)",
+  "status": "active",
+  "tool": "field2d_rac_sweep",
+  "input": {
+    "template": "round_wire",
+    "geometry": {
+      "radius": 0.0005,
+      "r_return": 0.005
+    },
+    "materials": {
+      "sigma": 58000000.0,
+      "mu_r": 1.0
+    },
+    "frequencies": [
+      100000.0,
+      200000.0,
+      300000.0,
+      400000.0,
+      500000.0,
+      600000.0,
+      700000.0,
+      800000.0,
+      900000.0,
+      1000000.0,
+      1100000.0,
+      1200000.0
+    ],
+    "length": 1.0,
+    "current": {
+      "kind": "triangle",
+      "i_dc": 2.0,
+      "delta_i": 4.0,
+      "duty": 0.25,
+      "f": 100000.0,
+      "harmonics": 12,
+      "tail": false
+    }
+  },
+  "expected": [
+    {
+      "path": "/r_dc_ohm_per_m",
+      "value": 0.021952405943709702,
+      "rel_tol": 0.005
+    },
+    {
+      "path": "/points/0/r_ohm_per_m",
+      "value": 0.03182661802944066,
+      "rel_tol": 0.01
+    },
+    {
+      "path": "/points/0/f_r",
+      "value": 1.4498009061535388,
+      "rel_tol": 0.01
+    },
+    {
+      "path": "/points/4/r_ohm_per_m",
+      "value": 0.06458058502058367,
+      "rel_tol": 0.01
+    },
+    {
+      "path": "/points/4/f_r",
+      "value": 2.941845426245352,
+      "rel_tol": 0.01
+    },
+    {
+      "path": "/points/10/r_ohm_per_m",
+      "value": 0.09284294883889267,
+      "rel_tol": 0.01
+    },
+    {
+      "path": "/points/10/f_r",
+      "value": 4.2292835271432345,
+      "rel_tol": 0.01
+    },
+    {
+      "path": "/winding/p_dc_w",
+      "value": 0.08780962377483881,
+      "rel_tol": 0.005
+    },
+    {
+      "path": "/winding/p_ac_w",
+      "value": 0.044545334242187665,
+      "rel_tol": 0.01
+    },
+    {
+      "path": "/winding/p_winding_w",
+      "value": 0.13235495801702646,
+      "rel_tol": 0.01
+    }
+  ],
+  "slow": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "topology/buck-forced-ccm-zvs",
+  "description": "Synchronous buck 48 V -> 12 V, 2 A with 8 A peak-to-peak ripple (valley -2 A, forced CCM), 200 kHz, two example-si-100v, 2 K/W case-ambient, 40 °C ambient. The negative valley current makes the high-side turn-on zero-voltage switched (only E_off at the 6 A peak counts) and the low-side turn-off hard at 2 A (symmetric switching rule, #42). RMS with large ripple: I² + ΔI²/12.",
+  "source": "closed form, derivation in README.md, oracle.py (independent of the Rust implementation)",
+  "status": "active",
+  "tool": "buck_losses",
+  "input": {
+    "v_in": 48,
+    "v_out": 12,
+    "i_out": 2,
+    "i_ripple": 8,
+    "f_sw": 200000.0,
+    "high_side": "example-si-100v",
+    "low_side": "example-si-100v",
+    "t_ambient": 40,
+    "r_th_case_ambient": 2.0
+  },
+  "expected": [
+    { "path": "/duty", "value": 0.25, "rel_tol": 1e-12 },
+    { "path": "/high_side/switching_w", "value": 0.9216000000000002, "rel_tol": 1e-9 },
+    { "path": "/high_side/conduction_w", "value": 0.010465570709882615, "rel_tol": 1e-6 },
+    { "path": "/high_side/t_j_c", "value": 42.33016392677471, "rel_tol": 1e-6 },
+    { "path": "/low_side/switching_w", "value": 0.30720000000000003, "rel_tol": 1e-9 },
+    { "path": "/low_side/conduction_w", "value": 0.031105769827215336, "rel_tol": 1e-6 },
+    { "path": "/low_side/t_j_c", "value": 40.84576442456804, "rel_tol": 1e-6 },
+    { "path": "/total_w", "value": 1.270371340537098, "rel_tol": 1e-6 }
+  ],
+  "slow": false
+}

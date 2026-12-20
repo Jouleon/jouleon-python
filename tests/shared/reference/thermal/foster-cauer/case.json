@@ -1,0 +1,49 @@
+{
+  "id": "thermal/foster-cauer",
+  "description": "Foster -> Cauer conversion of the 3-element network of thermal/foster-step: Cauer element values (exact continued fraction), R_th preserved, and Z_th(t) of the Cauer ladder equal to the Foster Z_th(t).",
+  "source": "closed form (continued-fraction network synthesis in exact rational arithmetic), derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "foster_to_cauer",
+  "input": {
+    "foster": [
+      {
+        "r_th": 0.05,
+        "tau": 0.0001
+      },
+      {
+        "r_th": 0.15,
+        "tau": 0.002
+      },
+      {
+        "r_th": 0.3,
+        "tau": 0.05
+      }
+    ],
+    "times": [
+      0.0,
+      1e-09,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      10.0
+    ]
+  },
+  "expected": [
+    { "path": "/r_th", "value": 0.5, "rel_tol": 1e-9 },
+    { "path": "/cauer/0/r_th", "value": 0.06700803157046382, "rel_tol": 1e-9 },
+    { "path": "/cauer/0/c_th", "value": 0.0017211703958691911, "rel_tol": 1e-9 },
+    { "path": "/cauer/1/r_th", "value": 0.1585858747949539, "rel_tol": 1e-9 },
+    { "path": "/cauer/1/c_th", "value": 0.011858778462103557, "rel_tol": 1e-9 },
+    { "path": "/cauer/2/r_th", "value": 0.2744060936345823, "rel_tol": 1e-9 },
+    { "path": "/cauer/2/c_th", "value": 0.16801616305935785, "rel_tol": 1e-9 },
+    { "path": "/z_th/0", "value": 0.0, "abs_tol": 1e-15 },
+    { "path": "/z_th/1", "value": 5.809974811983365e-07, "rel_tol": 1e-9 },
+    { "path": "/z_th/2", "value": 0.03952101466612086, "rel_tol": 1e-9 },
+    { "path": "/z_th/3", "value": 0.11495852905459027, "rel_tol": 1e-9 },
+    { "path": "/z_th/4", "value": 0.2533700820267426, "rel_tol": 1e-9 },
+    { "path": "/z_th/5", "value": 0.4593994150290162, "rel_tol": 1e-9 },
+    { "path": "/z_th/6", "value": 0.5, "rel_tol": 1e-9 }
+  ],
+  "slow": false
+}

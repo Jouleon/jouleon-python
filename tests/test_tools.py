@@ -15,7 +15,10 @@ import pytest
 
 import jouleon
 
-REFERENCE_DIR = Path(__file__).resolve().parents[3] / "tests" / "reference"
+# Copies of the reference cases and example projects of the umbrella repo jouleon/jouleon
+# (scripts/test-data.sh there checks that they equal their sources).
+SHARED = Path(__file__).resolve().parent / "shared"
+REFERENCE_DIR = SHARED / "reference"
 
 
 def _load_cases():
@@ -434,11 +437,10 @@ V20_TOOLS = (
     "schematic_simulate",
 )
 
-ROOT = Path(__file__).resolve().parents[3]
 
 
 def _example(name):
-    with (ROOT / "examples" / "projects" / name).open(encoding="utf-8") as f:
+    with (SHARED / "examples" / "projects" / name).open(encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -477,7 +479,7 @@ def test_optimize_design_returns_a_proposal_and_keeps_the_project():
 
 
 def test_schematic_to_netlist_and_simulate():
-    with (ROOT / "crates" / "jouleon-io" / "tests" / "data" / "schematic_buck.jsch.json").open(
+    with (SHARED / "jouleon-io" / "data" / "schematic_buck.jsch.json").open(
         encoding="utf-8"
     ) as f:
         schematic = json.load(f)

@@ -1,0 +1,24 @@
+{
+  "id": "thermal/coupled-closed-form",
+  "description": "Electro-thermal fixed point with a linear R_DS(on) temperature coefficient and strong coupling (loop gain R_th·P_c0·alpha = 0.4032), run through the low side of buck_losses (pure conduction loss): T = (T_a + R·P_c0·(1 - 25·alpha)) / (1 - R·P_c0·alpha).",
+  "source": "closed form, derivation in README.md, oracle.py (independent of the Rust implementation)",
+  "status": "active",
+  "tool": "buck_losses",
+  "input": {
+    "v_in": 48,
+    "v_out": 12,
+    "i_out": 40,
+    "i_ripple": 0,
+    "f_sw": 20000.0,
+    "high_side": "example-si-100v",
+    "low_side": "example-si-100v",
+    "t_ambient": 25,
+    "r_th_case_ambient": 11.5
+  },
+  "expected": [
+    { "path": "/low_side/switching_w", "value": 0.0, "abs_tol": 1e-12 },
+    { "path": "/low_side/conduction_w", "value": 8.04289544235925, "rel_tol": 1e-7 },
+    { "path": "/low_side/t_j_c", "value": 121.51474530831098, "rel_tol": 1e-7 }
+  ],
+  "slow": false
+}

@@ -1,0 +1,32 @@
+{
+  "id": "thermal/shared-heatsink-runaway",
+  "description": "Thermal runaway through the shared heat sink: each device alone on the sink would be stable (loop gains 0.81 and 0.775), but the coupled loop gain matrix has spectral radius 1.340 >= 1. The tool must return an error, not a number.",
+  "source": "closed form (spectral radius of a 2x2 matrix), derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "shared_heatsink_temperatures",
+  "expect_error": true,
+  "input": {
+    "t_ambient": 40.0,
+    "r_th_sink_ambient": 2.0,
+    "devices": [
+      {
+        "id": "Q1",
+        "p_fixed_w": 10.0,
+        "p_cond_25_w": 40.0,
+        "alpha_per_k": 0.0075,
+        "r_th_jc": 0.5,
+        "r_th_case_sink": 0.2
+      },
+      {
+        "id": "Q2",
+        "p_fixed_w": 10.0,
+        "p_cond_25_w": 50.0,
+        "alpha_per_k": 0.005,
+        "r_th_jc": 0.8,
+        "r_th_case_sink": 0.3
+      }
+    ]
+  },
+  "expected": [],
+  "slow": false
+}

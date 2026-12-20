@@ -1,0 +1,43 @@
+{
+  "id": "field2d/f5-rl-step-stranded",
+  "description": "F5 planar, template stranded_coax_loop through the MNA circuit (mode voltage_step): stranded coax a = 1.5 mm, b = 4 mm, c = 5 mm, N = 20 turns on both conductors, l_z = 0.2 m, R_s = 0.05 Ω, in series with R = 0.15 Ω and a 5 V step. i(t) = V/R_tot·(1 − e^(−t/τ)), τ = N²·l_z·L'/R_tot with the closed-form coax L' (uniform current density). Backward Euler, h = 0.5 µs ≈ τ/210.",
+  "source": "closed form (RL step response; coax L' from the energy integral, Grover), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_transient",
+  "input": {
+    "template": "stranded_coax_loop",
+    "geometry": {
+      "r_inner": 0.0015,
+      "r_outer_inner": 0.004,
+      "r_outer_outer": 0.005,
+      "turns": 20.0
+    },
+    "length_z": 0.2,
+    "r_dc": 0.05,
+    "mode": "voltage_step",
+    "v_step": 5.0,
+    "r_series": 0.15,
+    "h": 5e-07,
+    "t_stop": 0.00126,
+    "sample_times": [
+      5e-05,
+      0.0001,
+      0.0002,
+      0.0003,
+      0.0005
+    ],
+    "max_points": 40
+  },
+  "expected": [
+    {"path": "/samples/0/i_a", "value": 9.464462951799915, "abs_tol": 0.25},
+    {"path": "/samples/1/i_a", "value": 15.345883544960104, "abs_tol": 0.25},
+    {"path": "/samples/2/i_a", "value": 21.271921418901115, "abs_tol": 0.25},
+    {"path": "/samples/3/i_a", "value": 23.56034780898126, "abs_tol": 0.25},
+    {"path": "/samples/4/i_a", "value": 24.78531454009724, "abs_tol": 0.25},
+    {"path": "/tau_63_s", "value": 0.00010509704002430868, "rel_tol": 0.01},
+    {"path": "/i_final_a", "value": 24.999844663391492, "rel_tol": 0.0001},
+    {"path": "/v_end_v", "value": 1.2500233004912766, "rel_tol": 0.0001},
+    {"path": "/w_end_j", "value": 0.00656855350335866, "rel_tol": 0.01}
+  ],
+  "slow": true
+}

@@ -1,0 +1,43 @@
+{
+  "id": "thermal/foster-step",
+  "description": "Transient thermal impedance of a 3-element Foster network: Z_th(t) = sum R_i·(1 - exp(-t/tau_i)) at t = 0, early time, each time constant decade and steady state; R_th = sum R_i.",
+  "source": "closed form, derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "thermal_impedance",
+  "input": {
+    "foster": [
+      {
+        "r_th": 0.05,
+        "tau": 0.0001
+      },
+      {
+        "r_th": 0.15,
+        "tau": 0.002
+      },
+      {
+        "r_th": 0.3,
+        "tau": 0.05
+      }
+    ],
+    "times": [
+      0.0,
+      1e-09,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      10.0
+    ]
+  },
+  "expected": [
+    { "path": "/r_th", "value": 0.5, "rel_tol": 1e-12 },
+    { "path": "/z_th/0", "value": 0.0, "abs_tol": 1e-15 },
+    { "path": "/z_th/1", "value": 5.809974811983365e-07, "rel_tol": 1e-9 },
+    { "path": "/z_th/2", "value": 0.03952101466612086, "rel_tol": 1e-9 },
+    { "path": "/z_th/3", "value": 0.11495852905459027, "rel_tol": 1e-9 },
+    { "path": "/z_th/4", "value": 0.2533700820267426, "rel_tol": 1e-9 },
+    { "path": "/z_th/5", "value": 0.4593994150290162, "rel_tol": 1e-9 },
+    { "path": "/z_th/6", "value": 0.5, "rel_tol": 1e-9 }
+  ],
+  "slow": false
+}

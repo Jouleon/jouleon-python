@@ -1,0 +1,48 @@
+{
+  "id": "field2d/f6-wire-insulation-convection",
+  "description": "F6 planar, template insulated_round_wire: copper wire r1 = 1.5 mm (λ1 = 390 W/(m·K), q = 5e5 W/m³) in insulation to r2 = 2.5 mm (λ2 = 0.25 W/(m·K)), convection h = 25 W/(m²·K) to 30 °C. Series thermal resistances: T(0) = T_amb + Q'/(2π·r2·h) + Q'/(2πλ2)·ln(r2/r1) + q·r1²/(4λ1); surface temperature, region means and Q'.",
+  "source": "closed form (Incropera & DeWitt §3.3, §3.5), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_thermal",
+  "input": {
+    "template": "insulated_round_wire",
+    "geometry": {
+      "r_wire": 0.0015,
+      "r_insulation": 0.0025
+    },
+    "materials": {
+      "lambda_wire": 390.0,
+      "lambda_insulation": 0.25
+    },
+    "boundary": {
+      "h": 25.0,
+      "t_amb": 30.0
+    },
+    "q": 500000.0,
+    "points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0015,
+        0.0
+      ],
+      [
+        0.0025,
+        0.0
+      ]
+    ]
+  },
+  "expected": [
+    {"path": "/points/0/t_c", "value": 40.15007880731963, "abs_tol": 0.05},
+    {"path": "/points/1/t_c", "value": 40.14935765347348, "abs_tol": 0.05},
+    {"path": "/points/2/t_c", "value": 39.0, "abs_tol": 0.05},
+    {"path": "/t_max_c", "value": 40.15007880731963, "abs_tol": 0.05},
+    {"path": "/region_mean_t_c/0/t_c", "value": 40.149718230396566, "abs_tol": 0.05},
+    {"path": "/region_mean_t_c/1/t_c", "value": 39.47848631992116, "abs_tol": 0.05},
+    {"path": "/boundaries/0/heat_w_per_m", "value": 3.5342917352885173, "rel_tol": 0.005},
+    {"path": "/source_w_per_m", "value": 3.5342917352885173, "rel_tol": 0.005}
+  ],
+  "slow": false
+}

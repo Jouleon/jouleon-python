@@ -1,0 +1,27 @@
+{
+  "id": "library/propose-component-implausible",
+  "description": "A value whose prefix was lost (45 Ω instead of 45 mΩ for R_DS(on)) is outside the documented plausible range 10 µΩ … 20 Ω and must be an error, not a candidate.",
+  "source": "closed form: plausible range of r_ds_on_25 (jouleon_library::datasheet keys)",
+  "status": "active",
+  "tool": "propose_component",
+  "input": {
+    "device_kind": "mosfet",
+    "part_number": "example-mosfet-650v",
+    "manufacturer": "Example Semiconductors (fictional)",
+    "document_title": "example-mosfet-650v 650 V N-channel power MOSFET (fictional test fixture)",
+    "revision": "Revision 1.2",
+    "fields": [
+      {
+        "key": "r_ds_on_25",
+        "value": 45,
+        "unit": "Ω",
+        "page": 2,
+        "quote": "Drain-source on-state resistance RDS(on) VGS = 10 V, ID = 15 A, Tj = 25 °C – 45 60 mΩ",
+        "statistic": "typ"
+      }
+    ]
+  },
+  "expected": [],
+  "expect_error": true,
+  "slow": false
+}

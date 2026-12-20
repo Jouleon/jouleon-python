@@ -1,0 +1,39 @@
+{
+  "id": "losses/steinmetz-fit-range-b-outside",
+  "description": "Steinmetz validity warning (BETA-CORE-01 scope 3): library example-ferrite, B̂ = 0.35 T just above the fit range (0.02 … 0.3 T) at 100 kHz: value still returned (extrapolated) plus a fit-range warning. P_v = k·f^α·B̂^β, k = 1.5 W/m³, α = 1.4, β = 2.5, V_e = 3 cm³.",
+  "source": "closed form (Steinmetz equation) and the fit range of example-ferrite (jouleon-library, illustrative values); README.md",
+  "status": "active",
+  "tool": "magnetics_losses",
+  "input": {
+    "core": {
+      "material": "example-ferrite",
+      "v_e": 3e-06,
+      "flux": {
+        "kind": "sine",
+        "f": 100000.0,
+        "b_peak": 0.35
+      }
+    }
+  },
+  "expect_warnings": [
+    "fit range"
+  ],
+  "expected": [
+    {
+      "path": "/core/p_v_w_per_m3",
+      "value": 1087079.6601445533,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/core/p_core_w",
+      "value": 3.26123898043366,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/total_w",
+      "value": 3.26123898043366,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

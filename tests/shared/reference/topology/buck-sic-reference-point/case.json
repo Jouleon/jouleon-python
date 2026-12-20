@@ -1,0 +1,29 @@
+{
+  "id": "topology/buck-sic-reference-point",
+  "description": "Synchronous buck 800 V -> 400 V, 40 A, no ripple, 20 kHz, two example-sic-1200v, 1 K/W case-ambient, 25 °C ambient. The high side switches exactly at the datasheet point (40 A, 800 V): P_sw = f_sw·(E_on + E_off) = 13 W. D = 0.5 gives equal RMS currents, so the conduction losses differ only through T_j.",
+  "source": "closed form, derivation in README.md, oracle.py (independent of the Rust implementation)",
+  "status": "active",
+  "tool": "buck_losses",
+  "input": {
+    "v_in": 800,
+    "v_out": 400,
+    "i_out": 40,
+    "i_ripple": 0,
+    "f_sw": 20000.0,
+    "high_side": "example-sic-1200v",
+    "low_side": "example-sic-1200v",
+    "t_ambient": 25,
+    "r_th_case_ambient": 1.0
+  },
+  "expected": [
+    { "path": "/duty", "value": 0.5, "rel_tol": 1e-12 },
+    { "path": "/high_side/switching_w", "value": 13.0, "rel_tol": 1e-9 },
+    { "path": "/high_side/conduction_w", "value": 23.995515695067265, "rel_tol": 1e-6 },
+    { "path": "/high_side/t_j_c", "value": 74.94394618834082, "rel_tol": 1e-6 },
+    { "path": "/low_side/switching_w", "value": 0.0, "abs_tol": 1e-12 },
+    { "path": "/low_side/conduction_w", "value": 22.421524663677133, "rel_tol": 1e-6 },
+    { "path": "/low_side/t_j_c", "value": 55.26905829596413, "rel_tol": 1e-6 },
+    { "path": "/total_w", "value": 59.4170403587444, "rel_tol": 1e-6 }
+  ],
+  "slow": false
+}

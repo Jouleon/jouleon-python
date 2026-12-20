@@ -1,0 +1,120 @@
+{
+  "id": "transient/rl-step",
+  "description": "RL current build-up: 12 V DC source switched on at t = 0, R = 2 Ohm, L = 1 mH (tau = 0.5 ms), i_l(0) = 0: i_l(t) = V/R·(1 - exp(-t/tau)), v_l(t) = V·exp(-t/tau), at dt_max = tau/100.",
+  "source": "closed form, derivation in README.md, oracle.py (independent of the Rust implementation)",
+  "status": "active",
+  "tool": "transient_simulate",
+  "input": {
+    "circuit": {
+      "elements": [
+        {
+          "kind": "voltage_source",
+          "name": "V1",
+          "nodes": [
+            "in",
+            "0"
+          ],
+          "v": 12.0
+        },
+        {
+          "kind": "resistor",
+          "name": "R1",
+          "nodes": [
+            "in",
+            "mid"
+          ],
+          "r": 2.0
+        },
+        {
+          "kind": "inductor",
+          "name": "L1",
+          "nodes": [
+            "mid",
+            "0"
+          ],
+          "l": 0.001,
+          "i0": 0.0
+        }
+      ]
+    },
+    "initial_state": "element_ic",
+    "t_stop": 0.0025,
+    "dt_max": 5e-06,
+    "probes": [
+      {
+        "name": "i_l",
+        "kind": "current",
+        "element": "L1"
+      },
+      {
+        "name": "v_l",
+        "kind": "voltage",
+        "nodes": [
+          "mid",
+          "0"
+        ]
+      }
+    ],
+    "sample_times": [
+      0.0,
+      5e-05,
+      0.00025,
+      0.0005,
+      0.001,
+      0.0025
+    ]
+  },
+  "expected": [
+    {
+      "path": "/samples/i_l/0",
+      "value": 0.0,
+      "abs_tol": 1e-09
+    },
+    {
+      "path": "/samples/i_l/1",
+      "value": 0.5709754917842429,
+      "rel_tol": 0.0001
+    },
+    {
+      "path": "/samples/i_l/2",
+      "value": 2.3608160417241995,
+      "rel_tol": 0.0001
+    },
+    {
+      "path": "/samples/i_l/3",
+      "value": 3.792723352971346,
+      "rel_tol": 0.0001
+    },
+    {
+      "path": "/samples/i_l/4",
+      "value": 5.187988300580324,
+      "rel_tol": 0.0001
+    },
+    {
+      "path": "/samples/i_l/5",
+      "value": 5.959572318005487,
+      "rel_tol": 0.0001
+    },
+    {
+      "path": "/samples/v_l/1",
+      "value": 10.858049016431515,
+      "rel_tol": 0.0001
+    },
+    {
+      "path": "/samples/v_l/2",
+      "value": 7.278367916551601,
+      "rel_tol": 0.0001
+    },
+    {
+      "path": "/samples/v_l/3",
+      "value": 4.414553294057308,
+      "rel_tol": 0.0001
+    },
+    {
+      "path": "/samples/v_l/4",
+      "value": 1.6240233988393524,
+      "rel_tol": 0.0001
+    }
+  ],
+  "slow": false
+}

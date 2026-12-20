@@ -1,0 +1,130 @@
+{
+  "id": "topology/dab-sps-matched",
+  "description": "Dual active bridge, single phase shift, template defaults: 800 V / 400 V, n = N_p/N_s = 2 (d = n·V_2/V_1 = 1), L_s = 60 µH, φ = π/6, 100 kHz. P = n·V_1·V_2·φ(π − |φ|)/(2π²·f·L) = 7407.41 W; trapezoidal current ±11.11 A, both bridges ZVS (i_on < 0). Pending until V23-CORE-03 and V23-AI-01 (proposed tool dab_losses).",
+  "source": "closed form (Kheraluwala et al., IEEE TIA 28(6), 1992; switching currents as Krismer, ETH diss. 2010, ch. 2), derivation in README.md; oracle tests/oracle/v23_dab.py (closed form + integrated square-wave inductor voltage)",
+  "status": "active",
+  "tool": "dab_losses",
+  "input": {
+    "v_in": 800.0,
+    "v_out": 400.0,
+    "n": 2.0,
+    "l_s": 6e-05,
+    "phase_shift": 0.5235987755982988,
+    "f_sw": 100000.0,
+    "primary_device": {
+      "r_ds_on_25": 0.025,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 0.0005,
+      "e_off_ref": 0.00015,
+      "i_ref": 40.0,
+      "v_ref": 800.0
+    },
+    "secondary_device": {
+      "r_ds_on_25": 0.05,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 1.5e-05,
+      "e_off_ref": 5e-06,
+      "i_ref": 15.0,
+      "v_ref": 400.0
+    },
+    "t_j": 25.0
+  },
+  "expected": [
+    {
+      "path": "/power_w",
+      "value": 7407.407407407408,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_in_avg_a",
+      "value": 9.25925925925926,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_out_avg_a",
+      "value": 18.51851851851852,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_l_rms_a",
+      "value": 10.475656017578482,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_l_peak_a",
+      "value": 11.11111111111111,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/transformer_secondary_rms_a",
+      "value": 20.951312035156963,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_avg_a",
+      "value": 4.62962962962963,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_rms_a",
+      "value": 7.4074074074074066,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_on_a",
+      "value": -11.11111111111111,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/i_off_a",
+      "value": 11.11111111111111,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/a_upper/conduction_w",
+      "value": 1.3717421124828533,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/b_lower/i_on_a",
+      "value": -11.11111111111111,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/primary/b_lower/i_rms_a",
+      "value": 7.4074074074074066,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/i_avg_a",
+      "value": -9.25925925925926,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/i_rms_a",
+      "value": 14.814814814814813,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/i_on_a",
+      "value": -22.22222222222222,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/i_off_a",
+      "value": 22.22222222222222,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/secondary/a_upper/conduction_w",
+      "value": 10.973936899862826,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/secondary/b_lower/i_on_a",
+      "value": -22.22222222222222,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

@@ -1,0 +1,91 @@
+{
+  "id": "transient/opamp-single-pole-step",
+  "description": "Non-inverting amplifier (R1 = 1 kOhm, R2 = 10 kOhm, beta = 1/11) with a single-pole operational amplifier (kind op_amp with a_ol = 1e5, gbw = 1 MHz, r_out = 50 Ohm), 0.1 V switched on at t = 0: v_out(t) = G·V·(1 - exp(-t/tau)) with k = (R1 + R2)/(R1 + R2 + r_out), G = k·A/(1 + beta·k·A) = 10.998785, tau = 1/(2·pi·GBW·(beta·k + 1/A)) = 1.75847 us (closed-loop bandwidth 90.51 kHz).",
+  "source": "closed form (Sedra & Smith, Microelectronic Circuits, 7th ed., sec. 2.7 and 11.1), derivation in README.md, oracle.py (solve_ivp)",
+  "status": "active",
+  "tool": "transient_simulate",
+  "input": {
+    "circuit": {
+      "elements": [
+        {
+          "kind": "voltage_source",
+          "name": "V1",
+          "nodes": [
+            "in",
+            "0"
+          ],
+          "v": 0.1
+        },
+        {
+          "kind": "resistor",
+          "name": "R1",
+          "nodes": [
+            "n",
+            "0"
+          ],
+          "r": 1000.0
+        },
+        {
+          "kind": "resistor",
+          "name": "R2",
+          "nodes": [
+            "n",
+            "out"
+          ],
+          "r": 10000.0
+        },
+        {
+          "kind": "op_amp",
+          "name": "U1",
+          "nodes": [
+            "out",
+            "0"
+          ],
+          "inputs": [
+            "in",
+            "n"
+          ],
+          "a_ol": 100000.0,
+          "gbw": 1000000.0,
+          "r_out": 50.0
+        }
+      ]
+    },
+    "initial_state": "element_ic",
+    "t_stop": 2e-05,
+    "dt_max": 2e-08,
+    "rel_tol": 1e-06,
+    "probes": [
+      {
+        "name": "v_out",
+        "kind": "voltage",
+        "nodes": [
+          "out",
+          "0"
+        ]
+      },
+      {
+        "name": "i_out",
+        "kind": "current",
+        "element": "U1.buf"
+      }
+    ],
+    "sample_times": [
+      1e-06,
+      2e-06,
+      5e-06,
+      2e-05
+    ]
+  },
+  "expected": [
+    {"path": "/samples/v_out/0", "value": 0.47704567953965793, "rel_tol": 0.0001},
+    {"path": "/samples/i_out/0", "value": -4.3367789049059815e-05, "rel_tol": 0.0001},
+    {"path": "/samples/v_out/1", "value": 0.7471843344088098, "rel_tol": 0.0001},
+    {"path": "/samples/i_out/1", "value": -6.792584858261907e-05, "rel_tol": 0.0001},
+    {"path": "/samples/v_out/2", "value": 1.0358344516621107, "rel_tol": 0.0001},
+    {"path": "/samples/i_out/2", "value": -9.416676833291916e-05, "rel_tol": 0.0001},
+    {"path": "/samples/v_out/3", "value": 1.0998658195598525, "rel_tol": 1e-07},
+    {"path": "/samples/i_out/3", "value": -9.998780177816841e-05, "rel_tol": 1e-07}
+  ],
+  "slow": false
+}

@@ -1,0 +1,98 @@
+{
+  "id": "field2d/custom-coax-l",
+  "description": "F2 planar through a free geometry model (template custom of field2d_extract_rl, f = 0): coax drawn as three nested circles, copper inner conductor a = 0.8 mm, air gap to b = 2.5 mm, copper return b … c = 3 mm, A = 0 on the outer surface. L' = μ0/(8π) + μ0/(2π)·ln(b/a) + thick-outer term; R' = 1/(σπa²) + 1/(σπ(c² − b²)).",
+  "source": "closed form (energy integral of Ampère's H(r), Grover), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_extract_rl",
+  "input": {
+    "template": "custom",
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "planar",
+        "length_z": 1.0
+      },
+      "materials": [
+        {
+          "name": "copper",
+          "sigma": 58000000.0
+        },
+        {
+          "name": "air"
+        }
+      ],
+      "shapes": [
+        {
+          "name": "core",
+          "material": "copper",
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.0008
+        },
+        {
+          "name": "gap",
+          "material": "air",
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.0025
+        },
+        {
+          "name": "shield",
+          "material": "copper",
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.003
+        }
+      ],
+      "boundary_conditions": [
+        {
+          "name": "wall",
+          "on": {
+            "shape": "shield"
+          },
+          "condition": {
+            "type": "dirichlet",
+            "value": 0.0
+          }
+        }
+      ],
+      "conductors": [
+        {
+          "name": "go",
+          "coil": "line",
+          "shapes": [
+            "core"
+          ],
+          "direction": "positive",
+          "kind": "solid"
+        },
+        {
+          "name": "return",
+          "coil": "line",
+          "shapes": [
+            "shield"
+          ],
+          "direction": "negative",
+          "kind": "solid"
+        }
+      ]
+    },
+    "frequencies": [
+      0.0
+    ]
+  },
+  "expected": [
+    {"path": "/results/0/l_h_per_m", "value": 2.9117402639116476e-07, "rel_tol": 0.005},
+    {"path": "/results/0/r_ohm_per_m", "value": 0.010570831839371575, "rel_tol": 0.005}
+  ],
+  "slow": false
+}

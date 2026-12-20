@@ -1,0 +1,82 @@
+{
+  "id": "magnetics/dc-bias-buck-at-threshold",
+  "description": "Same buck and inductor as magnetics/dc-bias-buck-above at I_out = 2 A = ΔI/2: B_dc = L·I_out/(N·A_e) = 0.045 T = ΔB/2 exactly (2·I_out/ΔI = 1), on the strict DC-bias threshold and on the CCM/DCM boundary, so no warning at all (neither DC bias nor DCM; no fit range given). The core loss equals the 20 A case: the iGSE does not depend on B_dc.",
+  "source": "closed form: flux linkage λ = L·i = N·A_e·B (Erickson & Maksimović, 3rd ed.), CCM volt-second balance; threshold |B_dc| > ΔB/2 (unipolar flux; Mühlethaler et al., IEEE TPEL 27(2), 2012); iGSE triangle (Venkatachalam et al., IEEE COMPEL 2002, eq. (13)); README.md, oracle.py",
+  "status": "active",
+  "tool": "evaluate_project",
+  "input": {
+    "project": {
+      "format_version": 7,
+      "units": "si",
+      "parts": [
+        {
+          "id": "high_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        },
+        {
+          "id": "low_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        }
+      ],
+      "thermal": {
+        "type": "per_device",
+        "t_ambient": 40.0,
+        "devices": [
+          {
+            "part": "high_side",
+            "r_case_ambient": 2.0
+          },
+          {
+            "part": "low_side",
+            "r_case_ambient": 2.0
+          }
+        ]
+      },
+      "study": {
+        "type": "buck",
+        "operating_point": {
+          "v_in": 48.0,
+          "v_out": 12.0,
+          "i_out": 2.0,
+          "i_ripple": 4.0,
+          "f_sw": 200000.0
+        },
+        "high_side": "high_side",
+        "low_side": "low_side",
+        "inductor": {
+          "v_e": 3e-06,
+          "a_e": 5e-05,
+          "turns": 10,
+          "core": {
+            "type": "steinmetz",
+            "k": 1.5,
+            "alpha": 1.4,
+            "beta": 2.5
+          },
+          "winding": {
+            "r_dc_20": 0.003
+          },
+          "thermal": {
+            "r_th": 15.0,
+            "reference": "ambient"
+          }
+        }
+      },
+      "simulation": {
+        "mode": "analytic"
+      },
+      "name": "DC bias at threshold: buck 48→12 V, 2 A = ΔI/2, L = 11.25 µH"
+    }
+  },
+  "expect_warnings": [],
+  "expected": [
+    {
+      "path": "/inductor/p_core_w",
+      "value": 0.05158809994566518,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}

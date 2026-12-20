@@ -1,0 +1,159 @@
+{
+  "id": "transient/opamp-difference-amplifier",
+  "description": "Difference amplifier with an ideal operational amplifier, inputs 100 V and 100.25 V (0.25 V on 100 V common mode), R1 = R3 = 1 kOhm, R2 = 10 kOhm: stage a matched (R4 = 10 kOhm), v_out = 10·(v2 - v1) = 2.5 V; stage b with R4 = 10.1 kOhm (1 % off), v_out = v2·R4/(R3 + R4)·(1 + R2/R1) - v1·R2/R1 = 3.4032 V (common-mode gain 9.009e-3).",
+  "source": "closed form (superposition), derivation in README.md, oracle.py (nodal solve with finite gain, extrapolated)",
+  "status": "active",
+  "tool": "transient_simulate",
+  "input": {
+    "circuit": {
+      "elements": [
+        {
+          "kind": "voltage_source",
+          "name": "V1",
+          "nodes": [
+            "v1",
+            "0"
+          ],
+          "v": 100.0
+        },
+        {
+          "kind": "voltage_source",
+          "name": "V2",
+          "nodes": [
+            "v2",
+            "0"
+          ],
+          "v": 100.25
+        },
+        {
+          "kind": "resistor",
+          "name": "R1a",
+          "nodes": [
+            "v1",
+            "na"
+          ],
+          "r": 1000.0
+        },
+        {
+          "kind": "resistor",
+          "name": "R2a",
+          "nodes": [
+            "na",
+            "outa"
+          ],
+          "r": 10000.0
+        },
+        {
+          "kind": "resistor",
+          "name": "R3a",
+          "nodes": [
+            "v2",
+            "pa"
+          ],
+          "r": 1000.0
+        },
+        {
+          "kind": "resistor",
+          "name": "R4a",
+          "nodes": [
+            "pa",
+            "0"
+          ],
+          "r": 10000.0
+        },
+        {
+          "kind": "op_amp",
+          "name": "Ua",
+          "nodes": [
+            "outa",
+            "0"
+          ],
+          "inputs": [
+            "pa",
+            "na"
+          ]
+        },
+        {
+          "kind": "resistor",
+          "name": "R1b",
+          "nodes": [
+            "v1",
+            "nb"
+          ],
+          "r": 1000.0
+        },
+        {
+          "kind": "resistor",
+          "name": "R2b",
+          "nodes": [
+            "nb",
+            "outb"
+          ],
+          "r": 10000.0
+        },
+        {
+          "kind": "resistor",
+          "name": "R3b",
+          "nodes": [
+            "v2",
+            "pb"
+          ],
+          "r": 1000.0
+        },
+        {
+          "kind": "resistor",
+          "name": "R4b",
+          "nodes": [
+            "pb",
+            "0"
+          ],
+          "r": 10100.0
+        },
+        {
+          "kind": "op_amp",
+          "name": "Ub",
+          "nodes": [
+            "outb",
+            "0"
+          ],
+          "inputs": [
+            "pb",
+            "nb"
+          ]
+        }
+      ]
+    },
+    "initial_state": "dc_operating_point",
+    "t_stop": 0.001,
+    "dt_max": 0.0001,
+    "probes": [
+      {
+        "name": "v_out_a",
+        "kind": "voltage",
+        "nodes": [
+          "outa",
+          "0"
+        ]
+      },
+      {
+        "name": "v_out_b",
+        "kind": "voltage",
+        "nodes": [
+          "outb",
+          "0"
+        ]
+      }
+    ],
+    "sample_times": [
+      0.0,
+      0.001
+    ]
+  },
+  "expected": [
+    {"path": "/samples/v_out_a/0", "value": 2.5, "rel_tol": 1e-09},
+    {"path": "/samples/v_out_a/1", "value": 2.5, "rel_tol": 1e-09},
+    {"path": "/samples/v_out_b/0", "value": 3.403153153153198, "rel_tol": 1e-09},
+    {"path": "/samples/v_out_b/1", "value": 3.403153153153198, "rel_tol": 1e-09}
+  ],
+  "slow": false
+}

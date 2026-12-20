@@ -1,0 +1,70 @@
+{
+  "id": "field2d/f6-cylinder-uniform-q",
+  "description": "F6 planar, custom model: solid cylinder R = 4 mm, λ = 15 W/(m·K), uniform q = 2e7 W/m³, surface held at T_s = 60 °C. T(r) = T_s + q·(R² − r²)/(4λ): T(0), T(R/2), the area mean T_s + q·R²/(8λ) and the heat Q' = q·π·R² leaving through the surface.",
+  "source": "closed form (Incropera & DeWitt §3.5), README.md, oracle.py",
+  "status": "active",
+  "tool": "field2d_thermal",
+  "input": {
+    "template": "custom",
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "planar",
+        "length_z": 1.0
+      },
+      "materials": [
+        {
+          "name": "steel",
+          "lambda": 15.0,
+          "q": 20000000.0
+        }
+      ],
+      "shapes": [
+        {
+          "name": "rod",
+          "material": "steel",
+          "type": "circle",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "radius": 0.004
+        }
+      ],
+      "boundary_conditions": [
+        {
+          "name": "surface",
+          "on": {
+            "shape": "rod"
+          },
+          "condition": {
+            "type": "fixed_temperature",
+            "t": 60.0
+          }
+        }
+      ],
+      "mesh": {
+        "max_element_size": 0.0002
+      }
+    },
+    "points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.002,
+        0.0
+      ]
+    ]
+  },
+  "expected": [
+    {"path": "/points/0/t_c", "value": 65.33333333333333, "abs_tol": 0.027},
+    {"path": "/points/1/t_c", "value": 64.0, "abs_tol": 0.027},
+    {"path": "/region_mean_t_c/0/t_c", "value": 62.666666666666664, "abs_tol": 0.027},
+    {"path": "/boundaries/0/heat_w_per_m", "value": 1005.3096491487338, "rel_tol": 0.005},
+    {"path": "/source_w_per_m", "value": 1005.3096491487338, "rel_tol": 0.005},
+    {"path": "/energy_balance_error_w_per_m", "value": 0.0, "abs_tol": 0.001}
+  ],
+  "slow": false
+}

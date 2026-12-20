@@ -1,0 +1,104 @@
+{
+  "id": "magnetics/dc-bias-buck-above",
+  "description": "Buck 48 V → 12 V, I_out = 20 A, ΔI = 4 A (L = 11.25 µH), 200 kHz; inductor N = 10, A_e = 50 mm², V_e = 3 cm³, inline Steinmetz core without fit range. B_dc = L·I_out/(N·A_e) = 0.45 T is 10 × ΔB/2 = 0.045 T (ΔB = 0.09 T): the flux is unipolar and the result must carry the DC-bias warning (V1-CORE-01). The iGSE core loss is returned unchanged (DC bias not modelled). The structured warning_details (#170) carry B_dc = 0.45 T and ΔB = 0.09 T (top level and inductor).",
+  "source": "closed form: flux linkage λ = L·i = N·A_e·B (Erickson & Maksimović, 3rd ed.), CCM volt-second balance; threshold |B_dc| > ΔB/2 (unipolar flux; Mühlethaler et al., IEEE TPEL 27(2), 2012); iGSE triangle (Venkatachalam et al., IEEE COMPEL 2002, eq. (13)); README.md, oracle.py",
+  "status": "active",
+  "tool": "evaluate_project",
+  "input": {
+    "project": {
+      "format_version": 7,
+      "units": "si",
+      "parts": [
+        {
+          "id": "high_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        },
+        {
+          "id": "low_side",
+          "library_id": "example-si-100v",
+          "kind": "mosfet"
+        }
+      ],
+      "thermal": {
+        "type": "per_device",
+        "t_ambient": 40.0,
+        "devices": [
+          {
+            "part": "high_side",
+            "r_case_ambient": 2.0
+          },
+          {
+            "part": "low_side",
+            "r_case_ambient": 2.0
+          }
+        ]
+      },
+      "study": {
+        "type": "buck",
+        "operating_point": {
+          "v_in": 48.0,
+          "v_out": 12.0,
+          "i_out": 20.0,
+          "i_ripple": 4.0,
+          "f_sw": 200000.0
+        },
+        "high_side": "high_side",
+        "low_side": "low_side",
+        "inductor": {
+          "v_e": 3e-06,
+          "a_e": 5e-05,
+          "turns": 10,
+          "core": {
+            "type": "steinmetz",
+            "k": 1.5,
+            "alpha": 1.4,
+            "beta": 2.5
+          },
+          "winding": {
+            "r_dc_20": 0.003
+          },
+          "thermal": {
+            "r_th": 15.0,
+            "reference": "ambient"
+          }
+        }
+      },
+      "simulation": {
+        "mode": "analytic"
+      },
+      "name": "DC bias above threshold: buck 48→12 V, 20 A, L = 11.25 µH, N·A_e = 10·50 mm²"
+    }
+  },
+  "expect_warnings": [
+    "core loss ignores DC bias"
+  ],
+  "expected": [
+    {
+      "path": "/inductor/p_core_w",
+      "value": 0.05158809994566518,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/warning_details/0/b_dc_t",
+      "value": 0.45,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/warning_details/0/delta_b_t",
+      "value": 0.09,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/inductor/warning_details/0/b_dc_t",
+      "value": 0.45,
+      "rel_tol": 1e-12
+    },
+    {
+      "path": "/inductor/warning_details/0/delta_b_t",
+      "value": 0.09,
+      "rel_tol": 1e-12
+    }
+  ],
+  "slow": false
+}

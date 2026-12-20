@@ -1,0 +1,118 @@
+{
+  "id": "topology/flyback-ccm",
+  "description": "Flyback 48 V → 12 V, 2 A, n = N_p/N_s = 2, L_m = 100 µH, no leakage, 100 kHz (template defaults with L_lk = 0): CCM, D = n·V_out/(V_in + n·V_out) = 1/3, I_m = 1.5 A, ΔI_m = 1.6 A; switch hard on/off at 0.7 A / 2.3 A, blocks V_in + n·V_out = 72 V; diode 4.6 A → 1.4 A, blocks V_out + V_in/n = 36 V. Pending until V23-CORE-05 and V23-AI-01 (proposed tool flyback_losses).",
+  "source": "closed form (Erickson & Maksimović, 3rd ed., ch. 6; RCD clamp energy balance), derivation in README.md; oracle tests/oracle/v23_flyback.py (closed form + simulated currents, duty by bisection on I_out)",
+  "status": "active",
+  "tool": "flyback_losses",
+  "input": {
+    "v_in": 48.0,
+    "v_out": 12.0,
+    "i_out": 2.0,
+    "n": 2.0,
+    "l_m": 0.0001,
+    "l_lk": 0.0,
+    "v_clamp": 60.0,
+    "f_sw": 100000.0,
+    "switch_device": {
+      "r_ds_on_25": 0.02,
+      "r_ds_on_tc": 0.0,
+      "e_on_ref": 6e-05,
+      "e_off_ref": 4e-05,
+      "i_ref": 50.0,
+      "v_ref": 50.0
+    },
+    "rectifier_diode": {
+      "v_f0": 0.4,
+      "r_f": 0.02
+    },
+    "t_j": 25.0
+  },
+  "expected": [
+    {
+      "path": "/duty",
+      "value": 0.3333333333333333,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_m_on_avg_a",
+      "value": 1.4999999999999998,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_m_valley_a",
+      "value": 0.6999999999999997,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/i_m_peak_a",
+      "value": 2.3,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/clamp_w",
+      "value": 0.0,
+      "abs_tol": 1e-12
+    },
+    {
+      "path": "/switch/i_avg_a",
+      "value": 0.4999999999999999,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/switch/i_rms_a",
+      "value": 0.9061518146045456,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/switch/i_on_a",
+      "value": 0.6999999999999997,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/switch/i_off_a",
+      "value": 2.3,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/switch/v_block_v",
+      "value": 72.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/switch/conduction_w",
+      "value": 0.01642222222222222,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/i_avg_a",
+      "value": 2.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/i_rms_a",
+      "value": 2.562984371565478,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/i_on_a",
+      "value": 4.6,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/i_off_a",
+      "value": 1.3999999999999995,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/v_block_v",
+      "value": 36.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/rectifier/conduction_w",
+      "value": 0.9313777777777779,
+      "rel_tol": 1e-09
+    }
+  ],
+  "slow": false
+}
