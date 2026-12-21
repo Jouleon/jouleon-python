@@ -4,6 +4,14 @@ All notable changes to `jouleon-py` are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the crate follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.2] - 2026-12-21
+
+### Changed
+
+- Pin jouleon-ai 3.2.0: `jouleon.lc_from_parameters(...)` and
+  `jouleon.converter_filter_design(...)` appear with the other generated tool functions
+  (inductance or capacitance from physical parameters; filter L and C_out for ripple targets).
+
 ## [3.1.1] - 2026-12-20
 
 ### Changed

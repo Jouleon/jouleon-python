@@ -525,3 +525,15 @@ def test_topology_tools_are_exposed_and_have_active_reference_cases():
 )
 def test_topology_reference_cases(case):
     _check_expected(case, jouleon.call(case["tool"], case["input"]))
+
+
+def test_lc_tools():
+    # Hand-worked closed forms: L = A_L·N² = 100 nH·20² = 40 µH; buck 48 V → 12 V, ΔI = 4 A,
+    # 200 kHz: L = 36·0.25/(4·200e3) = 11.25 µH, C = ΔI/(8·f·ΔV) = 4/(8·200e3·0.05) = 50 µF.
+    r = jouleon.lc_from_parameters(model="inductance_factor", a_l=100e-9, turns=20)
+    assert math.isclose(r["l_h"], 40e-6, rel_tol=1e-12)
+    r = jouleon.converter_filter_design(
+        topology="buck", v_in=48, v_out=12, i_out=20, f_sw=200e3, i_ripple=4, delta_v=0.05
+    )
+    assert math.isclose(r["l_h"], 11.25e-6, rel_tol=1e-9)
+    assert math.isclose(r["c_out_f"], 50e-6, rel_tol=1e-9)
