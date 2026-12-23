@@ -8,8 +8,14 @@ maturin develop --release
 python examples/sweep_f_sw.py --f-sw 100e3 200e3 400e3
 python examples/evaluate_project.py tests/shared/examples/claude-code/projects/b6-shared-heatsink.jouleon
 python examples/claude_agent.py --dry-run
+python examples/c_controller/pi_buck.py
 pytest examples
 ```
+
+[`c_controller`](c_controller/) runs a buck converter in closed loop with a digital controller
+written in C (or in Python). The desktop app carries a copy of this folder
+(`app/assets/examples/c-controller/` of jouleon-app, compared by `scripts/test-data.sh` of the
+umbrella repo), so change both.
 
 `claude_agent.py` without `--dry-run` sends the question, the tool list and every tool result
 to the Anthropic API. That is opt-in: it needs `pip install anthropic` and an API key in the

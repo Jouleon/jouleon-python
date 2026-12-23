@@ -13,6 +13,7 @@ import csv
 import io
 import json
 import math
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -211,3 +212,55 @@ def test_agent_without_question_exits_2():
 @pytest.mark.parametrize("script", ["sweep_f_sw.py", "evaluate_project.py", "claude_agent.py"])
 def test_scripts_have_help(script):
     assert "usage" in run(script, "--help").lower()
+
+
+# --- c_controller ------------------------------------------------------------------------------
+
+
+def controlled_buck(folder, script):
+    """The lines ``(t in ms, v_out in V, duty)`` a script of the C controller example prints."""
+    p = subprocess.run(
+        [sys.executable, str(folder / script)],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=120,
+    )
+    assert p.returncode == 0, p.stderr
+    rows = []
+    for line in p.stdout.splitlines():
+        words = line.replace("=", " ").split()
+        rows.append((float(words[1]), float(words[4]), float(words[-1])))
+    return rows
+
+
+def check_controlled_buck(rows):
+    """12 V before and after the load step at 5 ms, a dip in between, and the duty cycle of the
+    volt-second balance: V_in D = V_out + I (r_on + R_L), 5 mΩ in total, I = 10 A and 20 A (the
+    dead time of 2 x 50 ns moves it by less than 0.02)."""
+    before = [r for r in rows if r[0] <= 5.0][-1]
+    after = rows[-1]
+    for (_, v, duty), i in ((before, 10.0), (after, 20.0)):
+        assert v == pytest.approx(12.0, abs=0.05)
+        assert duty == pytest.approx((12.0 + 5e-3 * i) / 48.0, abs=0.02)
+    assert min(r[1] for r in rows if r[0] > 5.0) < 11.9
+
+
+def test_controlled_buck_in_python():
+    check_controlled_buck(controlled_buck(HERE / "c_controller", "pi_buck.py"))
+
+
+def test_controlled_buck_in_c(tmp_path):
+    cc = shutil.which("cc") or shutil.which("gcc")
+    if cc is None or sys.platform == "win32":
+        pytest.skip("no C compiler")
+    for f in (HERE / "c_controller").iterdir():
+        if f.is_file():
+            shutil.copy(f, tmp_path)
+    library = tmp_path / "pi_controller.so"
+    source = tmp_path / "pi_controller.c"
+    subprocess.run([cc, "-O2", "-shared", "-fPIC", "-o", str(library), str(source)], check=True)
+    rows = controlled_buck(tmp_path, "buck_c.py")
+    check_controlled_buck(rows)
+    # The same algorithm in C and in Python.
+    assert rows == controlled_buck(HERE / "c_controller", "pi_buck.py")
