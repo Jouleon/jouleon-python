@@ -566,3 +566,46 @@ def test_import_plecs_model():
     assert math.isclose(r["values"]["r_ds_on"], 0.0616, rel_tol=1e-9)
     assert math.isclose(r["values"]["r_th_jc"], 0.5, rel_tol=1e-9)
     assert r["saved"] is False
+
+
+def test_double_pulse_test():
+    test = dict(
+        device="example-detailed-sic-1200v",
+        v_bus=800,
+        i_load=30,
+        drive=dict(v_on=15, v_off=-4, r_g_on=10, r_g_off=5),
+        l_loop=20e-9,
+    )
+    r = jouleon.double_pulse_test(**test)
+    # The overshoot is at least half of L * di/dt of the loop without the packages.
+    off = r["turn_off"]
+    assert 800 + 0.5 * 20e-9 * off["di_dt"] < off["v_ds_peak"] < 1200
+    # More than turn-on and recovery, less than the sum of all figures, which overlap.
+    on = r["turn_on"]
+    parts = on["energy"] + on["loop_loss"] + off["energy"] + off["loop_loss"] + r["e_rec"]
+    assert on["energy"] + r["e_rec"] < r["loss"] < parts
+    # A larger gate resistance makes the edges slower and the loss larger.
+    test["drive"] = dict(test["drive"], r_g_on=30, r_g_off=30)
+    slow = jouleon.double_pulse_test(**test)
+    assert slow["turn_on"]["dv_dt"] < on["dv_dt"] and slow["loss"] > r["loss"]
+
+
+def test_switching_edge():
+    schematic = json.loads((SHARED / "jouleon-io/data/schematic_buck.jsch.json").read_text())
+    run = dict(schematic=schematic, t_stop=20e-6, dt_max=0.1e-6)
+    edges = jouleon.switching_edge(**run)["edges"]
+    # 100 kHz, duty 0.25: HS turns on at 10 us and off at 12.5 us.
+    t = [e["t"] for e in edges if e["element"] == "HS" and e["on"]]
+    assert any(math.isclose(x, 10e-6, rel_tol=1e-6) for x in t)
+    r = jouleon.switching_edge(
+        **run,
+        t_edge=10e-6,
+        element="HS",
+        t_dead=60e-9,
+        l_stray=5e-9,
+        device="example-detailed-sic-1200v",
+        drive=dict(v_on=15, v_off=-4, r_g_on=10, r_g_off=10),
+    )
+    assert r["edge"]["element"] == "HS"
+    assert {d["element"] for d in r["devices"]} == {"HS", "LS"}
+    assert all(d["heat"] > 0 for d in r["devices"])
