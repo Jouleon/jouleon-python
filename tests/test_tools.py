@@ -537,3 +537,19 @@ def test_lc_tools():
     )
     assert math.isclose(r["l_h"], 11.25e-6, rel_tol=1e-9)
     assert math.isclose(r["c_out_f"], 50e-6, rel_tol=1e-9)
+
+
+def test_controller_design():
+    # Figures of given gains from tests/oracle/v38_control_design.py of the umbrella repo
+    # (eigenvalues of the closed loop, independent of jouleon-core).
+    plant = dict(
+        topology="buck", v_in=48, v_out=12, i_out=20, l=4.7e-6, c_out=200e-6,
+        r_l=5e-3, r_esr=2e-3, f_sw=200e3,
+    )
+    r = jouleon.controller_design(**plant, kp=4e-3, ki=300, kd=6e-7, t_f=2.5e-6)["full_load"]
+    assert math.isclose(r["phase_margin_deg"], 68.90014, rel_tol=1e-6)
+    assert math.isclose(r["gain_margin"], 5.710268, rel_tol=1e-6)
+    assert math.isclose(r["deviation_v_per_a"], 0.08574275, rel_tol=1e-6)
+    r = jouleon.controller_design(**plant, i_out_min=5)
+    assert r["law"] == "pid" and r["gains"]["kd"] > 0
+    assert min(r[k]["phase_margin_deg"] for k in ("full_load", "min_load")) > 59.9
