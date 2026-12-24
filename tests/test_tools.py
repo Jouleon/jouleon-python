@@ -553,3 +553,16 @@ def test_controller_design():
     r = jouleon.controller_design(**plant, i_out_min=5)
     assert r["law"] == "pid" and r["gains"]["kd"] > 0
     assert min(r[k]["phase_margin_deg"] for k in ("full_load", "min_load")) > 59.9
+
+
+def test_import_plecs_model():
+    # Example file of jouleon-io with round numbers (no real part), worked out by hand.
+    file = SHARED / "jouleon-io/data/plecs_example.xml"
+    r = jouleon.import_plecs_model(
+        file=str(file), i=50, v=800, t_j=125, variables={"Rgon": 10}
+    )
+    # 0.2 mJ, 1.8/1.2 (gate resistance), 1.1 (temperature); 2.2 V / 50 A, 1.4.
+    assert math.isclose(r["values"]["e_on"], 0.33e-3, rel_tol=1e-9)
+    assert math.isclose(r["values"]["r_ds_on"], 0.0616, rel_tol=1e-9)
+    assert math.isclose(r["values"]["r_th_jc"], 0.5, rel_tol=1e-9)
+    assert r["saved"] is False
