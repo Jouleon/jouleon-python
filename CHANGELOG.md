@@ -4,6 +4,13 @@ All notable changes to `jouleon-py` are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the crate follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.0] - 2026-12-24
+
+### Added
+
+- `double_pulse_test` and `switching_edge`: switching with a real MOSFET model, for a half bridge or
+  one edge of a schematic run (jouleon-ai 3.9.0).
+
 ## [3.4.0] - 2026-12-24
 
 ### Added
