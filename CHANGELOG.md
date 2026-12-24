@@ -4,6 +4,15 @@ All notable changes to `jouleon-py` are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the crate follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.3.0] - 2026-12-24
+
+### Added
+
+- `jouleon.controller_design(...)`: gains and stability margins of a digital PI or PID voltage
+  controller for a buck or boost converter (jouleon-ai 3.7.0).
+- `schematic_simulate` with a controller returns overshoot, undershoot and settling time after each
+  load step (`controller.steps`).
+
 ## [3.2.0] - 2026-12-23
 
 ### Added
