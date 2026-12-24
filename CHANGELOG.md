@@ -4,6 +4,18 @@ All notable changes to `jouleon-py` are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the crate follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-23
+
+### Added
+
+- `schematic_simulate` takes a digital controller: a script that measures signals and sets the
+  duty cycles once per sampling period (jouleon-ai 3.6.0).
+- Example `examples/c_controller`: a buck converter in closed loop with a controller written in C.
+
+### Changed
+
+- Pin jouleon-ai 3.6.0. Project files are written in format 14.
+
 ## [3.1.7] - 2026-12-23
 
 ### Changed
