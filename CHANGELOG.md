@@ -4,6 +4,13 @@ All notable changes to `jouleon-py` are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the crate follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.5.4] - 2026-12-25
+
+### Changed
+
+- Pin jouleon-ai 3.11.1: `full_bridge_losses` calculates with a large leakage inductance that it refused
+  before.
+
 ## [3.5.3] - 2026-12-25
 
 ### Changed
