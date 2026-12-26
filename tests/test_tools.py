@@ -609,3 +609,28 @@ def test_switching_edge():
     assert r["edge"]["element"] == "HS"
     assert {d["element"] for d in r["devices"]} == {"HS", "LS"}
     assert all(d["heat"] > 0 for d in r["devices"])
+
+
+def test_propose_schematic_is_unconfirmed_and_names_what_to_check():
+    # A 10 V source with a resistor; the writing at R1 is no value, no ground is drawn.
+    drawing = dict(
+        image_width=400,
+        image_height=300,
+        parts=[
+            {"name": "V1", "kind": "voltage_source", "box": [50, 100, 90, 200], "first_pin": "top", "text": "10V"},
+            {"name": "R1", "kind": "resistor", "box": [300, 100, 330, 200], "text": "?k"},
+        ],
+        nets=[["V1.plus", "R1.a"], ["V1.minus", "R1.b"]],
+    )
+    r = jouleon.propose_schematic(**drawing)
+    assert r["status"] == "unconfirmed" and r["saved"] is False
+    assert (r["parts"][0]["value"], r["parts"][0]["value_source"]) == (10.0, "read")
+    # A starting value is marked as one.
+    assert r["parts"][1]["value_source"] == "default"
+    codes = {i["code"] for i in r["issues"]}
+    assert "no_ground" in codes and "value_missing" in codes
+    # With the ground the user names, the schematic goes into the other tools.
+    r = jouleon.propose_schematic(**drawing, ground="V1.minus")
+    assert "no_ground" not in {i["code"] for i in r["issues"]}
+    nodes = jouleon.schematic_to_netlist(schematic=r["schematic"])["nodes"]
+    assert len(nodes) == 1  # V1.plus to R1.a; ground is not listed
