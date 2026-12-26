@@ -611,7 +611,7 @@ def test_switching_edge():
     assert all(d["heat"] > 0 for d in r["devices"])
 
 
-def test_propose_schematic_returns_an_unconfirmed_schematic_with_questions():
+def test_propose_schematic_is_unconfirmed_and_names_what_to_check():
     # A 10 V source with a resistor; the writing at R1 is no value, no ground is drawn.
     drawing = dict(
         image_width=400,
@@ -624,7 +624,9 @@ def test_propose_schematic_returns_an_unconfirmed_schematic_with_questions():
     )
     r = jouleon.propose_schematic(**drawing)
     assert r["status"] == "unconfirmed" and r["saved"] is False
-    assert r["parts"][0]["value"] == 10.0
+    assert (r["parts"][0]["value"], r["parts"][0]["value_source"]) == (10.0, "read")
+    # A starting value is marked as one.
+    assert r["parts"][1]["value_source"] == "default"
     codes = {i["code"] for i in r["issues"]}
     assert "no_ground" in codes and "value_missing" in codes
     # With the ground the user names, the schematic goes into the other tools.
