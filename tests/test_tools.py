@@ -629,6 +629,19 @@ def test_switching_edge():
     assert all(d["heat"] > 0 for d in r["devices"])
 
 
+def test_conducted_emission_matches_ngspice():
+    # The half bridge of the ngspice comparison in jouleon-core: 107.76 dBuV in line 2 at the 11th
+    # harmonic, 34.76 dB above the 73 dBuV of class A.
+    project = json.loads(
+        (SHARED / "jouleon-io/data/v16_emc_half_bridge.jouleon").read_text(encoding="utf-8")
+    )
+    r = jouleon.conducted_emission(project=project)
+    worst = r["margins"][0]["worst"]
+    at = [w for w in worst if w["trace"] == "line_2" and math.isclose(w["f"], 1.1e6, rel_tol=1e-6)]
+    assert at and abs(at[0]["margin"] + 34.76) < 0.2
+    assert any("not measured" in n for n in r["notes"])
+
+
 def test_propose_schematic_is_unconfirmed_and_names_what_to_check():
     # A 10 V source with a resistor; the writing at R1 is no value, no ground is drawn.
     drawing = dict(
