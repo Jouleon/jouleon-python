@@ -478,6 +478,24 @@ def test_optimize_design_returns_a_proposal_and_keeps_the_project():
     assert project == _example("buck-optimizer.jouleon")
 
 
+def test_schematic_create_simulates_a_new_circuit():
+    # 10 V through 1 kΩ into 1 µF: v(RC) = 10 V · (1 - 1/e), closed form.
+    circuit = {
+        "elements": [
+            {"kind": "voltage_source", "name": "V1", "nodes": ["in", "0"], "v": 10.0},
+            {"kind": "resistor", "name": "R1", "nodes": ["in", "out"], "r": 1000.0},
+            {"kind": "capacitor", "name": "C1", "nodes": ["out", "0"], "c": 1e-6},
+        ]
+    }
+    r = jouleon.schematic_create(circuit=circuit, title="RC", probes=["out"])
+    assert r["saved"] is False
+    assert r["schematic"]["title"] == "RC"
+    s = jouleon.schematic_simulate(
+        schematic=r["schematic"], t_stop=2e-3, dt_max=1e-5, sample_times=[1e-3]
+    )
+    assert s["samples"]["v_out"][0] == pytest.approx(10.0 * (1 - math.exp(-1)), abs=1e-3)
+
+
 def test_schematic_to_netlist_and_simulate():
     with (SHARED / "jouleon-io" / "data" / "schematic_buck.jsch.json").open(
         encoding="utf-8"

@@ -4,6 +4,14 @@ All notable changes to `jouleon-py` are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the crate follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.7.0] - 2026-12-27
+
+### Added
+
+- `jouleon.schematic_create` (jouleon-ai 3.13.0): a new circuit, as the `circuit` object of
+  `transient_simulate` or as SPICE text, becomes a placed schematic (`*.jsch.json`) with voltage
+  probes.
+
 ## [3.6.0] - 2026-12-26
 
 ### Added
