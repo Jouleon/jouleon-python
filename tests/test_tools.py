@@ -658,6 +658,44 @@ def test_emc_filter_design_and_trade_off():
         jouleon.emc_filter_design(project=project)
 
 
+def test_signal_analysis_of_a_rectifier():
+    # Smooth direct current of 10 A: square wave at the mains (Mohan, Power Electronics, 5-3).
+    spice = (
+        "rectifier\nV1 a 0 SIN(0 325 50)\nD1 a p DI\nD2 0 p DI\nD3 m a DI\nD4 m 0 DI\n"
+        "I1 p m 10\n.model DI D(RON=1m)\n.end\n"
+    )
+    r = jouleon.signal_analysis(
+        schematic=jouleon.schematic_create(spice=spice)["schematic"],
+        t_stop=0.06,
+        dt_max=2e-5,
+        phases=[dict(v="V(a)", i="-I(V1)")],
+        limit="iec61000-3-2-class-a",
+    )
+    phase = r["phases"][0]
+    assert math.isclose(phase["power"]["power_factor"], 2 * math.sqrt(2) / math.pi, rel_tol=5e-3)
+    third = phase["comparison"]["orders"][1]
+    want = 2 * math.sqrt(2) / math.pi * 10 / 3
+    assert third["order"] == 3 and math.isclose(third["current"], want, rel_tol=5e-3)
+    assert third["limit"] == 2.30 and third["margin"] < 0
+    assert any("not measured" in n for n in r["notes"])
+
+
+def test_stray_field_of_two_wires():
+    r = jouleon.field2d_stray_field(
+        template="two_wire",
+        geometry=dict(radius=1e-3, distance=10e-3),
+        materials=dict(sigma=5.8e7),
+        frequency=0,
+        current_peak=10,
+        **{"from": [20e-3, 0], "to": [40e-3, 0]},
+        line_points=2,
+    )
+    mu_0 = 1.25663706212e-6
+    for p, x in zip(r["line"], (20e-3, 40e-3)):
+        b = mu_0 * 10 / (2 * math.pi) * (1 / (x - 5e-3) - 1 / (x + 5e-3))
+        assert math.isclose(p["b_abs_t"], b, rel_tol=0.02)
+
+
 def test_propose_schematic_is_unconfirmed_and_names_what_to_check():
     # A 10 V source with a resistor; the writing at R1 is no value, no ground is drawn.
     drawing = dict(
