@@ -715,6 +715,33 @@ def test_stray_field_of_two_wires():
         assert math.isclose(p["b_abs_t"], b, rel_tol=0.02)
 
 
+@pytest.mark.parametrize("case", _active("circuit_losses"), ids=lambda c: c["id"])
+def test_circuit_losses_reference_cases(case):
+    _check_expected(case, jouleon.circuit_losses(**case["input"]))
+
+
+def test_nonlinear_characteristic_in_a_transient():
+    # 100 µH that loses 30 % at 20 A: the characteristic says 70 µH there, and an inductor at a
+    # constant voltage reaches the flux linkage V·t, whatever its characteristic is.
+    saturation = {"type": "soft_knee", "i_sat": 20.0, "drop": 0.3, "l_min": 5e-6}
+    r = jouleon.nonlinear_characteristic(l=100e-6, saturation=saturation, up_to=60.0, points=601)
+    i, psi, l_inc = (r["table"][k] for k in ("i", "psi", "l_incremental"))
+    k = min(range(len(i)), key=lambda k: abs(i[k] - 20.0))
+    assert math.isclose(l_inc[k], 70e-6, rel_tol=0.02)
+    circuit = {
+        "elements": [
+            {"kind": "voltage_source", "name": "V1", "nodes": ["a", "0"], "v": 10.0},
+            {"kind": "inductor", "name": "L1", "nodes": ["a", "0"], "l": 100e-6, "saturation": saturation},
+        ]
+    }
+    run = jouleon.transient_simulate(circuit=circuit, t_stop=200e-6, dt_max=1e-6, probes=[])
+    end = run["final_state"]["L1"]
+    assert end > 20.0
+    at = next(k for k in range(1, len(i)) if i[k] >= end)
+    share = (end - i[at - 1]) / (i[at] - i[at - 1])
+    assert math.isclose(psi[at - 1] + share * (psi[at] - psi[at - 1]), 10.0 * 200e-6, rel_tol=1e-3)
+
+
 def test_propose_schematic_is_unconfirmed_and_names_what_to_check():
     # A 10 V source with a resistor; the writing at R1 is no value, no ground is drawn.
     drawing = dict(
