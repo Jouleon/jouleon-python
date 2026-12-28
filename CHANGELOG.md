@@ -4,6 +4,16 @@ All notable changes to `jouleon-py` are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the crate follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.9.0] - 2026-12-28
+
+### Added
+
+- `jouleon.emc_filter_response`, `jouleon.emc_filter_design` and `jouleon.emc_trade_off`
+  (jouleon-ai 3.15.0): frequency response of a drawn EMC filter, design of a filter for the limits,
+  disturbance against switching losses.
+- `jouleon.conducted_emission` calculates IGBTs with real edges, junction temperatures and the losses
+  of passive parts.
+
 ## [3.8.0] - 2026-12-27
 
 ### Added

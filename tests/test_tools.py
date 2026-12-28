@@ -642,6 +642,22 @@ def test_conducted_emission_matches_ngspice():
     assert any("not measured" in n for n in r["notes"])
 
 
+def test_emc_filter_design_and_trade_off():
+    project = json.loads(
+        (SHARED / "jouleon-io/data/v16_emc_half_bridge.jouleon").read_text(encoding="utf-8")
+    )
+    r = jouleon.emc_filter_design(project=project, c_y_max=47e-9, reserve=6)
+    # Class A without a filter: far above the limit; with it the reserve is kept.
+    assert r["before"]["smallest_margin"] < -30
+    assert r["after"]["smallest_margin"] >= 6 and r["keeps_the_reserve"]
+    assert r["values"]["stages"] * r["values"]["c_y"] <= 47e-9
+    points = jouleon.emc_trade_off(project=project, r_g_on=[5, 20])["points"]
+    fast, slow = (p["result"] for p in points)
+    assert slow["p_devices"] > fast["p_devices"]
+    with pytest.raises(ValueError, match="c_y_max"):
+        jouleon.emc_filter_design(project=project)
+
+
 def test_propose_schematic_is_unconfirmed_and_names_what_to_check():
     # A 10 V source with a resistor; the writing at R1 is no value, no ground is drawn.
     drawing = dict(
