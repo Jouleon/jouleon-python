@@ -1,12 +1,12 @@
 {
   "id": "examples/buck-inductor",
-  "description": "Example project examples/projects/buck-inductor.jouleon (format 11, with the stored template schematic): buck 48 V → 12 V, 20 A, ΔI = 4 A, 200 kHz, two example-si-100v at 2 K/W, 40 °C, inductor with example-ferrite core (N = 10, A_e = 50 mm², V_e = 3 cm³) and a Dowell foil winding (m = 4, h = 0.3 mm, η = 0.8, 3 mΩ) at 15 K/W to ambient. evaluate_project must reproduce the key results.",
+  "description": "Example project examples/projects/buck-inductor.jouleon (format 19, with the stored template schematic): buck 48 V → 12 V, 20 A, ΔI = 4 A, 200 kHz, two example-si-100v at 2 K/W, 40 °C, inductor with example-ferrite core (N = 10, A_e = 83 mm², V_e = 6.142 cm³) and a Dowell foil winding (m = 4, h = 0.3 mm, η = 0.8, 3 mΩ) at 15 K/W to ambient. evaluate_project must reproduce the key results.",
   "source": "reference oracles: topology/buck_oracle.py, transient/buck-mode3-inductor-ccm/oracle.py (iGSE, Dowell, triangle harmonics); README.md",
   "status": "active",
   "tool": "evaluate_project",
   "input": {
     "project": {
-      "format_version": 11,
+      "format_version": 19,
       "name": "Example: buck 48 V → 12 V, 20 A, 200 kHz with ferrite inductor",
       "units": "si",
       "parts": [
@@ -48,8 +48,8 @@
         "low_side": "low_side",
         "inductor": {
           "l": 1.125e-05,
-          "v_e": 3e-06,
-          "a_e": 5e-05,
+          "v_e": 6.142e-06,
+          "a_e": 8.3e-05,
           "turns": 10,
           "core": {
             "type": "library",
@@ -427,27 +427,27 @@
     },
     {
       "path": "/inductor/p_core_w",
-      "value": 0.051588099945665156,
+      "value": 0.029748691627343327,
       "rel_tol": 1e-06
     },
     {
       "path": "/inductor/p_winding_w",
-      "value": 1.4648225819920921,
+      "value": 1.463179797585878,
       "rel_tol": 1e-06
     },
     {
       "path": "/inductor/t_winding_c",
-      "value": 62.74616022906636,
+      "value": 62.39392733819832,
       "rel_tol": 1e-06
     },
     {
       "path": "/total_loss_w",
-      "value": 10.901710299630732,
+      "value": 10.878228106906196,
       "rel_tol": 1e-06
     },
     {
       "path": "/efficiency",
-      "value": 0.9565498764970085,
+      "value": 0.9566394095295082,
       "rel_tol": 1e-06
     }
   ],
