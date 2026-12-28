@@ -658,6 +658,25 @@ def test_emc_filter_design_and_trade_off():
         jouleon.emc_filter_design(project=project)
 
 
+def test_radiated_emission_of_a_cable():
+    cable = dict(name="DC input", type="cable", length=1.0)
+    r = jouleon.radiated_emission(sources=[cable], limits=["fcc15-class-b-3m"], max_rows=100)
+    at_3_m = r["setups"][1]
+    assert at_3_m["distance"] == 3 and at_3_m["sources"][0]["field"] is None
+    allowed = at_3_m["sources"][0]["allowed_current"][0]
+    # Ott, Electromagnetic Compatibility Engineering, 11.7: about 5 µA (14 dBµA) on 1 m near 50 MHz.
+    row = min(allowed["rows"], key=lambda p: abs(p["f"] - 50e6))
+    assert abs(row["low"] - 14) < 6
+    # With this current the smallest margin is that of the allowed current: 0 dB at its frequency.
+    cable["current"] = dict(f=[30e6, 300e6], level=[allowed["smallest"]["low"]] * 2)
+    r = jouleon.radiated_emission(sources=[cable], limits=["fcc15-class-b-3m"])
+    worst = r["setups"][1]["sources"][0]["margins"][0]["worst"][0]
+    assert abs(worst["margin"]) < 1e-6
+    assert any("estimate" in n for n in r["notes"])
+    with pytest.raises(ValueError, match="sources"):
+        jouleon.radiated_emission()
+
+
 def test_signal_analysis_of_a_rectifier():
     # Smooth direct current of 10 A: square wave at the mains (Mohan, Power Electronics, 5-3).
     spice = (
