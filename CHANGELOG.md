@@ -10,6 +10,10 @@ All notable changes to `jouleon-py` are listed here. The format follows
 
 - A misspelled argument, an unknown one and one of a wrong type are errors (jouleon-ai 3.19.0).
 
+### Changed
+
+- Pin jouleon-ai 3.19.0.
+
 ## [3.12.0] - 2026-12-28
 
 ### Added
