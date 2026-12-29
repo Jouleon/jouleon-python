@@ -161,11 +161,13 @@ def test_list_components_contains_every_part_used_by_reference_cases():
     ids = [c["id"] for c in components]
     assert len(ids) == len(set(ids))
     for c in components:
-        assert c["kind"] in ("mosfet", "igbt"), c
+        assert c["kind"] in ("mosfet", "igbt", "thyristor"), c
         if c["kind"] == "mosfet":
             assert {"id", "description", "technology", "r_ds_on_25", "r_th_jc", "v_ds_max"} <= set(c)
-        else:
+        elif c["kind"] == "igbt":
             assert {"id", "description", "technology", "v_ces_max", "i_c_nom", "r_th_jc"} <= set(c)
+        else:
+            assert {"id", "description", "i_t_av", "t_q", "r_th_jc"} <= set(c)
     assert any(c["kind"] == "igbt" for c in components), "list_components lists no IGBT"
     used = set()
     for case in CASES:
