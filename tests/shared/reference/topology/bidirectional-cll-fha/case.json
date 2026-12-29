@@ -5,6 +5,7 @@
   "status": "active",
   "tool": "bidirectional_cll_losses",
   "input": {
+    "method": "fha",
     "v_in": 450.0,
     "v_out": 30.0,
     "n": 12.5,

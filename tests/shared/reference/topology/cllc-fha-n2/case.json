@@ -5,6 +5,7 @@
   "status": "active",
   "tool": "cllc_losses",
   "input": {
+    "method": "fha",
     "v_in": 400.0,
     "v_out": 190.0,
     "n": 2.0,
