@@ -161,11 +161,13 @@ def test_list_components_contains_every_part_used_by_reference_cases():
     ids = [c["id"] for c in components]
     assert len(ids) == len(set(ids))
     for c in components:
-        assert c["kind"] in ("mosfet", "igbt"), c
+        assert c["kind"] in ("mosfet", "igbt", "thyristor"), c
         if c["kind"] == "mosfet":
             assert {"id", "description", "technology", "r_ds_on_25", "r_th_jc", "v_ds_max"} <= set(c)
-        else:
+        elif c["kind"] == "igbt":
             assert {"id", "description", "technology", "v_ces_max", "i_c_nom", "r_th_jc"} <= set(c)
+        else:
+            assert {"id", "description", "i_t_av", "t_q", "r_th_jc"} <= set(c)
     assert any(c["kind"] == "igbt" for c in components), "list_components lists no IGBT"
     used = set()
     for case in CASES:
@@ -713,6 +715,11 @@ def test_stray_field_of_two_wires():
     for p, x in zip(r["line"], (20e-3, 40e-3)):
         b = mu_0 * 10 / (2 * math.pi) * (1 / (x - 5e-3) - 1 / (x + 5e-3))
         assert math.isclose(p["b_abs_t"], b, rel_tol=0.02)
+
+
+@pytest.mark.parametrize("case", _active("circuit_frequency_response"), ids=lambda c: c["id"])
+def test_circuit_frequency_response_reference_cases(case):
+    _check_expected(case, jouleon.circuit_frequency_response(**case["input"]))
 
 
 @pytest.mark.parametrize("case", _active("circuit_losses"), ids=lambda c: c["id"])

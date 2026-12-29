@@ -1,0 +1,139 @@
+{
+  "id": "transient/thyristor-half-wave-rl",
+  "description": "Single thyristor with firing angle 60 degrees on a 50 Hz, 325 V sine and an R-L load (10 Ohm, 30 mH): current through the conduction interval, zero after its end, and the hold-off time until the voltage turns positive again (jouleon/jouleon#426).",
+  "source": "closed form, derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "transient_simulate",
+  "input": {
+    "circuit": {
+      "elements": [
+        {
+          "kind": "voltage_source",
+          "name": "V1",
+          "nodes": [
+            "a",
+            "0"
+          ],
+          "waveform": {
+            "kind": "sine",
+            "amplitude": 325.0,
+            "f": 50.0
+          }
+        },
+        {
+          "kind": "thyristor",
+          "name": "T1",
+          "nodes": [
+            "a",
+            "b"
+          ],
+          "r_on": 0.0,
+          "v_t0": 0.0,
+          "t_q": 0.00015,
+          "firing": {
+            "f_line": 50.0,
+            "alpha": 1.0471975511965976
+          }
+        },
+        {
+          "kind": "resistor",
+          "name": "R1",
+          "nodes": [
+            "b",
+            "c"
+          ],
+          "r": 10.0
+        },
+        {
+          "kind": "inductor",
+          "name": "L1",
+          "nodes": [
+            "c",
+            "0"
+          ],
+          "l": 0.03,
+          "i0": 0.0
+        }
+      ]
+    },
+    "initial_state": "element_ic",
+    "t_stop": 0.04,
+    "dt_max": 1e-05,
+    "probes": [
+      {
+        "name": "i",
+        "kind": "current",
+        "element": "L1"
+      }
+    ],
+    "sample_times": [
+      0.002,
+      0.005,
+      0.0075,
+      0.01,
+      0.011,
+      0.013,
+      0.018,
+      0.025,
+      0.03
+    ]
+  },
+  "expected": [
+    {
+      "path": "/samples/i/0",
+      "value": 0.0,
+      "abs_tol": 0.0001
+    },
+    {
+      "path": "/samples/i/1",
+      "value": 13.312977535155037,
+      "abs_tol": 0.0001
+    },
+    {
+      "path": "/samples/i/2",
+      "value": 21.94644773455138,
+      "abs_tol": 0.0001
+    },
+    {
+      "path": "/samples/i/3",
+      "value": 15.48517562116616,
+      "abs_tol": 0.0001
+    },
+    {
+      "path": "/samples/i/4",
+      "value": 9.581301227268286,
+      "abs_tol": 0.0001
+    },
+    {
+      "path": "/samples/i/5",
+      "value": 0.0,
+      "abs_tol": 0.0001
+    },
+    {
+      "path": "/samples/i/6",
+      "value": 0.0,
+      "abs_tol": 0.0001
+    },
+    {
+      "path": "/samples/i/7",
+      "value": 13.312977535155058,
+      "abs_tol": 0.0001
+    },
+    {
+      "path": "/samples/i/8",
+      "value": 15.48517562116616,
+      "abs_tol": 0.0001
+    },
+    {
+      "path": "/thyristors/0/violations",
+      "value": 0,
+      "abs_tol": 0
+    },
+    {
+      "path": "/thyristors/0/hold_off_s",
+      "value": 0.007639351763131417,
+      "rel_tol": 1e-05
+    }
+  ],
+  "slow": false
+}

@@ -1,0 +1,468 @@
+{
+  "id": "control/buck-frequency-response",
+  "description": "Duty cycle to output voltage of a synchronous buck, 48 V, 200 kHz, with real switching: V_in times the transfer function of the output filter, magnitude and phase from 100 Hz to 80 kHz without a delay (jouleon/jouleon#427).",
+  "source": "closed form, derivation in README.md, oracle.py",
+  "status": "active",
+  "tool": "circuit_frequency_response",
+  "input": {
+    "project": {
+      "format_version": 21,
+      "name": "Buck converter",
+      "units": "si",
+      "parts": [],
+      "thermal": {
+        "type": "per_device",
+        "t_ambient": 40.0,
+        "devices": []
+      },
+      "study": {
+        "type": "circuit",
+        "schematic": {
+          "title": "Buck converter",
+          "symbols": [
+            {
+              "name": "V_in",
+              "kind": "voltage_source",
+              "params": {
+                "waveform": {
+                  "Dc": {
+                    "value": 48.0
+                  }
+                }
+              },
+              "position": {
+                "x": 0,
+                "y": 8
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "HS",
+              "kind": "mosfet",
+              "params": {
+                "r_on": 0.004,
+                "r_off": 1000000000.0,
+                "gate": {
+                  "f_sw": 200000.0,
+                  "duty": 0.25,
+                  "phase": 0.0,
+                  "t_dead": 0.0,
+                  "complementary": false
+                }
+              },
+              "position": {
+                "x": 12,
+                "y": 6
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "LS",
+              "kind": "mosfet",
+              "params": {
+                "r_on": 0.004,
+                "r_off": 1000000000.0,
+                "gate": {
+                  "f_sw": 200000.0,
+                  "duty": 0.25,
+                  "phase": 0.0,
+                  "t_dead": 0.0,
+                  "complementary": true
+                }
+              },
+              "position": {
+                "x": 12,
+                "y": 14
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "L",
+              "kind": "inductor",
+              "params": {
+                "l": 4.7e-06,
+                "i0": 10.0
+              },
+              "position": {
+                "x": 16,
+                "y": 10
+              },
+              "rotation": 270,
+              "mirror": false
+            },
+            {
+              "name": "C",
+              "kind": "capacitor",
+              "params": {
+                "c": 0.0002,
+                "v0": 12.0
+              },
+              "position": {
+                "x": 24,
+                "y": 14
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "R_load",
+              "kind": "resistor",
+              "params": {
+                "r": 1.2
+              },
+              "position": {
+                "x": 30,
+                "y": 14
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "ground",
+              "position": {
+                "x": 0,
+                "y": 20
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "net_label",
+              "params": {
+                "net": "in"
+              },
+              "position": {
+                "x": 6,
+                "y": 2
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "net_label",
+              "params": {
+                "net": "sw"
+              },
+              "position": {
+                "x": 12,
+                "y": 10
+              },
+              "rotation": 0,
+              "mirror": false
+            },
+            {
+              "name": "",
+              "kind": "net_label",
+              "params": {
+                "net": "out"
+              },
+              "position": {
+                "x": 24,
+                "y": 10
+              },
+              "rotation": 0,
+              "mirror": false
+            }
+          ],
+          "wires": [
+            {
+              "points": [
+                {
+                  "x": 0,
+                  "y": 6
+                },
+                {
+                  "x": 0,
+                  "y": 2
+                },
+                {
+                  "x": 12,
+                  "y": 2
+                },
+                {
+                  "x": 12,
+                  "y": 4
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 12,
+                  "y": 8
+                },
+                {
+                  "x": 12,
+                  "y": 12
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 12,
+                  "y": 10
+                },
+                {
+                  "x": 14,
+                  "y": 10
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 18,
+                  "y": 10
+                },
+                {
+                  "x": 30,
+                  "y": 10
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 24,
+                  "y": 10
+                },
+                {
+                  "x": 24,
+                  "y": 12
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 30,
+                  "y": 10
+                },
+                {
+                  "x": 30,
+                  "y": 12
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 0,
+                  "y": 10
+                },
+                {
+                  "x": 0,
+                  "y": 20
+                },
+                {
+                  "x": 30,
+                  "y": 20
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 12,
+                  "y": 16
+                },
+                {
+                  "x": 12,
+                  "y": 20
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 24,
+                  "y": 16
+                },
+                {
+                  "x": 24,
+                  "y": 20
+                }
+              ]
+            },
+            {
+              "points": [
+                {
+                  "x": 30,
+                  "y": 16
+                },
+                {
+                  "x": 30,
+                  "y": 20
+                }
+              ]
+            }
+          ],
+          "junctions": [
+            {
+              "x": 12,
+              "y": 10
+            },
+            {
+              "x": 24,
+              "y": 10
+            },
+            {
+              "x": 30,
+              "y": 10
+            },
+            {
+              "x": 12,
+              "y": 20
+            },
+            {
+              "x": 24,
+              "y": 20
+            },
+            {
+              "x": 30,
+              "y": 20
+            }
+          ]
+        },
+        "analysis": {
+          "mode": "transient",
+          "t_stop": 0.004,
+          "h_max": 2.5e-07,
+          "dc_start": false
+        }
+      },
+      "simulation": {
+        "mode": "analytic"
+      }
+    },
+    "quantity": "response",
+    "input": {
+      "type": "duty",
+      "gates": [
+        "HS",
+        "LS"
+      ]
+    },
+    "outputs": [
+      "v(out)"
+    ],
+    "f_min": 100.0,
+    "f_max": 80000.0,
+    "points": 7
+  },
+  "expected": [
+    {
+      "path": "/f_hz/0",
+      "value": 100.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/curves/0/db/0",
+      "value": 33.59909520647788,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/curves/0/phase_deg/0",
+      "value": -0.16929800515067797,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/f_hz/1",
+      "value": 304.68307578901664,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/curves/0/db/1",
+      "value": 33.62544023077562,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/curves/0/phase_deg/1",
+      "value": -0.5173955554617761,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/f_hz/2",
+      "value": 928.3177667225556,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/curves/0/db/2",
+      "value": 33.87379926209436,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/curves/0/phase_deg/2",
+      "value": -1.6223371298827778,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/f_hz/3",
+      "value": 2828.4271247461907,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/curves/0/db/3",
+      "value": 36.58241199307637,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/curves/0/phase_deg/3",
+      "value": -6.766624408651609,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/f_hz/4",
+      "value": 8617.738760127531,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/curves/0/db/4",
+      "value": 28.659741567662174,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/curves/0/phase_deg/4",
+      "value": -171.70925655154858,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/f_hz/5",
+      "value": 26256.7915178188,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/curves/0/db/5",
+      "value": 5.808550496978025,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/curves/0/phase_deg/5",
+      "value": -178.18683169295159,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/f_hz/6",
+      "value": 80000.0,
+      "rel_tol": 1e-09
+    },
+    {
+      "path": "/curves/0/db/6",
+      "value": -13.852191502369685,
+      "abs_tol": 1e-06
+    },
+    {
+      "path": "/curves/0/phase_deg/6",
+      "value": -179.42564006968487,
+      "abs_tol": 1e-06
+    }
+  ],
+  "slow": false
+}
