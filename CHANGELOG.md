@@ -4,6 +4,12 @@ All notable changes to `jouleon-py` are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the crate follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.13.2] - 2026-12-29
+
+### Changed
+
+- Pin jouleon-ai 3.20.2 (jouleon-core 3.14.0).
+
 ## [3.13.1] - 2026-12-29
 
 ### Changed
