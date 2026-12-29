@@ -715,6 +715,11 @@ def test_stray_field_of_two_wires():
         assert math.isclose(p["b_abs_t"], b, rel_tol=0.02)
 
 
+@pytest.mark.parametrize("case", _active("circuit_frequency_response"), ids=lambda c: c["id"])
+def test_circuit_frequency_response_reference_cases(case):
+    _check_expected(case, jouleon.circuit_frequency_response(**case["input"]))
+
+
 @pytest.mark.parametrize("case", _active("circuit_losses"), ids=lambda c: c["id"])
 def test_circuit_losses_reference_cases(case):
     _check_expected(case, jouleon.circuit_losses(**case["input"]))
