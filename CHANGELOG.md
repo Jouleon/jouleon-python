@@ -4,6 +4,17 @@ All notable changes to `jouleon-py` are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the crate follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.18.0] - 2027-01-02
+
+### Added
+
+- `circuit_losses` of jouleon-ai 3.25.0 takes the losses of a resistor as a heat source of the drawn thermal network,
+  with an optional temperature coefficient `tc`, and returns these resistors as `resistors` (jouleon/jouleon#474).
+
+### Changed
+
+- Pin jouleon-ai 3.25.0.
+
 ## [3.17.0] - 2026-12-31
 
 ### Added
