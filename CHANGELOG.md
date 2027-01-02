@@ -4,6 +4,13 @@ All notable changes to `jouleon-py` are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the crate follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.18.1] - 2027-01-02
+
+### Fixed
+
+- jouleon-ai 3.25.1: the frequency response, the input and the output impedance of a circuit without
+  any inductor or capacitor no longer end with an internal error.
+
 ## [3.18.0] - 2027-01-02
 
 ### Added
